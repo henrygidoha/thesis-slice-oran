@@ -1,0 +1,3 @@
+train 30 run | 4749 hang | test 18 run, 54 don vi | so dac trung 33
+acc don vi (train hard -> test perm18) = 0.8889  (ky vong 0.889)
+OK, da luu /home/henry/thesis_final_one/models/slice_clf_v1.joblib

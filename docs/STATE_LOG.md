@@ -1,0 +1,182 @@
+2026-10-28 00:03:48 +0700 | BUOC 0 | Khao sat chi-doc xong; flexric dev@2063526, OAI develop@cfee4c2; chua cai/build gi
+2026-10-28 00:09:24 +0700 | BUOC 1 | Anh xa phu thuoc Fedora (bat buoc da du) + liet ke ban cu (khong xoa); dnf online bi treo -> dung dnf -C
+2026-10-28 00:15:11 +0700 | BUOC 2 | Sao luu ban cu vao ~/archive_old (2.2G), diff -rq khop; khong xoa/move/sudo
+2026-10-28 00:18:43 +0700 | BUOC 3b | Sao luu phan con lai oai-flexric-deployment + patch OAI oaifd; cmp/diff khop; CHUA XOA, cho XAC NHAN XOA
+2026-10-28 00:23:23 +0700 | BUOC 3 | Nguoi dung XAC NHAN XOA -> Da rm -rf 4 muc cu; ca 4 muc da xoa sach; dung luong trong tang len 39G
+2026-10-28 00:26:48 +0700 | BUOC 4 | Kiem tra mang/dnf (Tailscale prompt gpg gay treo dnf ko -y); Phan tich goi libcurl (BladeRF) va uuid (LTTng) ko bat buoc cho RFsim; Tai nguyen gcc 15.3.1, RAM avail 7.3Gi
+2026-10-28 00:32:46 +0700 | BUOC 5 | Switch sang nhanh pin-18c3325 (khop submodule OAI); Cua hinh cmake FlexRIC thanh cong mac dinh: E2AP_V2, KPM_V2_03, MULTILANG=OFF, gcc 15.3.1
+2026-10-28 00:45:31 +0700 | BUOC 6 | Build FlexRIC thanh cong 100% (time real 1m17s, gcc 15.3.1 ko loi); 9 SM .so da sinh ra; sm_dir co the cau hinh bang -p (RIC) hoac --e2_agent.sm_dir (OAI)
+2026-10-28 00:51:21 +0700 | BUOC 7 | Kiem tra FlexRIC da cai (lib64 + symlink, cmp khop 100%) + khao sat OAI E2_AGENT (bat buoc co submodule nguon flexric); chi doc; ghi: docs/STATE.md, docs/STATE_LOG.md
+2026-10-28 00:55:44 +0700 | BUOC 8 | init submodule E2 (18c3325) + cmake OAI E2_AGENT=ON chua build; ghi: openair2/E2AP/flexric (submodule), openairinterface5g/build/*, docs/STATE.md, docs/STATE_LOG.md
+2026-10-28 01:02:03 +0700 | BUOC 9 | build OAI ninja -j6 targets: nr-softmodem nr-cuup nr-uesoftmodem params_libconfig rfsimulator coding dfts params_yaml vrtsim rf_emulator ldpc; ket qua: OK (real 3m44s, gcc 15.3.1); ghi: openairinterface5g/build/*, docs/STATE.md, docs/STATE_LOG.md
+2026-10-28 01:11:00 +0700 | BUOC 10 | khao sat CN5G + multi-slice S-NSSAI + nhan slice qua E2; chi doc; ghi: docs/STATE.md, docs/STATE_LOG.md
+2026-10-28 01:30:00 +0700 | BUOC 11 | kiem chung nhan slice + chuan bi cn5g 3 slice (pha A doc, pha B chi ghi thu muc cn5g moi); ghi: ~/thesis_final_one/cn5g, docs/STATE.md, docs/STATE_LOG.md
+2026-10-28 01:38:00 +0700 | BUOC 12 | sua cn5g: bo sd trong snssais YAML, xu ly bang AccessAndMobility; kiem tra tinh compose/images; ghi: ~/thesis_final_one/cn5g, docs/STATE.md, docs/STATE_LOG.md
+2026-10-28 01:49:00 +0700 | BUOC 13 | xac minh CN5G 3 slice (doc) + tao run/ gnb.conf, ue_base.conf, scripts; chua chay; ghi: ~/thesis_final_one/run, docs/STATE.md, docs/STATE_LOG.md
+2026-10-28 09:58:00 +0700 | BUOC 15 | doc cau dinh danh UE trong E2 SM (RNTI/CU UE ID/TEID), kiem counter DB smoke, doc source xApp; chi doc; ghi: docs/STATE.md, docs/STATE_LOG.md
+
+---
+## [2026-10-28T03:33:44Z] BƯỚC 17 — 2 xApp biến thể + script ghép dataset
+
+### Tiền kiểm
+```
+RAM available: 5.0Gi (> 4Gi OK)
+Disk /home: 37G avail (> 10G OK)
+flexric branch: pin-18c3325 (trước khi tạo thesis-xapp)
+git status: (rỗng OK)
+```
+
+### A. Nhánh thesis-xapp
+```
+git -C ~/thesis_final_one/flexric checkout -b thesis-xapp
+Switched to a new branch 'thesis-xapp'
+```
+
+### B. Tạo xapp_kpm_sst.c
+- Dựa trên xapp_kpm_moni.c (605 dòng)
+- Đọc env KPM_SST (default 1) và KPM_PERIOD_MS (default 1000)
+- Chỉ subscribe KPM Style 4 (S-NSSAI filter) với SST = g_sst
+
+### C. Tạo xapp_gmrp_rate.c
+- Dựa trên xapp_gtp_mac_rlc_pdcp_moni.c (197 dòng)
+- Đọc env SM_INTERVAL (default "10_ms"), validate trong {"1_ms","2_ms","5_ms","10_ms"}
+- Truyền g_interval cho tất cả 4 SM (MAC/RLC/PDCP/GTP)
+
+### D. Cập nhật CMakeLists.txt
+- Thêm target xapp_kpm_sst (link: defer.c, murmur_hash_32.c, assoc_ht_open_address.c, e42_xapp, -pthread, -lsctp, -ldl)
+- Thêm target xapp_gmrp_rate (link: defer.c, e42_xapp, -pthread, -lsctp, -ldl)
+- Compile definition KPM_MEAS_LIST cho xapp_kpm_sst
+
+### E. Git commit
+```
+[thesis-xapp 5c3aa732] thesis-xapp: add xapp_kpm_sst + xapp_gmrp_rate variants (BƯỚC 17)
+ 3 files changed, 660 insertions(+)
+ create mode 100644 examples/xApp/c/monitor/xapp_gmrp_rate.c
+ create mode 100644 examples/xApp/c/monitor/xapp_kpm_sst.c
+```
+
+### F. build_dataset.py
+```
+python3 -m py_compile ~/thesis_final_one/run/tools/build_dataset.py
+syntax OK
+```
+- Đọc: mac_ue.db, rlc_bearer.db, pdcp_bearer.db, gtp_ngut.db (read-only sqlite3 URI)
+- Đọc: gnb.log (regex parse UE Context Create/Release → rnti/amf_ue_ngap_id)
+- Đọc: manifest.json (IMSI → sst/label mapping)
+- Ghi: dataset.csv + run_report.txt
+- Chỉ stdlib (sqlite3, csv, json, argparse, re, collections); pandas optional
+
+### Kết luận bước 17
+- PASS: 3 file tạo mới, 1 file cập nhật, git commit thành công, py_compile OK
+- Chưa build, chưa chạy RAN/CN5G/RIC
+
+2026-10-28 10:46:00 +0700 | BUOC 17b | Build thanh cong xapp_kpm_sst va xapp_gmrp_rate; ldd OK; cmp 9 SM .so KHOP 100%; build_dataset.py --help OK; khong chay RAN/CN5G/RIC; ghi docs/STATE.md, docs/STATE_LOG.md
+2026-10-28 14:58:00 +0700 | BUOC 18 | Viet lai build_dataset.py theo du lieu that; chay 3 run tao dataset_v0.csv (214 dong, 48 cot), run_report_v0.txt; ghep MAC+RLC+PDCP 100%, label_agree 100%, reset=0; ghi docs/STATE.md, docs/STATE_LOG.md
+2026-10-28 15:13:00 +0700 | BUOC 19 | Viet start_ue_ns.sh, stop_ue_all.sh, capture_multi.sh; cap nhat build_dataset.py da UE + 3 cot meta_; kiem hoi quy diff rong; bash -n, py_compile OK; khong chay RAN/UE; ghi docs/STATE.md, docs/STATE_LOG.md
+2026-10-30 14:15:00 +0700 | BUOC 20 | Them 13 dac trung burstiness b_* 10ms vao build_dataset.py; chay 30 run batch_20261029_223406 tao dataset_v2.csv (6570 hang, dt_false 2.33%); kiem hoi quy diff rong; docs/STATE.md, docs/STATE_LOG.md
+- 2026-10-31: chot so offline (train 30 run hard -> test 18 run perm): results/final_eval.out, results/final_eval_perm18only.out. 6 hinh chuong 4 trong figures/, du lieu hinh trong results/hinh_4_*_du_lieu.csv
+- 2026-10-31: luu mo hinh models/slice_clf_v1.joblib (results/train_save.out, results/model_card.txt); replay cong "co traffic" khong lam tut acc: results/replay_gate.out
+- 2026-10-31: chua lam: xApp online that, bo phieu k cua so dau, kiem map_rnti du phong (results/map_check.out), don_vi_sai.csv
+- 2026-10-31: DINH CHINH dong "chua lam" o tren: map_rnti da kiem tren batch_20261031_135310 (bang MAC_UE): 388689 mau, 0 mau dung du phong (results/map_check.out). Con lai chua lam: xApp online that, bo phieu k cua so dau, don_vi_sai.csv
+- 2026-10-31: replay_k: acc_don_vi 0.833 (k=1), 0.889 (k>=3) o cong 5 kbit/s; 6 don vi sai khong doi theo k (results/replay_k.out); dang kiem don_vi_sai (results/don_vi_sai.out)
+- 2026-10-31: don_vi_sai + bad_vs_train: 6 don vi sai 100% cua so; 3 chong URLLC/mMTC, 2 URLLC goi nho o mep/ngoai vung train (goi 68,74 < min train 75), 1 eMBB UL chua giai thich (results/don_vi_sai.out, results/bad_vs_train.out)
+- 2026-10-31: train_coverage: loi test nam o 3 o (URLLC bidir 3/8, mMTC khong-UL 2/4, eMBB UL 1/6), 36/36 don vi con lai dung; train phu thua cac goc nay (results/train_coverage.out). Bat dau online buoc A1 (manifest gia, replay_nomani.py)
+- 2026-10-31: A1 replay_nomani.py (manifest gia tu plan.tsv + ue_ready.txt): run 135457 khop 162/162, 0 cot lech; dang chay lai 18 run (results/replay_nomani_all.out). Chua lam: A2 cat cut (kiem look-ahead, nhat la t_end cua gnb.log)
+- 2026-10-31: A2 replay_cut.py: Antigravity bao 9/9 OK (3 run x K=10,30,50) -> chua luu results; dang chay lai 18 run x K=1,3,5,10,30,50 (results/replay_cut_all.out). Chua kiem: do tre ghi xApp, nhan KPM online, K<10
+- 2026-10-31: A2 xong: 108/108 OK, 0 STOP, 18 run x K=1,3,5,10,30,50 (results/replay_cut_all.out). Dac trung online = offline khi cat cut. Tiep: A3a do tre ghi DB that bang live_probe.py (run phu seed 950, KHONG dua vao train/test), results/live_probe.out
+- 2026-10-31: A3a do tre ghi DB that (run phu seed 950, run 20261031_163926, KHONG dua vao train/test): lag p50=0.01s p95=0.02s max=0.51s, 3 bang lech <=0.011s, b_dt_ok 159/162 (results/live_probe_active.out). results/live_probe.out SAI (do ca duoi sau khi run xong), khong dung. Le an toan online: 1.0s. Tiep: A3b (vong lap du doan chay truc tiep)
+- 2026-10-31: do thoi gian build 1 run = 2.15s (replay_nomani.py, gom ca nap sklearn). Chay online can nice -n 19, kiem lai b_dt_ok sau run thu. Dang lam A3b-1 live_once.py (Antigravity medium)
+- 2026-10-31: A3b-1 live_once.py: smoke test run 135457: 3/3 dung, du_phong=0, build 0.60s (results/live_once_135457.out). Day la smoke test, KHONG phai danh gia. Tiep: A3b-2 live_loop.py chay that tren run phu seed 951 (khong dua vao train/test)
+- 2026-10-31: A3b-2 live_loop.py (Antigravity) da doc: OK; va live_once.py model.n_jobs=1 de khong tranh CPU voi gNB. Chay that run phu seed 951 (khong dua vao train/test): results/live_loop.out
+- 2026-10-31: A3b-2 chay that (run phu seed 951, run 165644, KHONG dua vao train/test): 3/3 dung tu lan lap 9 nhung CHI la minh chung chay duoc (thu tu UE = thu tu train). dt_ok 132/162 thap bat thuong; chay doi chung seed 952 khong vong lap de so (results/live_loop.out, results/live_dt_ok.out)
+- 2026-10-31: A3b-2 chay that (run phu seed 951, run 165644, KHONG dua vao train/test): 3/3 dung tu lan lap 9 nhung CHI la minh chung chay duoc (thu tu UE = thu tu train). dt_ok 132/162 thap bat thuong; chay doi chung seed 952 khong vong lap de so (results/live_loop.out, results/live_dt_ok.out)
+- 2026-10-31: dt_ok: run 951 (co vong lap) 132/162, run 952 (khong vong lap) 153/165; 18 run cu mat toi da 6 => may dang nhieu hon luc thu, chua ket luan vong lap anh huong (results/live_dt_ok.out). 2 run phu 951/952 KHONG dua vao train/test
+- 2026-10-31: nghi may nhieu (chrome/edge/antigravity mo, load ~3) lam tut dt_ok o run 951/952; dong het roi chay doi chung seed 953 khong vong lap (results/live_dt_ok_clean.out). Run phu KHONG dua vao train/test
+- 2026-10-31: xApp Python: SDK chua build (XAPP_MULTILANGUAGE=OFF). Ke hoach: build rieng flexric/build_py, KHONG make install, KHONG dung build/ hien co. Dang P1 kiem swig/python3-devel (Python 3.14 co the chua duoc SWIG ho tro)
+- 2026-10-31: P1 xong: swig 4.3.1, python3-devel 3.14.7, cmake 3.31, gcc 15.3 deu co. Dang P2: cmake cau hinh flexric/build_py voi XAPP_MULTILANGUAGE=ON (chua make, khong install, khong dung build/)
+- 2026-10-31: P2 xong: cmake build_py OK (E2AP_V2, KPM_V2_03, ASN, khop build/); Python cmake thay 3.14.5 (~/.local) vs lib 3.14.7 (he thong) can kiem luc import. Dang P3: make target SDK Python trong build_py (KHONG install, khong dung build/)
+- 2026-10-31: P3 xong: build_py/examples/xApp/python3/{_xapp_sdk.so,xapp_sdk.py} (make xapp_sdk 1m20s, KHONG install). Canh bao execstack o libe42_xapp_shared.so. Dang P4: kiem import, ldd, sklearn khop model_card
+- 2026-10-31: P3 xong: build_py/examples/xApp/python3/{_xapp_sdk.so,xapp_sdk.py} (make xapp_sdk 1m20s, KHONG install). Canh bao execstack o libe42_xapp_shared.so. Dang P4: kiem import, ldd, sklearn khop model_card
+- 2026-10-31: P4: import xapp_sdk loi execstack (glibc moi tu choi dlopen); sklearn 1.9.0 khop model_card. Thu GLIBC_TUNABLES=glibc.rtld.execstack=2; neu khong duoc thi rebuild build_py voi -ftrampoline-impl=heap
+- 2026-10-31: P4: GLIBC_TUNABLES=glibc.rtld.execstack=2 qua execstack; con loi undefined symbol asn_DEF_NR_UL_DCCH_Message trong libe42_xapp_shared.so (build_py). Dang tim thu vien dinh nghia
+- 2026-10-31: P4: symbol asn_DEF_NR_UL_DCCH_Message nam trong libasn1_nr_rrc.a (build_py/.../RRC_MESSAGES), libe42_xapp_shared.so khong link; thu goi thanh /tmp/libasn1_nr_rrc.so + LD_PRELOAD
+- 2026-10-31: P4 xong: import xapp_sdk OK voi LD_PRELOAD=libasn1_nr_rrc.so + GLIBC_TUNABLES=glibc.rtld.execstack=2; thu vien chep ra flexric/build_py/libasn1_nr_rrc.so. Ban giao: docs/HANDOFF_ONLINE.md. Tiep: P5 chay vi du Python tren he thong that
+- 2026-10-31 21:06:00 +0700 | audit xSlice_Paper repo for closed-loop relevance | Da kiem tra toan dien repo xslice-oran (commit 87db3bd) va xSlice_ORAN/gNB (commit 9adc559, goc OAI 850f26f); xac thuc co co che dieu khien PRB thuc qua E2SM-RC Style 2 nhung dung IPC file (slice_ctrl.bin, KPM_UE.txt, SQLite), bypass NSSAI 'if(true)', hardcode 10 UE (i % 3), lech OAI ~2.5 nam (2024 vs 2026.w43); tap tin sua doi: ONLY docs/STATE_LOG.md; Verdict: GO WITH CONDITIONS (chi tham khao E2SM-RC / MAC preprocessor, khong port nguyen repo).
+- 2026-10-31 21:18:00 +0700 | audit online-inference and slice-control path of the project | Khao sat toan dien online inference va control path; phat hien: suy luan online hien tai chay ngoai xApp (live_once.py goi build_dataset.py doc gmrp.db sau 2s), feature parity khop 33 cot cua model_card nhung phu thuoc gnb.log; gNB hoan toan CHUA CO co che phan bo PRB theo slice (ran_func_rc.c chi co style 1/3, ran_func_slice.c chi print/mock, gNB_scheduler_dlsch.c chi lay nssai candidate); tap tin doc: docs/HANDOFF_ONLINE.md, run/tools/{live_once.py, live_loop.py, train_save.py, build_dataset.py, capture_multi.sh, run_batch.sh}, flexric/{xapp_gmrp_rate.c, xapp_kpm_sst.c}, OAI/{gNB_scheduler_dlsch.c, ran_func_rc.c, ran_func_slice.c}; tap tin sua doi: ONLY docs/STATE_LOG.md; Bang ban giao tom tat: Telemetry: Done (GMRP+KPM) | Feature ext online: Partial (chay qua build_dataset.py, chua nhung xApp) | Model loading: Done (slice_clf_v1.joblib) | Inference loop: Partial (live_loop.py ngoai xApp, tre tang dan) | Control E2SM-RC: Missing | MAC PRB quota: Missing | Experiment harness: Partial (chi do offline/gia lap, chua co closed loop).
+- 2026-10-31 21:50:00 +0700 | design audit: minimal PRB-quota control path | Khao sat thiet ke duong dieu khien PRB toi thieu; phat hien: FlexRIC co san 100% SLICE SM (ID 145) ca C lan Python SWIG xapp_slice_moni_ctrl; OAI co san candidates[n].nssai tu RRC drb->nr.nssai, co the ap PRB cap/weight ngay tai nr_dl_proportional_fair trong ~15 dong; so sanh Option A (SLICE SM) vs Option B (E2SM-RC Style 2): Option A it rui ro va nhanh hon gap nhieu lan vi khong vuong ASN.1 RC; tap tin doc: flexric/{xapp_slice_moni_ctrl.c, xapp_slice_moni_ctrl.py, slice_data_ie.h, swig_wrapper.cpp}, OAI/{ran_func_slice.c, ran_func_mac.c, nr_mac_gNB.h, mac_rrc_dl_handler.c, gNB_scheduler_dlsch.c, gNB_scheduler_dlsch_default_policies.c}; tap tin sua doi: ONLY docs/STATE_LOG.md; Khuyen nghi: Chon Option A (SLICE SM qua ran_func_slice.c -> nr_dl_proportional_fair).
+- 2026-10-31: P5 xong: xApp Python (build_py, LD_PRELOAD+GLIBC_TUNABLES) nhan du MAC/RLC/PDCP/GTP, dt_tstamp median 10000us, DB /tmp/xapp_db_* cung cot voi gmrp.db mau, thoat sach (results/py_probe3.out, py_db_check.out). Moi 1 UE, 1 lan chay. Tiep: P6 so khop voi xApp C
+- 2026-10-31: P6a dang lam: doc run_batch.sh/capture_multi.sh/py_probe.py de biet cach chay xApp Python song song voi 4 xApp C (chua sua gi). P6b: xApp Python song song + copy DB vao run dir; P6c: dung dataset tu DB Python va so voi DB xApp C (run phu seed 960, khong dua vao train/test)
+- 2026-10-31: P6a xong: run_batch khong giet python3; DB xApp Python do SDK ghi /tmp/xapp_db_<ts>; xApp Python va C subscribe rieng nen tstamp lech luoi, khong doi khop tuyet doi. P6b: chay py_probe.py song song voi run_batch.sh 1 960 (run phu, KHONG dua vao train/test), DB Python copy vao RUN/py_db/ (results/py_parallel_960.out)
+
+## 2026-10-31 22:18 - verify + patch minimal per-slice PRB cap, branch closedloop-slice-v1, build only
+- **Task**: verify + patch minimal per-slice PRB cap, branch closedloop-slice-v1, build only
+- **Branch**: `closedloop-slice-v1` in `openairinterface5g`
+- **Files Read**:
+  - `openairinterface5g/openair2/E2AP/RAN_FUNCTION/init_ran_func.c`
+  - `openairinterface5g/openair2/E2AP/RAN_FUNCTION/CUSTOMIZED/ran_func_slice.c`
+  - `openairinterface5g/openair2/E2AP/flexric/src/sm/slice_sm/ie/slice_data_ie.h`
+  - `openairinterface5g/openair2/LAYER2/NR_MAC_gNB/gNB_scheduler_dlsch_default_policies.c`
+  - `openairinterface5g/openair2/LAYER2/NR_MAC_gNB/nr_mac_gNB.h`
+  - `openairinterface5g/openair2/LAYER2/NR_MAC_gNB/mac_proto.h`
+  - `openairinterface5g/openair2/LAYER2/NR_MAC_gNB/gNB_scheduler_ulsch.c`
+  - `run/data/runs/20261028_114649_sst2_urllc/gmrp.txt`
+- **Files Modified**:
+  - `openairinterface5g/openair2/LAYER2/NR_MAC_gNB/nr_slice_prb_ctrl.h` (new file)
+  - `openairinterface5g/openair2/LAYER2/NR_MAC_gNB/gNB_scheduler_dlsch_default_policies.c`
+  - `openairinterface5g/openair2/E2AP/RAN_FUNCTION/CUSTOMIZED/ran_func_slice.c`
+  - `docs/STATE_LOG.md` (append only)
+- **What Was Done**:
+  - Completed Phase 1 read-only verification (V1: SM 145 registered in OAI E2 Agent and FlexRIC; V2: nr_dl_proportional_fair variable analysis, retransmission behavior, continue behavior; V3: thread locking and lock-free atomic snapshot double-buffering; V4: uplink scheduler candidate inspection).
+  - Created git branch `closedloop-slice-v1` in OAI repository.
+  - Implemented lock-free double-buffered slice PRB control snapshot (`nr_slice_prb_ctrl.h`).
+  - Implemented `write_ctrl_slice_sm` handling in `ran_func_slice.c` for `SLICE_CTRL_SM_V0_ADD` and `SLICE_CTRL_SM_V0_UE_SLICE_ASSOC`.
+  - Implemented per-slice hard PRB cap enforcement in `nr_dl_proportional_fair`, fallback to `cand->nssai.sst`, retx bypass, unused PRBs left unused, and 1 Hz `[SLICE_ENFORCE]` log.
+  - Verified default disabled behavior is byte-for-byte identical to original.
+  - Built `nr-softmodem` target via `ninja -C build nr-softmodem`.
+- **Build Status**: Succeeded with 0 errors and 0 compiler warnings in touched files.
+- **Untested Scope**: Runtime execution with gNB, rfsim, RIC, xApp, and UEs (strictly deferred as per instructions).
+- 2026-10-31: P6b xong (run phu 960, run 221150, KHONG dua vao train/test): DB Python day du (MAC 23079 hang/76.9s vs C 21144/70.5s), dt_ok 156/165; callback Python chi ~400 ban tin (~4s) nen khong tinh dac trung trong callback, phai doc DB cua SDK; xApp Python crash luc tat (sync_ui.c:65 Timeout, core dumped) nguyen nhan chua ro (results/py_vs_c_rows.out, py_parallel_960.out). P6c: tieu chi truoc khi chay: dong y theo cua so >=0.95 va vote 3/3 UE (results/py_vs_c_dataset.out)
+- 2026-10-31: P7a: classify_db.py (chi gnb.log + DB, khong plan/manifest/KPM) tren DB python run 960: UE1,2,3 -> 1,2,3, MAC 23079 mau, du phong 0. Tiep: classify_db_batch.py tren 18 run hoan vi, tieu chi truoc: dung 48/54=0.889 (results/classify_db_perm18.out)
+- 2026-10-31: P7a xong: classify_db_batch.py tren 18 run hoan vi DB xApp C (gnb.log + DB, khong plan/manifest/KPM): 48/54=0.889, 6 don vi sai dung la 6 don vi da biet (results/classify_db_perm18.out). Day la PHAT LAI tren DB xApp C, chua phai xApp Python chay truc tiep (DB Python that chi co run 960). Tiep: live tren DB Python (>=18 run hoan vi moi), xu ly crash luc tat, hoi thay ve closed-loop
+- 2026-10-31: user chon lam ca 2 huong; thu tu: L1 live_py_loop.py (xApp Python chay song song + vong lap doc DB Python, run phu seed 961, KHONG dua vao train/test), roi X1 (mot xApp Python duy nhat). Tieu chi truoc L1: dong y live-offline 3/3 UE, vong loi<=2, dt_ok 156-165. Luu y: classify_db.py copy -wal/-shm truoc backup, KHONG dung cho DB dang ghi
+- 2026-11-01: L1 live_py_loop.py chay that tren run phu 961 (run 115940, thu tu UE = train, KHONG dua vao train/test): dong y live-offline 3/3, 0 vong loi, 13/37 vong co du_phong, build_s 0.39->3.7s; chua kiem du_phong chi o vong dau va dt_ok (results/live_py_961.out, live_py_961_check.out)
+- 2026-11-01: L1 KHONG DAT tieu chi truoc (run phu 961, run 115940): dt_ok 33/165 (can 156-165), du_phong o 13/36 vong rai den vong 26, xApp Python crash luc tat (assoc_rb_tree_extract, core dumped). Chua ket luan nguyen nhan (so sanh: 960 khong vong lap 156/165, 961 co vong lap 33/165, 951 vong lap tren DB C 132/162; 961 con khac vi warp-cli disconnect). KHONG chay 6 run hoan vi voi vong lap nay
+- 2026-10-31: user chon lam ca 2 huong; thu tu: L1 live_py_loop.py (xApp Python chay song song + vong lap doc DB Python, run phu seed 961, KHONG dua vao train/test), roi X1 (mot xApp Python duy nhat). Tieu chi truoc L1: dong y live-offline 3/3 UE, vong loi<=2, dt_ok 156-165. Luu y: classify_db.py copy -wal/-shm truoc backup, KHONG dung cho DB dang ghi
+- 2026-11-01: L1 961: dt_ok sai ngay tu giay 0 cua traffic (12 giay dau hong het khi build_s moi 0.4-1.2s), khong tang theo tai vong lap => chua dung de do loi cho vong lap. Do moc may: run tran seed 962 (khong xApp Python, khong vong lap, results/baseline_962.out). Run phu 962 KHONG dua vao train/test
+- 2026-11-01: baseline 962 (run tran) dt_ok 108/165 => may co van de, KHONG phai xApp Python/vong lap. Nghi: governor powersave + chrome nen. Doi sang performance, pkill chrome, chay lai run tran seed 963 (results/baseline_963.out). Run phu KHONG dua vao train/test
+- 2026-11-01: L1 seed 966 (performance, khong chrome): live-offline 3/3 dong y, 0 vong loi, du_phong 0, build_s max 1.59, dt_ok 153/162 (<156) => CHUA DAT tieu chi truoc (thieu 1 giay). Tran 963 162/162, 965 162/165; 964 co loop 150/165 nhung governor powersave nen khong sach. UE2 (v1, 891K/73B/bidir) bi doan mMTC o ca live va offline: p2=0.41 p3=0.50. Gioi han: loi tap trung vung bien. Chua huan luyen lai; batch v1 thieu b_dt_ok. Run phu KHONG dua vao train/test
+- 2026-11-02: closed-loop (a) toi thieu: nhan eMBB -> closed_loop_cap.sh -> ADD cap slice1=15% -> thong luong DL 50.7 -> 30.2 Mbps (UE1, 1 lan, nhan truyen tay); khoi phuc 100% ping OK. Quet cap: >=7 PRB khong chan tai 10Mbps, 5 PRB 9.41, 4 PRB UE mat ket noi (patch khong co san). Chua nhung nhan tu bo phan loai, chua (b). Binary gNB khac luc thu train (enabled=0 mac dinh, chua kiem chung tuong duong)
+- 2026-11-02: closed_loop_auto.sh (thu DB 20s -> classify_db.py -> nhan -> cap): UE1 nhan=1, khop RNTI 2736/2736, DL 50.7 -> 29.3 Mbps, khoi phuc OK (results/closedloop_auto_*.out). Phan loai theo dot, 1 UE, quy tac cap tu dat, chua (b)
+- 2026-11-02: closed_loop_auto.sh lap 3 lan: baseline 50.7 -> sau cap15% 29.3/30.1/30.0 Mbps, nhan=1, khop RNTI 100%, khoi phuc OK. LUU Y: slice cua UE lay tu SST core (chua gui ASSOC), nen nhan chi quyet dinh co gui cap, khong quyet dinh UE nao bi cap
+- 2026-11-02: closed_loop_assoc.sh (UE SST3 + tai eMBB): A baseline 50.6, B cap15% chua ASSOC 50.7 (khong bi cap, used=[0,0,N]), D phan loai->ASSOC slice1->cap 29.1 (used=[N,0,0]); UE song. Nhan quyet dinh UE nao bi cap. Gioi han: phan loai theo dot, 1 UE, tai tu sinh, quy tac cap tu dat, chua (b)
+- 2026-11-02: closed_loop_3ue.sh (3 UE, SST hoan doi vs tai): phan loai 3/3 dung (1,2,3), khop RNTI 7713/7713; A baseline ue1 51.5 Mbps; B cap15% chua ASSOC khong doi (51.7); D ASSOC+cap: ue1 15.0 Mbps, ue2/ue3 khong doi, ca 3 UE song (results/closedloop_3ue_*.out). 1 lan chay; can restart gNB+UE giua cac lan vi ASSOC khong bi xoa. Chua chung minh (b)
+- 2026-11-03: cl3_repeat.sh 3 lan (3 UE, SST hoan doi): phan loai 3/3 dung ca 3 lan; ue1 51.0/51.5/51.4 -> 14.7/14.5/14.9 Mbps sau ASSOC+cap15%; B (chua ASSOC) 50.8/51.3/51.0 khong doi; ue2 ~699 kbps, ue3 ~59.7 kbps khong doi; ca 3 UE song (results/closedloop_3ue_*_r*.out, results/cl3_runs/)
+- 2026-11-03: hinh v2 (bo 3 giay khoi dong iperf3): UE1 giay 4-8: co so 50.01, cap chua ASSOC 50.01, ASSOC+cap15% 15.87 Mbps (std 0.01/0.01/0.08, 3 lan); UE2 0.70 va UE3 0.06 Mbps khong doi (figures/cl3_*_v2.png). Django viewer: webview/app.py
+- 2026-11-03: cl3 tai B (30M/1000B, 300K/100B, 30K/80B) 3 lan: phan loai UE1 dung 3/3, UE3 dung 3/3, UE2 (URLLC) SAI 3/3 (doan mMTC); UE1 giay 4-8: 30.0 -> 16.6 Mbps sau ASSOC+cap15%, UE2 0.30, UE3 0.03 khong doi; B (chua ASSOC) 30.0 khong doi. Tai A (50M/700K/60K): 9/9 dung. 100% o tai A chi dung cho kich ban do (results/cl3_runs_b/)
+- 2026-11-03: bat dau mo rong 6-10 UE: tao namespace ue4..ue10 (multi-ue.sh -cN tao tung cai); can them IMSI 006..010 vao core (hien co 001..005 va 001010016000006). Chua dung toi gNB/core
+- 2026-11-03: vá start_ue_ns.sh (10.$((200+N)).1.100, N=10 loi truoc do); them IMSI 007..010 vao DB mysql dang chay (007,008=SST1; 009=SST2; 010=SST3; sqn reset 0). Chua bat UE nao, chua do RAM
+- 2026-11-03: ue_scale_test.sh 6: bat 6 UE tuan tu, do RAM/load (results/ue_scale_6.out); chua thu du lieu
+- 2026-11-03: ue_scale_6 OK (6 UE attach, RAM ~330MB/UE, load 1.2->3.7) nhung governor=powersave, chrome=18 tien trinh luc do; thu 10 UE sau khi pkill chrome + governor performance (results/ue_scale_6.out, ue_scale_10.out)
+- 2026-11-03: 10 UE attach OK (RAM ~330MB/UE, kha_dung 1290MB, load 5.3, governor performance). Chay cl10.sh: 10 UE, tai xoay vong embb/urllc/mmtc (embb ue1,4,7,10; urllc 2,5,8; mmtc 3,6,9), A/B/C/D nhu cl3 (results/cl10_*.out)
+- 2026-11-03: cl10.sh (10 UE) that bai: xapp_gmrp_rate assert 'out_len >= max' (sqlite3_wrapper.c:331 to_sql_string_mac_ue) -> gmrp.db rong -> build_dataset KeyError dt_false_count; xapp_slice_cap crash o buoc D (chua ro). Nguyen nhan nghi: buffer SQL co dinh khong du cho 10 UE. Du lieu 3 UE khong anh huong. Can sua flexric sqlite3_wrapper.c hoac ha so UE (results/cl10_runs/150647)
+- 2026-11-03: va flexric sqlite3_wrapper.c: buffer[2048] -> buffer[32768] (MAC/RLC/PDCP ghi theo UE, assert out_len>=max khi nhieu UE); backup .bak10ue, diff results/flexric_sqlite_10ue.diff; build lai monitor xApps; thu N=6 roi 10 bang cl10.sh
+- 2026-11-03: cl10 N=6 (sau va flexric): classify rc=0, khop RNTI 15534/15534, 6 UE song, phan loai dung 4/6 (2 UE URLLC bi doan mMTC, giong tai B cl3); ue1/ue4 eMBB sau ASSOC+cap15%: 8.34->3.65, 8.04->3.87 Mbps, URLLC/mMTC khong doi (results/cl10_n6_*.out)
+- 2026-11-03: cl10 N=10: 7/10 dung (eMBB 4/4, mMTC 3/3, URLLC 0/3 doan mMTC); URLLC 300K/100B bidir sai 8/8 lan (cl3 B x3, n6 x2, n10 x3), URLLC 700K/150B dung 3/3 (cl3 A). eMBB A bao hoa ~4-5 Mbps/UE (4 UE). ASSOC+cap15% chia cho 4 UE (0.9-1.4 Mbps). results/cl10_n10_*.out
+- 2026-11-03: ve figures/cl10_n6_n10.png/pdf tu results/cl10_n6_*.out va cl10_n10_*.out; so lieu: results/cl10_summary.csv
+- 2026-11-03: figures/cl10_n6_n10.png: sua thang truc y chung (0.02-60) va vi tri chu thich; so khop results/cl10_n6_*.out, cl10_n10_*.out
+- 2026-11-03: chay lai L1 seed 964 tren may sach (performance, khong chrome): results/live_py_964.out, live_py_964_check.out. Tieu chi truoc: dong y live-offline 3/3, vong loi<=2, dt_ok 156-165, du_phong chi o vong dau. Run phu KHONG dua vao train/test
+- 2026-11-03: L1 seed 964 (may sach): dong y live-offline 3/3, 0 vong loi, dt_ok 156/162, du_phong 3/44 vong (chi so 0,18,21: khong chi o vong dau); UE3 mMTC doan URLLC (sai, live=offline), chi 21 cua so qua cong; chua ro nguyen nhan (results/live_py_964.out, live_py_964_check.out)
+- 2026-11-03: lap closed-loop cl10.sh: N=6 x2, N=10 x2 (them vao N=6 1514, N=10 1547); ket qua results/cl10_n*_rep*.out. Run 964 (mMTC 4 kbps ngoai vung train) UE3 sai, khong dua vao bang do chinh xac
+- 2026-11-03: lap cl10: N=6 4/6,4/6,4/6; N=10 7/10,10/10,8/10 (results/cl10_n*_rep*.out, cl10_wrong_ues.out); URLLC KHONG luon sai (N=10 rep1 dung 10/10). LUU Y: plot_cl10.py lay file glob [-1] => se doi sang file rep2 khi chay lai
+- 2026-11-03 CHOT: cl10 N=6 x4 lan (4/6 moi lan), N=10 x3 lan (7,10,8 /10); loai cl10_n6_rep2_20261103_1721.out (do dang, khong co bang cuoi). URLLC N=6 0/8, N=10 4/9; eMBB va mMTC khong sai lan nao. plot_cl10.py chua chay lai
+- 2026-11-06: lo chay docker compose down core, dung lai core; DB mat IMSI 007..010 (truoc do chi sua trong mysql dang chay, chua ghi oai_db.sql). Da them lai 007,008=SST1; 009=SST2; 010=SST3 vao DB va oai_db.sql (bak: oai_db.sql.bak_1793899070). Bang AccessAndMobilitySubscriptionData dang rong (step11 co du lieu, chua nap, chua ro co dung truoc day khong). Tiep: cl10.sh N=10 de kiem tra
+- 2026-11-06: cl10 N=10 sau khi dung lai core (down+up): 10 UE attach OK, 10/10 song, phan loai dung 7/10 (eMBB 4/4, mMTC 3/3, URLLC 0/3), khop RNTI 29930; B chi cap eMBB SST1 (ue1, ue7) => SST IMSI 007..010 dung. LUU Y governor=powersave, chrome con 9 tien trinh => KHONG dua vao bang so lieu chinh (results/cl10_n10_after_down_*.out, cl10_runs/003114). Core coi nhu tuong duong ban truoc down; snapshot: docs/core_compose_snapshot.yaml, docs/oai_db_snapshot.sql
+- 2026-11-06: thu Grafana live: cl10_live.sh = cl10.sh + xapp_live_rate ghi ~/live_db/live.db (chi de quan sat/demo, KHONG dua vao bang so lieu chinh); thu N=3 truoc
+- 2026-11-06: cl10_live N=3 loi: xapp_live_rate + xapp_gmrp_rate (cung subscribe MAC/RLC/PDCP/GTP o buoc C) cung abort assoc_rb_tree_extract (13:03:58, 13:04:04), sau do xapp_slice_cap abort 4/4 (giong chuoi 03/11). live.db co du 3 RNTI 13:02:22-13:03:58; UE_SLICE/SLICE rong (gmrp khong subscribe SLICE). Huong sua: 1 xApp live duy nhat chay suot, phan loai tu ban sao live.db cat truoc moc buoc C (cl10_live2.sh, chi demo)
+- 2026-11-06: chay cl10_live2.sh (EMBB=50M, N=3): 1 xApp live duy nhat + annotation giai doan; chi demo, khong dua vao bang so lieu chinh
+- 2026-11-06: cl10_live2.sh EMBB=50M N=3 (results/cl10_runs/131639): KHONG crash (1 xApp live duy nhat), annotation hien; ue1 A 51.1 -> B 14.8 (SST1 nen B bi cap, khong sach) -> D 9.36 (chua ro vi sao thap hon B); phan loai 2/3 (URLLC->mMTC). Dashboard chi ve 1 RNTI (30468) du live.db co du 3 UE; dang chan doan
+- 2026-11-06: live.db co du 3 RNTI (ue1=30468, ue2=54665, ue3=39932) nhung dashboard chi ve ue1: doi sang moi UE mot truy van (run/tools/mkdash.py sinh dashboard theo RNTI, nhan UE tu rnti.txt), bo partitionByValues, panel UE_SLICE (bang rong) va BLER, them panel throughput truc log. gnb.log buoc D: slice1 used=24000 co dinh (=15 PRB x1600) => cap dung; D 9.36 < B 14.8 chua ro vi sao
+- 2026-11-06: cl10_live2.sh tu goi mkdash.py (sau attach va truoc buoc D); chay lai EMBB=50M N=3 de xem 3 duong ue1/ue2/ue3 live va so MCS giua B va D (giai thich D 9.36 < B 14.8)
+- 2026-11-07: cl10_live2.sh EMBB=50M N=3 (results/cl10_runs/134227) THANH CONG: khong crash, dashboard 3 duong ue1/ue2/ue3 co nhan (mkdash.py), thay ro 4 bac A/B/C/D, PRB plateau B,D ~25K/s khop used=24000. ue1 A 51.6 -> B 13.2 -> D 14.7 Mbps; ue2 0.299, ue3 0.030 khong doi; phan loai 2/3 (URLLC->mMTC). D>B lan nay nguoc voi lan 131639 (D 9.36<B 14.8) => nghi dao dong do. governor=powersave, chrome=4 => chi la demo, KHONG dua vao bang so lieu chinh
+- 2026-11-07: Bat dau hoc backend web Bai 0; chi giai thich, khong sua file; doc webview/app.py, mkdash.py, cl10_live2.sh, tom tat kien truc va ve so do luong du lieu
+- 2026-11-07: tao run/tools/sandbox.sh (dung stack + N UE + xapp_live_rate, giu chay, Enter de tat) va sb.sh (ham cap/ld/res/rtt/tag) de chay tay kich ban tranh chap tai nguyen xem tren Grafana; chua chay; chi quan sat/demo, khong dua vao bang so lieu chinh

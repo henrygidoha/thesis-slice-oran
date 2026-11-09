@@ -1,0 +1,8 @@
+[2026-10-28 09:28:12.003] [smf_n2 ] [debug] UL F-TEID, TEID 0x13, IP Address 192.168.70.134
+[2026-10-28 09:28:12.003] [smf_n2 ] [info] QoS parameters: QFI 1, 5QI: 9, Priority level 0, ARP priority level 1
+[2026-10-28 09:28:27.227] [smf_n2 ] [debug] UL F-TEID, TEID 0x14, IP Address 192.168.70.134
+[2026-10-28 09:28:27.227] [smf_n2 ] [info] QoS parameters: QFI 1, 5QI: 9, Priority level 0, ARP priority level 1
+[2026-10-28 09:28:28.276] [smf_n2 ] [debug] UL F-TEID, TEID 0x15, IP Address 192.168.70.134
+[2026-10-28 09:28:28.276] [smf_n2 ] [info] QoS parameters: QFI 1, 5QI: 7, Priority level 0, ARP priority level 1
+[2026-10-28 09:28:28.750] [smf_n2 ] [debug] UL F-TEID, TEID 0x16, IP Address 192.168.70.134
+[2026-10-28 09:28:28.750] [smf_n2 ] [info] QoS parameters: QFI 1, 5QI: 8, Priority level 0, ARP priority level 1

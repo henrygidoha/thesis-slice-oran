@@ -1,0 +1,8 @@
+tmax: 1793429772.223027
+build_dataset time (s): 0.60
+MAC_UE mapping: khop_RNTI 21594 du_phong_thoi_gian 0 du_phong_cuoi 0
+rows after tmax cut: 213, rows passing gate: 177
+cu_ue_id    n  du_doan nhan_that  ket_qua
+       1   59        2         2     dung
+       2   59        1         1     dung
+       3   59        3         3     dung

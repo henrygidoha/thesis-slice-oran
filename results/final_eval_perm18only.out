@@ -1,0 +1,54 @@
+hang 10509 -> 7662 | run {'hard': 30, 'perm': 18}
+
+Cheo cu_ue_id x nhan (HOAN VI; neu hoan vi deu, moi o ~ bang nhau):
+ y           1    2    3
+cu_ue_id               
+1         325  325  321
+2         325  320  326
+3         321  326  324
+
+Huong x profile (HOAN VI):
+ meta_direction  bidir   dl   ul
+profile                        
+embb              109  539  323
+mmtc              159   55  757
+urllc             432  377  162
+
+== base ==
+  CV gan cung        : 0.904 CI_theo_run[0.850,0.953] (90 don vi,30 run)
+  train gan cung->hoan vi: 0.889 CI_theo_run[0.815,0.963] (54 don vi,18 run)
+  CV hoan vi         : 0.865 CI_theo_run[0.785,0.944] (54 don vi,18 run)
+  train hoan vi->gan cung: 0.872 CI_theo_run[0.791,0.943] (90 don vi,30 run)
+  nham lan hard->perm (hang=that 1,2,3): [[917, 54, 0], [108, 809, 54], [0, 110, 861]]
+
+== base [NaN->trung vi] ==
+  CV gan cung        : 0.890 CI_theo_run[0.834,0.945] (90 don vi,30 run)
+  train gan cung->hoan vi: 0.911 CI_theo_run[0.840,0.966] (54 don vi,18 run)
+  CV hoan vi         : 0.852 CI_theo_run[0.760,0.931] (54 don vi,18 run)
+  train hoan vi->gan cung: 0.875 CI_theo_run[0.798,0.944] (90 don vi,30 run)
+
+== base+burst ==
+  CV gan cung        : 0.891 CI_theo_run[0.827,0.950] (90 don vi,30 run)
+  train gan cung->hoan vi: 0.853 CI_theo_run[0.779,0.926] (54 don vi,18 run)
+  CV hoan vi         : 0.850 CI_theo_run[0.775,0.926] (54 don vi,18 run)
+  train hoan vi->gan cung: 0.886 CI_theo_run[0.809,0.955] (90 don vi,30 run)
+
+== chi_toc_do ==
+  CV gan cung        : 0.817 CI_theo_run[0.750,0.888] (90 don vi,30 run)
+  train gan cung->hoan vi: 0.846 CI_theo_run[0.747,0.932] (54 don vi,18 run)
+  CV hoan vi         : 0.793 CI_theo_run[0.700,0.885] (54 don vi,18 run)
+  train hoan vi->gan cung: 0.821 CI_theo_run[0.743,0.898] (90 don vi,30 run)
+
+== chi_kich_thuoc ==
+  CV gan cung        : 0.856 CI_theo_run[0.789,0.911] (90 don vi,30 run)
+  train gan cung->hoan vi: 0.852 CI_theo_run[0.759,0.944] (54 don vi,18 run)
+  CV hoan vi         : 0.889 CI_theo_run[0.815,0.963] (54 don vi,18 run)
+  train hoan vi->gan cung: 0.801 CI_theo_run[0.713,0.879] (90 don vi,30 run)
+
+== chi_MAC ==
+  CV gan cung        : 0.739 CI_theo_run[0.661,0.816] (90 don vi,30 run)
+  train gan cung->hoan vi: 0.768 CI_theo_run[0.696,0.844] (54 don vi,18 run)
+  CV hoan vi         : 0.742 CI_theo_run[0.631,0.850] (54 don vi,18 run)
+  train hoan vi->gan cung: 0.810 CI_theo_run[0.742,0.879] (90 don vi,30 run)
+
+BASELINE xao nhan theo don vi (5 lan, CV hoan vi, base): 0.300 +- 0.048  [2.5%,97.5%]=[0.226,0.360]

@@ -1,0 +1,9 @@
+AMF: 1
+SMF: 1
+UPF: 1
+UDM: 1
+UDR: 1
+AUSF: 1
+tat ca healthy
+Wed Oct 28 11:36:28 AM +07 2026
+Wed Oct 28 05:36:28 CET 2026

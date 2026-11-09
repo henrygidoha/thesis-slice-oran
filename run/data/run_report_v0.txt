@@ -1,0 +1,65 @@
+================================================================================
+BÁO CÁO TỔNG HỢP XỬ LÝ DATASET (build_dataset.py)
+================================================================================
+Số lượng run đã xử lý: 3
+Tổng số hàng (cửa sổ): 213
+Kích thước cửa sổ: 1.0 giây
+File CSV xuất ra: /home/henry/thesis_final_one/run/data/dataset_v0.csv
+File Báo cáo: /home/henry/thesis_final_one/run/data/run_report_v0.txt
+
+1. THỐNG KÊ CHI TIẾT THEO TỪNG RUN:
+--------------------------------------------------------------------------------
+Run: 20261028_115251_sst1_embb (Profile: embb)
+  - Số cửa sổ: 71
+  - Số cửa sổ theo phase: traffic = 54, edge = 17
+  - Tỉ lệ ghép đủ MAC+RLC+PDCP: 71/71 (100.00%)
+  - Số lần counter reset: 0
+  - label_agree: True = 68, False = 0, None = 3 (Độ khớp: 100.0%)
+  - Số NaN theo cột (top): ul_mean_pkt_size: 68, dl_ul_ratio: 68, dl_mean_pkt_size: 12, amf_ue_ngap_id: 3, label_sst: 3
+
+Run: 20261028_114649_sst2_urllc (Profile: urllc)
+  - Số cửa sổ: 71
+  - Số cửa sổ theo phase: traffic = 54, edge = 17
+  - Tỉ lệ ghép đủ MAC+RLC+PDCP: 71/71 (100.00%)
+  - Số lần counter reset: 0
+  - label_agree: True = 66, False = 0, None = 5 (Độ khớp: 100.0%)
+  - Số NaN theo cột (top): dl_mean_pkt_size: 12, ul_mean_pkt_size: 11, dl_ul_ratio: 11, amf_ue_ngap_id: 5, label_sst: 5
+
+Run: 20261028_115557_sst3_mmtc (Profile: mmtc)
+  - Số cửa sổ: 71
+  - Số cửa sổ theo phase: traffic = 53, edge = 18
+  - Tỉ lệ ghép đủ MAC+RLC+PDCP: 71/71 (100.00%)
+  - Số lần counter reset: 0
+  - label_agree: True = 64, False = 0, None = 7 (Độ khớp: 100.0%)
+  - Số NaN theo cột (top): dl_mean_pkt_size: 13, ul_mean_pkt_size: 13, dl_ul_ratio: 13, amf_ue_ngap_id: 7, label_sst: 7
+
+2. BẢNG TRUNG BÌNH THEO PROFILE (PHASE = TRAFFIC):
+--------------------------------------------------------------------------------
+Profile      dl_bytes_per_s   ul_bytes_per_s    dl_pkt_size    ul_pkt_size     d_dl_prb     d_ul_prb
+----------------------------------------------------------------------------------------------------
+embb             1283333.33             0.96        1232.00          52.00     15091.09       958.52
+urllc              49500.00         49503.41         132.00         132.00      2631.20      3684.56
+mmtc                  64.00            64.98          64.00          63.89        60.47       568.13
+
+3. KIỂM SANITY: TỔNG d_txpdu_bytes_pdcp (TRAFFIC PHASE) SO VỚI traffic.txt:
+--------------------------------------------------------------------------------
+Profile embb (20261028_115251_sst1_embb):
+  - Kì vọng trong traffic.txt: 71.6 MBytes (iperf 60s) (~75,078,042 bytes trong 60s)
+  - Tổng d_txpdu_bytes PDCP phase traffic (54s): 69,300,000 bytes (66.09 MB)
+    -> So với kì vọng tỷ lệ 54s (67,570,237 B): lệch +2.56%
+  - Tổng d_txpdu_bytes PDCP toàn bộ run (70s): 74,377,456 bytes (70.93 MB)
+    -> So với kì vọng 60s (75,078,042 B): lệch -0.93%
+
+Profile urllc (20261028_114649_sst2_urllc):
+  - Kì vọng trong traffic.txt: 2.15 MBytes (iperf 60s bidirectional) (~2,254,438 bytes trong 60s)
+  - Tổng d_txpdu_bytes PDCP phase traffic (54s): 2,673,000 bytes (2.55 MB)
+    -> So với kì vọng tỷ lệ 54s (2,028,995 B): lệch +31.74%
+  - Tổng d_txpdu_bytes PDCP toàn bộ run (70s): 2,867,856 bytes (2.74 MB)
+    -> So với kì vọng 60s (2,254,438 B): lệch +27.21%
+
+Profile mmtc (20261028_115557_sst3_mmtc):
+  - Kì vọng trong traffic.txt: 60 packets * 64B (ping 60s) (~3,840 bytes trong 60s)
+  - Tổng d_txpdu_bytes PDCP phase traffic (54s): 3,392 bytes (0.00 MB)
+    -> So với kì vọng tỷ lệ 54s (3,456 B): lệch -1.85%
+  - Tổng d_txpdu_bytes PDCP toàn bộ run (70s): 3,712 bytes (0.00 MB)
+    -> So với kì vọng 60s (3,840 B): lệch -3.33%

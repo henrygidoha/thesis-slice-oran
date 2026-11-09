@@ -1,0 +1,20 @@
+governor=powersave chrome=4
+DASHBOARD san sang: bam F5 trang Grafana
+RAM kha_dung=3274 MB, load=5.17
+--- A baseline
+--- B cap slice1=15% chua ASSOC
+--- C thu DB 20 s + phan loai
+classify rc=0
+cu_ue_id    n  du_doan
+       1   22        1
+       2   22        3
+       3   22        3
+MAC_UE mapping: khop_RNTI 13407 du_phong_thoi_gian 0 du_phong_cuoi 0
+--- D ASSOC theo nhan + cap slice1=15%
+ue1:song ue2:song ue3:song 
+ ue    tai SST dung    doan |        A        B        D (Mbps)
+  1   embb   1    1       1 |   51.600   13.200   14.700
+  2  urllc   1    2       3 |    0.300    0.299    0.299
+  3   mmtc   2    3       3 |    0.030    0.030    0.030
+phan loai dung 2/3
+du lieu: /home/henry/thesis_final_one/results/cl10_runs/134227

@@ -1,0 +1,26 @@
+# hai repo clone: da luu thanh patches/
+/openairinterface5g/
+/flexric/
+# log, du lieu tho, ban sao
+log.txt
+**/log.txt
+*.log
+!results/closedloop_*.log
+run/logs/
+run/core_logs_*/
+run/data/runs/
+run/data/batch_*/
+results/*runs*/
+results/sandbox/
+*.db
+*.db-wal
+*.db-shm
+*.bak*
+core.[0-9]*
+__pycache__/
+*.pyc
+.venv/
+# tai lieu tham khao (ban quyen)
+Scientific based/
+.vscode/
+.ipynb_checkpoints/

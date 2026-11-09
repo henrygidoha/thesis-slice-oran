@@ -1,0 +1,227 @@
+diff --git a/openair2/E2AP/RAN_FUNCTION/CUSTOMIZED/ran_func_slice.c b/openair2/E2AP/RAN_FUNCTION/CUSTOMIZED/ran_func_slice.c
+index 58a39a4943..54d7edd81a 100644
+--- a/openair2/E2AP/RAN_FUNCTION/CUSTOMIZED/ran_func_slice.c
++++ b/openair2/E2AP/RAN_FUNCTION/CUSTOMIZED/ran_func_slice.c
+@@ -4,6 +4,8 @@
+ 
+ #include "ran_func_slice.h"
+ #include "../../flexric/test/rnd/fill_rnd_data_slice.h"
++#include "openair2/LAYER2/NR_MAC_gNB/nr_slice_prb_ctrl.h" // CLOSEDLOOP-SLICE
++#include "common/utils/LOG/log.h" // CLOSEDLOOP-SLICE
+ #include <assert.h>
+ #include <stdio.h>
+ 
+@@ -35,11 +37,33 @@ sm_ag_if_ans_t write_ctrl_slice_sm(void const* data)
+   slice_ctrl_msg_t const* msg = &slice_req_ctrl->msg;
+ 
+   if(msg->type == SLICE_CTRL_SM_V0_ADD){
+-    printf("[E2 Agent]: SLICE CONTROL ADD rx\n");
++    float ratios[NR_SLICE_CTRL_MAX_SLICES] = {0.0f}; // CLOSEDLOOP-SLICE
++    slice_conf_t const* conf = &msg->u.add_mod_slice; // CLOSEDLOOP-SLICE
++    for (size_t i = 0; i < conf->dl.len_slices; i++) { // CLOSEDLOOP-SLICE
++      fr_slice_t const* s = &conf->dl.slices[i]; // CLOSEDLOOP-SLICE
++      uint32_t sid = s->id; // CLOSEDLOOP-SLICE
++      if (sid >= 1 && sid < NR_SLICE_CTRL_MAX_SLICES) { // CLOSEDLOOP-SLICE
++        if (s->params.type == SLICE_ALG_SM_V0_NVS && s->params.u.nvs.conf == SLICE_SM_NVS_V0_CAPACITY) { // CLOSEDLOOP-SLICE
++          ratios[sid] = s->params.u.nvs.u.capacity.u.pct_reserved; // CLOSEDLOOP-SLICE
++        } else if (s->params.type == SLICE_ALG_SM_V0_STATIC) { // CLOSEDLOOP-SLICE
++          ratios[sid] = (float)(s->params.u.sta.pos_high - s->params.u.sta.pos_low) / 100.0f; // CLOSEDLOOP-SLICE
++        } // CLOSEDLOOP-SLICE
++      } // CLOSEDLOOP-SLICE
++    } // CLOSEDLOOP-SLICE
++    nr_slice_ctrl_publish_add(ratios); // CLOSEDLOOP-SLICE
++    LOG_I(NR_MAC, "[CLOSEDLOOP-SLICE] SLICE_CTRL_SM_V0_ADD rx: ratios=[s1=%.2f, s2=%.2f, s3=%.2f]\n", // CLOSEDLOOP-SLICE
++          ratios[1], ratios[2], ratios[3]); // CLOSEDLOOP-SLICE
+   } else if (msg->type == SLICE_CTRL_SM_V0_DEL){
+     printf("[E2 Agent]: SLICE CONTROL DEL rx\n");
+   } else if (msg->type == SLICE_CTRL_SM_V0_UE_SLICE_ASSOC){
+-    printf("[E2 Agent]: SLICE CONTROL ASSOC rx\n");
++    ue_slice_conf_t const* ues = &msg->u.ue_slice; // CLOSEDLOOP-SLICE
++    for (size_t i = 0; i < ues->len_ue_slice; i++) { // CLOSEDLOOP-SLICE
++      uint16_t rnti = ues->ues[i].rnti; // CLOSEDLOOP-SLICE
++      uint8_t dl_id = (uint8_t)ues->ues[i].dl_id; // CLOSEDLOOP-SLICE
++      nr_slice_ctrl_publish_assoc(rnti, dl_id); // CLOSEDLOOP-SLICE
++      LOG_I(NR_MAC, "[CLOSEDLOOP-SLICE] SLICE_CTRL_SM_V0_UE_SLICE_ASSOC rx: rnti=0x%04x -> slice=%u\n", // CLOSEDLOOP-SLICE
++            rnti, dl_id); // CLOSEDLOOP-SLICE
++    } // CLOSEDLOOP-SLICE
+   } else {
+     assert(0!=0 && "Unknown msg_type!");
+   }
+@@ -49,5 +73,3 @@ sm_ag_if_ans_t write_ctrl_slice_sm(void const* data)
+   return ans;
+ 
+ }
+-
+-
+diff --git a/openair2/LAYER2/NR_MAC_gNB/gNB_scheduler_dlsch_default_policies.c b/openair2/LAYER2/NR_MAC_gNB/gNB_scheduler_dlsch_default_policies.c
+index cbe7e2b9f6..68ba38b25a 100644
+--- a/openair2/LAYER2/NR_MAC_gNB/gNB_scheduler_dlsch_default_policies.c
++++ b/openair2/LAYER2/NR_MAC_gNB/gNB_scheduler_dlsch_default_policies.c
+@@ -25,6 +25,12 @@
+ /*Softmodem params*/
+ #include "executables/softmodem-common.h"
+ #include "../../../nfapi/oai_integration/vendor_ext.h"
++#include "nr_slice_prb_ctrl.h" // CLOSEDLOOP-SLICE
++
++nr_slice_conf_t g_slice_cfg[2] = {0}; // CLOSEDLOOP-SLICE
++atomic_int g_slice_active_idx = 0; // CLOSEDLOOP-SLICE
++static uint32_t s_slice_accum_prbs[NR_SLICE_CTRL_MAX_SLICES] = {0}; // CLOSEDLOOP-SLICE
++
+ 
+ // Default RI/PMI selector: reads rank and PMI from CSI feedback for new-tx,
+ // or from HARQ process state for retx.
+@@ -288,12 +294,32 @@ int nr_dl_proportional_fair(const nr_dl_sched_params_t *params, nr_dl_candidate_
+     n++;
+   }
+ 
++  const nr_slice_conf_t *slice_cfg = nr_slice_ctrl_get(); // CLOSEDLOOP-SLICE
++  int slice_cap[NR_SLICE_CTRL_MAX_SLICES] = {0}; // CLOSEDLOOP-SLICE
++  int slice_used[NR_SLICE_CTRL_MAX_SLICES] = {0}; // CLOSEDLOOP-SLICE
++  if (slice_cfg->enabled) { // CLOSEDLOOP-SLICE
++    for (int s = 1; s < NR_SLICE_CTRL_MAX_SLICES; s++) { // CLOSEDLOOP-SLICE
++      slice_cap[s] = (int)(slice_cfg->prb_ratio[s] * max_rbSize); // CLOSEDLOOP-SLICE: floor(prb_ratio * available PRBs)
++    } // CLOSEDLOOP-SLICE
++  } // CLOSEDLOOP-SLICE
++
+   /* allocate up to all UEs checked above */
+   for (int j = 0; j < n_active; j++) {
+     nr_dl_candidate_t *cand = order[j];
+     if (cand->is_retx || cand->pending_bytes == 0 || rbs_ue[j] == 0)
+       continue;
+ 
++    uint8_t slice = 0; // CLOSEDLOOP-SLICE
++    if (slice_cfg->enabled) { // CLOSEDLOOP-SLICE
++      slice = nr_slice_ctrl_get_slice(slice_cfg, cand->rnti, cand->nssai.sst); // CLOSEDLOOP-SLICE
++      if (slice >= 1 && slice < NR_SLICE_CTRL_MAX_SLICES) { // CLOSEDLOOP-SLICE
++        int remaining_slice_prbs = slice_cap[slice] - slice_used[slice]; // CLOSEDLOOP-SLICE
++        if (remaining_slice_prbs < min_rbSize) { // CLOSEDLOOP-SLICE
++          continue; // CLOSEDLOOP-SLICE: hard cap enforced, leave unused PRBs unused
++        } // CLOSEDLOOP-SLICE
++      } // CLOSEDLOOP-SLICE
++    } // CLOSEDLOOP-SLICE
++
+     // give every UE its chunk of data. If total_rbs indicates excess RBs, give
+     // additionally as appropriate.
+     int rb_req = min(rbs_ue[j], n_rb_per_ue);
+@@ -304,15 +330,33 @@ int nr_dl_proportional_fair(const nr_dl_sched_params_t *params, nr_dl_candidate_
+       excess_total_rbs -= excess_ack;
+       DevAssert(excess_total_rbs >= 0);
+     }
++    if (slice_cfg->enabled && slice >= 1 && slice < NR_SLICE_CTRL_MAX_SLICES) { // CLOSEDLOOP-SLICE
++      int remaining_slice_prbs = slice_cap[slice] - slice_used[slice]; // CLOSEDLOOP-SLICE
++      if (rb_req > remaining_slice_prbs) { // CLOSEDLOOP-SLICE
++        rb_req = remaining_slice_prbs; // CLOSEDLOOP-SLICE: cap request to remaining slice quota
++      } // CLOSEDLOOP-SLICE
++    } // CLOSEDLOOP-SLICE
+     int rbStart, rbSize;
+     uint16_t *vrb_map = params->vrb_map[cand->alloc_beam_idx];
+     if (!get_rb_alloc(min_rbSize, rb_req, cand->bwp_start, cand->bwp_size, vrb_map, cand->alloc_slbitmap, &rbStart, &rbSize))
+       continue;
+ 
++    if (slice_cfg->enabled && slice >= 1 && slice < NR_SLICE_CTRL_MAX_SLICES) { // CLOSEDLOOP-SLICE
++      slice_used[slice] += rbSize; // CLOSEDLOOP-SLICE
++      s_slice_accum_prbs[slice] += rbSize; // CLOSEDLOOP-SLICE
++    } // CLOSEDLOOP-SLICE
++
+     int mcs = cand->sched_pdsch.mcs;
+     COMMIT_ALLOC(params, cand, rbStart, rbSize, mcs, n_scheduled);
+   }
+ 
++  if (params->frame % 100 == 0 && params->slot == 0) { // CLOSEDLOOP-SLICE: ~once per second
++    LOG_I(NR_MAC, "[SLICE_ENFORCE] frame=%d used=[%u,%u,%u] cap=[%d,%d,%d] enabled=%d\n", // CLOSEDLOOP-SLICE
++          params->frame, s_slice_accum_prbs[1], s_slice_accum_prbs[2], s_slice_accum_prbs[3], // CLOSEDLOOP-SLICE
++          slice_cap[1], slice_cap[2], slice_cap[3], slice_cfg->enabled ? 1 : 0); // CLOSEDLOOP-SLICE
++    memset(s_slice_accum_prbs, 0, sizeof(s_slice_accum_prbs)); // CLOSEDLOOP-SLICE
++  } // CLOSEDLOOP-SLICE
++
+   return n_scheduled;
+ }
+ 
+diff --git a/openair2/LAYER2/NR_MAC_gNB/nr_slice_prb_ctrl.h b/openair2/LAYER2/NR_MAC_gNB/nr_slice_prb_ctrl.h
+new file mode 100644
+index 0000000000..014011610d
+--- /dev/null
++++ b/openair2/LAYER2/NR_MAC_gNB/nr_slice_prb_ctrl.h
+@@ -0,0 +1,82 @@
++/*
++ * SPDX-License-Identifier: LicenseRef-CSSL-1.0
++ */
++
++#ifndef NR_SLICE_PRB_CTRL_H
++#define NR_SLICE_PRB_CTRL_H
++
++#include <stdbool.h>
++#include <stdint.h>
++#include <stdatomic.h>
++
++#define NR_SLICE_CTRL_MAX_SLICES 4 // CLOSEDLOOP-SLICE: index 1..3 = slice id, 0 unused
++#define NR_SLICE_CTRL_MAX_RNTI_ENTRIES 64 // CLOSEDLOOP-SLICE: fixed size table
++
++typedef struct {
++  uint16_t rnti; // CLOSEDLOOP-SLICE
++  uint8_t slice_id; // CLOSEDLOOP-SLICE: 1..3
++} nr_slice_rnti_entry_t; // CLOSEDLOOP-SLICE
++
++typedef struct {
++  bool enabled; // CLOSEDLOOP-SLICE
++  float prb_ratio[NR_SLICE_CTRL_MAX_SLICES]; // CLOSEDLOOP-SLICE: index 1..3, 0 unused
++  nr_slice_rnti_entry_t rnti_table[NR_SLICE_CTRL_MAX_RNTI_ENTRIES]; // CLOSEDLOOP-SLICE
++  int num_rnti_entries; // CLOSEDLOOP-SLICE
++} nr_slice_conf_t; // CLOSEDLOOP-SLICE
++
++extern nr_slice_conf_t g_slice_cfg[2]; // CLOSEDLOOP-SLICE
++extern atomic_int g_slice_active_idx; // CLOSEDLOOP-SLICE
++
++static inline const nr_slice_conf_t *nr_slice_ctrl_get(void) // CLOSEDLOOP-SLICE
++{
++  int idx = atomic_load_explicit(&g_slice_active_idx, memory_order_acquire); // CLOSEDLOOP-SLICE
++  return &g_slice_cfg[idx]; // CLOSEDLOOP-SLICE
++}
++
++static inline void nr_slice_ctrl_publish_add(const float pct_reserved[NR_SLICE_CTRL_MAX_SLICES]) // CLOSEDLOOP-SLICE
++{
++  int curr = atomic_load_explicit(&g_slice_active_idx, memory_order_relaxed); // CLOSEDLOOP-SLICE
++  int next = 1 - curr; // CLOSEDLOOP-SLICE
++  g_slice_cfg[next] = g_slice_cfg[curr]; // CLOSEDLOOP-SLICE
++  for (int s = 1; s < NR_SLICE_CTRL_MAX_SLICES; s++) { // CLOSEDLOOP-SLICE
++    g_slice_cfg[next].prb_ratio[s] = pct_reserved[s]; // CLOSEDLOOP-SLICE
++  }
++  g_slice_cfg[next].enabled = true; // CLOSEDLOOP-SLICE
++  atomic_store_explicit(&g_slice_active_idx, next, memory_order_release); // CLOSEDLOOP-SLICE
++}
++
++static inline void nr_slice_ctrl_publish_assoc(uint16_t rnti, uint8_t slice_id) // CLOSEDLOOP-SLICE
++{
++  int curr = atomic_load_explicit(&g_slice_active_idx, memory_order_relaxed); // CLOSEDLOOP-SLICE
++  int next = 1 - curr; // CLOSEDLOOP-SLICE
++  g_slice_cfg[next] = g_slice_cfg[curr]; // CLOSEDLOOP-SLICE
++  int found = -1; // CLOSEDLOOP-SLICE
++  for (int i = 0; i < g_slice_cfg[next].num_rnti_entries; i++) { // CLOSEDLOOP-SLICE
++    if (g_slice_cfg[next].rnti_table[i].rnti == rnti) { // CLOSEDLOOP-SLICE
++      found = i; // CLOSEDLOOP-SLICE
++      break; // CLOSEDLOOP-SLICE
++    }
++  }
++  if (found >= 0) { // CLOSEDLOOP-SLICE
++    g_slice_cfg[next].rnti_table[found].slice_id = slice_id; // CLOSEDLOOP-SLICE
++  } else if (g_slice_cfg[next].num_rnti_entries < NR_SLICE_CTRL_MAX_RNTI_ENTRIES) { // CLOSEDLOOP-SLICE
++    int idx = g_slice_cfg[next].num_rnti_entries++; // CLOSEDLOOP-SLICE
++    g_slice_cfg[next].rnti_table[idx].rnti = rnti; // CLOSEDLOOP-SLICE
++    g_slice_cfg[next].rnti_table[idx].slice_id = slice_id; // CLOSEDLOOP-SLICE
++  }
++  atomic_store_explicit(&g_slice_active_idx, next, memory_order_release); // CLOSEDLOOP-SLICE
++}
++
++static inline uint8_t nr_slice_ctrl_get_slice(const nr_slice_conf_t *cfg, uint16_t rnti, uint8_t fallback_sst) // CLOSEDLOOP-SLICE
++{
++  if (cfg != NULL) { // CLOSEDLOOP-SLICE
++    for (int i = 0; i < cfg->num_rnti_entries; i++) { // CLOSEDLOOP-SLICE
++      if (cfg->rnti_table[i].rnti == rnti) { // CLOSEDLOOP-SLICE
++        return cfg->rnti_table[i].slice_id; // CLOSEDLOOP-SLICE
++      }
++    }
++  }
++  return fallback_sst; // CLOSEDLOOP-SLICE
++}
++
++#endif // NR_SLICE_PRB_CTRL_H

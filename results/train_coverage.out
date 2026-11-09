@@ -1,0 +1,17 @@
+TRAIN - so don vi theo profile x huong:
+ dir      bidir  dl  ul
+profile               
+embb         6  20   4
+mmtc         6   6  18
+urllc       11  11   8 
+
+TEST - so don vi theo profile x huong:
+ dir      bidir  dl  ul
+profile               
+embb         2  10   6
+mmtc         3   1  14
+urllc        8   7   3 
+
+TRAIN eMBB huong UL (rate,pkt,dir): [(10973, 1179, 'ul'), (16299, 1239, 'ul'), (16586, 619, 'ul'), (19652, 561, 'ul')]
+TRAIN URLLC goi<=100 (rate,pkt,dir): [(625, 75, 'ul')]
+TRAIN mMTC khong-UL (rate,pkt,dir): [(30, 158, 'bidir'), (83, 67, 'dl'), (90, 60, 'dl'), (126, 127, 'dl'), (149, 41, 'bidir'), (152, 98, 'bidir'), (250, 80, 'bidir'), (258, 97, 'dl'), (267, 122, 'bidir'), (268, 25, 'dl'), (276, 123, 'dl'), (287, 91, 'bidir')]

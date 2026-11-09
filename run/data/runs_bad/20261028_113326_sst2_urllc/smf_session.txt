@@ -1,0 +1,3 @@
+[2026-10-28 05:33:19.907] [smf_n2 ] [debug] UL F-TEID, TEID 0xd, IP Address 192.168.70.134
+[2026-10-28 05:33:19.907] [smf_n2 ] [info] QoS parameters: QFI 1, 5QI: 7, Priority level 0, ARP priority level 1
+[2026-10-28 05:33:19.929] [smf_app] [debug] DL GTP F-TEID (AN F-TEID) 0xb8b2379b 

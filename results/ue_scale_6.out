@@ -1,0 +1,9 @@
+governor: powersave
+chrome: 18
+RAM truoc UE: dung=11480 MB, kha_dung=4164 MB
+UE1 sst=1 imsi=001010000000001 OK | UE tien trinh=2 RSS_UE=371 MB | dung=11731 MB, kha_dung=3913 MB | load=1.16
+UE2 sst=1 imsi=001010000000002 OK | UE tien trinh=4 RSS_UE=743 MB | dung=12041 MB, kha_dung=3603 MB | load=1.75
+UE3 sst=2 imsi=001010000000003 OK | UE tien trinh=6 RSS_UE=1115 MB | dung=12342 MB, kha_dung=3302 MB | load=2.09
+UE4 sst=2 imsi=001010000000004 OK | UE tien trinh=8 RSS_UE=1487 MB | dung=12693 MB, kha_dung=2951 MB | load=2.16
+UE5 sst=3 imsi=001010000000005 OK | UE tien trinh=10 RSS_UE=1858 MB | dung=13029 MB, kha_dung=2615 MB | load=2.80
+UE6 sst=3 imsi=001010000000006 OK | UE tien trinh=12 RSS_UE=2231 MB | dung=13392 MB, kha_dung=2252 MB | load=3.67

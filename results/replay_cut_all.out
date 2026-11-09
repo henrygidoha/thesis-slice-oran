@@ -1,0 +1,540 @@
+== 20261031_135457_multi3ue K=1
+rows to compare: 3
+matched rows: 3
+mismatched cols: 0
+status: OK
+== 20261031_135457_multi3ue K=3
+rows to compare: 9
+matched rows: 9
+mismatched cols: 0
+status: OK
+== 20261031_135457_multi3ue K=5
+rows to compare: 15
+matched rows: 15
+mismatched cols: 0
+status: OK
+== 20261031_135457_multi3ue K=10
+rows to compare: 30
+matched rows: 30
+mismatched cols: 0
+status: OK
+== 20261031_135457_multi3ue K=30
+rows to compare: 90
+matched rows: 90
+mismatched cols: 0
+status: OK
+== 20261031_135457_multi3ue K=50
+rows to compare: 150
+matched rows: 150
+mismatched cols: 0
+status: OK
+== 20261031_135807_multi3ue K=1
+rows to compare: 3
+matched rows: 3
+mismatched cols: 0
+status: OK
+== 20261031_135807_multi3ue K=3
+rows to compare: 9
+matched rows: 9
+mismatched cols: 0
+status: OK
+== 20261031_135807_multi3ue K=5
+rows to compare: 15
+matched rows: 15
+mismatched cols: 0
+status: OK
+== 20261031_135807_multi3ue K=10
+rows to compare: 30
+matched rows: 30
+mismatched cols: 0
+status: OK
+== 20261031_135807_multi3ue K=30
+rows to compare: 90
+matched rows: 90
+mismatched cols: 0
+status: OK
+== 20261031_135807_multi3ue K=50
+rows to compare: 150
+matched rows: 150
+mismatched cols: 0
+status: OK
+== 20261031_140118_multi3ue K=1
+rows to compare: 3
+matched rows: 3
+mismatched cols: 0
+status: OK
+== 20261031_140118_multi3ue K=3
+rows to compare: 9
+matched rows: 9
+mismatched cols: 0
+status: OK
+== 20261031_140118_multi3ue K=5
+rows to compare: 15
+matched rows: 15
+mismatched cols: 0
+status: OK
+== 20261031_140118_multi3ue K=10
+rows to compare: 30
+matched rows: 30
+mismatched cols: 0
+status: OK
+== 20261031_140118_multi3ue K=30
+rows to compare: 90
+matched rows: 90
+mismatched cols: 0
+status: OK
+== 20261031_140118_multi3ue K=50
+rows to compare: 150
+matched rows: 150
+mismatched cols: 0
+status: OK
+== 20261031_140428_multi3ue K=1
+rows to compare: 3
+matched rows: 3
+mismatched cols: 0
+status: OK
+== 20261031_140428_multi3ue K=3
+rows to compare: 9
+matched rows: 9
+mismatched cols: 0
+status: OK
+== 20261031_140428_multi3ue K=5
+rows to compare: 15
+matched rows: 15
+mismatched cols: 0
+status: OK
+== 20261031_140428_multi3ue K=10
+rows to compare: 30
+matched rows: 30
+mismatched cols: 0
+status: OK
+== 20261031_140428_multi3ue K=30
+rows to compare: 90
+matched rows: 90
+mismatched cols: 0
+status: OK
+== 20261031_140428_multi3ue K=50
+rows to compare: 150
+matched rows: 150
+mismatched cols: 0
+status: OK
+== 20261031_140739_multi3ue K=1
+rows to compare: 3
+matched rows: 3
+mismatched cols: 0
+status: OK
+== 20261031_140739_multi3ue K=3
+rows to compare: 9
+matched rows: 9
+mismatched cols: 0
+status: OK
+== 20261031_140739_multi3ue K=5
+rows to compare: 15
+matched rows: 15
+mismatched cols: 0
+status: OK
+== 20261031_140739_multi3ue K=10
+rows to compare: 30
+matched rows: 30
+mismatched cols: 0
+status: OK
+== 20261031_140739_multi3ue K=30
+rows to compare: 90
+matched rows: 90
+mismatched cols: 0
+status: OK
+== 20261031_140739_multi3ue K=50
+rows to compare: 150
+matched rows: 150
+mismatched cols: 0
+status: OK
+== 20261031_141049_multi3ue K=1
+rows to compare: 3
+matched rows: 3
+mismatched cols: 0
+status: OK
+== 20261031_141049_multi3ue K=3
+rows to compare: 9
+matched rows: 9
+mismatched cols: 0
+status: OK
+== 20261031_141049_multi3ue K=5
+rows to compare: 15
+matched rows: 15
+mismatched cols: 0
+status: OK
+== 20261031_141049_multi3ue K=10
+rows to compare: 30
+matched rows: 30
+mismatched cols: 0
+status: OK
+== 20261031_141049_multi3ue K=30
+rows to compare: 90
+matched rows: 90
+mismatched cols: 0
+status: OK
+== 20261031_141049_multi3ue K=50
+rows to compare: 150
+matched rows: 150
+mismatched cols: 0
+status: OK
+== 20261031_141359_multi3ue K=1
+rows to compare: 3
+matched rows: 3
+mismatched cols: 0
+status: OK
+== 20261031_141359_multi3ue K=3
+rows to compare: 9
+matched rows: 9
+mismatched cols: 0
+status: OK
+== 20261031_141359_multi3ue K=5
+rows to compare: 15
+matched rows: 15
+mismatched cols: 0
+status: OK
+== 20261031_141359_multi3ue K=10
+rows to compare: 30
+matched rows: 30
+mismatched cols: 0
+status: OK
+== 20261031_141359_multi3ue K=30
+rows to compare: 90
+matched rows: 90
+mismatched cols: 0
+status: OK
+== 20261031_141359_multi3ue K=50
+rows to compare: 150
+matched rows: 150
+mismatched cols: 0
+status: OK
+== 20261031_141710_multi3ue K=1
+rows to compare: 3
+matched rows: 3
+mismatched cols: 0
+status: OK
+== 20261031_141710_multi3ue K=3
+rows to compare: 9
+matched rows: 9
+mismatched cols: 0
+status: OK
+== 20261031_141710_multi3ue K=5
+rows to compare: 15
+matched rows: 15
+mismatched cols: 0
+status: OK
+== 20261031_141710_multi3ue K=10
+rows to compare: 30
+matched rows: 30
+mismatched cols: 0
+status: OK
+== 20261031_141710_multi3ue K=30
+rows to compare: 90
+matched rows: 90
+mismatched cols: 0
+status: OK
+== 20261031_141710_multi3ue K=50
+rows to compare: 150
+matched rows: 150
+mismatched cols: 0
+status: OK
+== 20261031_142020_multi3ue K=1
+rows to compare: 3
+matched rows: 3
+mismatched cols: 0
+status: OK
+== 20261031_142020_multi3ue K=3
+rows to compare: 9
+matched rows: 9
+mismatched cols: 0
+status: OK
+== 20261031_142020_multi3ue K=5
+rows to compare: 15
+matched rows: 15
+mismatched cols: 0
+status: OK
+== 20261031_142020_multi3ue K=10
+rows to compare: 30
+matched rows: 30
+mismatched cols: 0
+status: OK
+== 20261031_142020_multi3ue K=30
+rows to compare: 90
+matched rows: 90
+mismatched cols: 0
+status: OK
+== 20261031_142020_multi3ue K=50
+rows to compare: 150
+matched rows: 150
+mismatched cols: 0
+status: OK
+== 20261031_142331_multi3ue K=1
+rows to compare: 3
+matched rows: 3
+mismatched cols: 0
+status: OK
+== 20261031_142331_multi3ue K=3
+rows to compare: 9
+matched rows: 9
+mismatched cols: 0
+status: OK
+== 20261031_142331_multi3ue K=5
+rows to compare: 15
+matched rows: 15
+mismatched cols: 0
+status: OK
+== 20261031_142331_multi3ue K=10
+rows to compare: 30
+matched rows: 30
+mismatched cols: 0
+status: OK
+== 20261031_142331_multi3ue K=30
+rows to compare: 90
+matched rows: 90
+mismatched cols: 0
+status: OK
+== 20261031_142331_multi3ue K=50
+rows to compare: 150
+matched rows: 150
+mismatched cols: 0
+status: OK
+== 20261031_142641_multi3ue K=1
+rows to compare: 3
+matched rows: 3
+mismatched cols: 0
+status: OK
+== 20261031_142641_multi3ue K=3
+rows to compare: 9
+matched rows: 9
+mismatched cols: 0
+status: OK
+== 20261031_142641_multi3ue K=5
+rows to compare: 15
+matched rows: 15
+mismatched cols: 0
+status: OK
+== 20261031_142641_multi3ue K=10
+rows to compare: 30
+matched rows: 30
+mismatched cols: 0
+status: OK
+== 20261031_142641_multi3ue K=30
+rows to compare: 90
+matched rows: 90
+mismatched cols: 0
+status: OK
+== 20261031_142641_multi3ue K=50
+rows to compare: 150
+matched rows: 150
+mismatched cols: 0
+status: OK
+== 20261031_142952_multi3ue K=1
+rows to compare: 3
+matched rows: 3
+mismatched cols: 0
+status: OK
+== 20261031_142952_multi3ue K=3
+rows to compare: 9
+matched rows: 9
+mismatched cols: 0
+status: OK
+== 20261031_142952_multi3ue K=5
+rows to compare: 15
+matched rows: 15
+mismatched cols: 0
+status: OK
+== 20261031_142952_multi3ue K=10
+rows to compare: 30
+matched rows: 30
+mismatched cols: 0
+status: OK
+== 20261031_142952_multi3ue K=30
+rows to compare: 90
+matched rows: 90
+mismatched cols: 0
+status: OK
+== 20261031_142952_multi3ue K=50
+rows to compare: 150
+matched rows: 150
+mismatched cols: 0
+status: OK
+== 20261031_143302_multi3ue K=1
+rows to compare: 3
+matched rows: 3
+mismatched cols: 0
+status: OK
+== 20261031_143302_multi3ue K=3
+rows to compare: 9
+matched rows: 9
+mismatched cols: 0
+status: OK
+== 20261031_143302_multi3ue K=5
+rows to compare: 15
+matched rows: 15
+mismatched cols: 0
+status: OK
+== 20261031_143302_multi3ue K=10
+rows to compare: 30
+matched rows: 30
+mismatched cols: 0
+status: OK
+== 20261031_143302_multi3ue K=30
+rows to compare: 90
+matched rows: 90
+mismatched cols: 0
+status: OK
+== 20261031_143302_multi3ue K=50
+rows to compare: 150
+matched rows: 150
+mismatched cols: 0
+status: OK
+== 20261031_143612_multi3ue K=1
+rows to compare: 3
+matched rows: 3
+mismatched cols: 0
+status: OK
+== 20261031_143612_multi3ue K=3
+rows to compare: 9
+matched rows: 9
+mismatched cols: 0
+status: OK
+== 20261031_143612_multi3ue K=5
+rows to compare: 15
+matched rows: 15
+mismatched cols: 0
+status: OK
+== 20261031_143612_multi3ue K=10
+rows to compare: 30
+matched rows: 30
+mismatched cols: 0
+status: OK
+== 20261031_143612_multi3ue K=30
+rows to compare: 90
+matched rows: 90
+mismatched cols: 0
+status: OK
+== 20261031_143612_multi3ue K=50
+rows to compare: 150
+matched rows: 150
+mismatched cols: 0
+status: OK
+== 20261031_143923_multi3ue K=1
+rows to compare: 3
+matched rows: 3
+mismatched cols: 0
+status: OK
+== 20261031_143923_multi3ue K=3
+rows to compare: 9
+matched rows: 9
+mismatched cols: 0
+status: OK
+== 20261031_143923_multi3ue K=5
+rows to compare: 15
+matched rows: 15
+mismatched cols: 0
+status: OK
+== 20261031_143923_multi3ue K=10
+rows to compare: 30
+matched rows: 30
+mismatched cols: 0
+status: OK
+== 20261031_143923_multi3ue K=30
+rows to compare: 90
+matched rows: 90
+mismatched cols: 0
+status: OK
+== 20261031_143923_multi3ue K=50
+rows to compare: 150
+matched rows: 150
+mismatched cols: 0
+status: OK
+== 20261031_144233_multi3ue K=1
+rows to compare: 3
+matched rows: 3
+mismatched cols: 0
+status: OK
+== 20261031_144233_multi3ue K=3
+rows to compare: 9
+matched rows: 9
+mismatched cols: 0
+status: OK
+== 20261031_144233_multi3ue K=5
+rows to compare: 15
+matched rows: 15
+mismatched cols: 0
+status: OK
+== 20261031_144233_multi3ue K=10
+rows to compare: 30
+matched rows: 30
+mismatched cols: 0
+status: OK
+== 20261031_144233_multi3ue K=30
+rows to compare: 90
+matched rows: 90
+mismatched cols: 0
+status: OK
+== 20261031_144233_multi3ue K=50
+rows to compare: 150
+matched rows: 150
+mismatched cols: 0
+status: OK
+== 20261031_144543_multi3ue K=1
+rows to compare: 3
+matched rows: 3
+mismatched cols: 0
+status: OK
+== 20261031_144543_multi3ue K=3
+rows to compare: 9
+matched rows: 9
+mismatched cols: 0
+status: OK
+== 20261031_144543_multi3ue K=5
+rows to compare: 15
+matched rows: 15
+mismatched cols: 0
+status: OK
+== 20261031_144543_multi3ue K=10
+rows to compare: 30
+matched rows: 30
+mismatched cols: 0
+status: OK
+== 20261031_144543_multi3ue K=30
+rows to compare: 90
+matched rows: 90
+mismatched cols: 0
+status: OK
+== 20261031_144543_multi3ue K=50
+rows to compare: 150
+matched rows: 150
+mismatched cols: 0
+status: OK
+== 20261031_144854_multi3ue K=1
+rows to compare: 3
+matched rows: 3
+mismatched cols: 0
+status: OK
+== 20261031_144854_multi3ue K=3
+rows to compare: 9
+matched rows: 9
+mismatched cols: 0
+status: OK
+== 20261031_144854_multi3ue K=5
+rows to compare: 15
+matched rows: 15
+mismatched cols: 0
+status: OK
+== 20261031_144854_multi3ue K=10
+rows to compare: 30
+matched rows: 30
+mismatched cols: 0
+status: OK
+== 20261031_144854_multi3ue K=30
+rows to compare: 90
+matched rows: 90
+mismatched cols: 0
+status: OK
+== 20261031_144854_multi3ue K=50
+rows to compare: 150
+matched rows: 150
+mismatched cols: 0
+status: OK

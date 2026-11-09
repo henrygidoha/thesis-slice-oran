@@ -1,0 +1,13 @@
+governor: performance
+chrome: 18
+RAM truoc UE: dung=11787 MB, kha_dung=3857 MB
+UE1 sst=1 imsi=001010000000001 OK | UE tien trinh=2 RSS_UE=371 MB | dung=12205 MB, kha_dung=3439 MB | load=2.19
+UE2 sst=1 imsi=001010000000002 OK | UE tien trinh=4 RSS_UE=743 MB | dung=12411 MB, kha_dung=3233 MB | load=2.26
+UE3 sst=2 imsi=001010000000003 OK | UE tien trinh=6 RSS_UE=1115 MB | dung=12523 MB, kha_dung=3121 MB | load=2.91
+UE4 sst=2 imsi=001010000000004 OK | UE tien trinh=8 RSS_UE=1486 MB | dung=12866 MB, kha_dung=2778 MB | load=3.31
+UE5 sst=3 imsi=001010000000005 OK | UE tien trinh=10 RSS_UE=1858 MB | dung=13108 MB, kha_dung=2535 MB | load=3.77
+UE6 sst=3 imsi=001010000000006 OK | UE tien trinh=12 RSS_UE=2230 MB | dung=13331 MB, kha_dung=2313 MB | load=3.87
+UE7 sst=1 imsi=001010000000007 OK | UE tien trinh=14 RSS_UE=2602 MB | dung=13629 MB, kha_dung=2015 MB | load=4.27
+UE8 sst=1 imsi=001010000000008 OK | UE tien trinh=16 RSS_UE=2973 MB | dung=13889 MB, kha_dung=1755 MB | load=5.11
+UE9 sst=2 imsi=001010000000009 OK | UE tien trinh=18 RSS_UE=3345 MB | dung=14217 MB, kha_dung=1427 MB | load=5.46
+UE10 sst=3 imsi=001010000000010 OK | UE tien trinh=20 RSS_UE=3717 MB | dung=14354 MB, kha_dung=1290 MB | load=5.31

@@ -1,0 +1,28 @@
+Connecting to host 192.168.70.135, port 5202
+[  5] local 10.0.0.3 port 36100 connected to 192.168.70.135 port 5202
+[  7] local 10.0.0.3 port 37039 connected to 192.168.70.135 port 5202
+[ ID][Role] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5][TX-C]   0.00-1.00   sec  85.5 KBytes   700 Kbits/sec            584  
+[  7][RX-C]   0.00-1.00   sec  85.8 KBytes   703 Kbits/sec  0.529 ms  0/586 (0%)  
+[  5][TX-C]   1.00-2.00   sec  85.5 KBytes   701 Kbits/sec            584  
+[  7][RX-C]   1.00-2.00   sec  85.5 KBytes   701 Kbits/sec  0.489 ms  0/584 (0%)  
+[  5][TX-C]   2.00-3.00   sec  85.4 KBytes   700 Kbits/sec            583  
+[  7][RX-C]   2.00-3.00   sec  85.3 KBytes   698 Kbits/sec  0.416 ms  0/582 (0%)  
+[  5][TX-C]   3.00-4.00   sec  85.4 KBytes   700 Kbits/sec            583  
+[  7][RX-C]   3.00-4.00   sec  85.5 KBytes   701 Kbits/sec  0.308 ms  0/584 (0%)  
+[  5][TX-C]   4.00-5.00   sec  85.4 KBytes   700 Kbits/sec            583  
+[  7][RX-C]   4.00-5.00   sec  85.4 KBytes   700 Kbits/sec  0.337 ms  0/583 (0%)  
+[  5][TX-C]   5.00-6.00   sec  85.5 KBytes   701 Kbits/sec            584  
+[  7][RX-C]   5.00-6.00   sec  85.4 KBytes   700 Kbits/sec  0.351 ms  0/583 (0%)  
+[  5][TX-C]   6.00-7.00   sec  85.4 KBytes   700 Kbits/sec            583  
+[  7][RX-C]   6.00-7.00   sec  85.5 KBytes   701 Kbits/sec  0.309 ms  0/584 (0%)  
+[  5][TX-C]   7.00-8.00   sec  85.5 KBytes   700 Kbits/sec            584  
+[  7][RX-C]   7.00-8.00   sec  85.5 KBytes   700 Kbits/sec  0.459 ms  0/584 (0%)  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID][Role] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5][TX-C]   0.00-8.00   sec   684 KBytes   700 Kbits/sec  0.000 ms  0/4668 (0%)  sender
+[  5][TX-C]   0.00-8.02   sec   684 KBytes   699 Kbits/sec  2.565 ms  0/4668 (0%)  receiver
+[  7][RX-C]   0.00-8.00   sec   685 KBytes   701 Kbits/sec  0.000 ms  0/0 (0%)  sender
+[  7][RX-C]   0.00-8.02   sec   684 KBytes   699 Kbits/sec  0.459 ms  0/4670 (0%)  receiver
+
+iperf Done.

@@ -1,0 +1,5 @@
+MAC_UE | py: hang=23079 rnti=3 span=76.9s | C: hang=21144 rnti=3 span=70.5s
+RLC_bearer | py: hang=22779 rnti=3 span=75.9s | C: hang=21144 rnti=3 span=70.5s
+PDCP_bearer | py: hang=22479 rnti=3 span=74.9s | C: hang=21144 rnti=3 span=70.5s
+GTP_NGUT | py: hang=22179 rnti=3 span=73.9s | C: hang=21144 rnti=3 span=70.5s
+dataset traffic 165 dt_ok 156

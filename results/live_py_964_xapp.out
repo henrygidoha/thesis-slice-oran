@@ -1,0 +1,66 @@
+E2 nodes: 1
+[MAC] truong ind: ['tstamp', 'ue_stats']
+[MAC] phan tu[0]: {'bsr': '0', 'dl_aggr_bytes_sdus': '0', 'dl_aggr_prb': '308', 'dl_aggr_retx_prb': '0', 'dl_aggr_sdus': '30', 'dl_aggr_tbs': '1371', 'dl_bler': '0.002781281480565667', 'dl_curr_tbs': '0', 'dl_harq': "<Swig Object of type 'ui", 'dl_mcs1': '0', 'dl_mcs2': '0', 'dl_num_harq': '4', 'dl_sched_rb': '0', 'frame': '243', 'phr': '48', 'pucch_snr': '21.86420249938965', 'pusch_snr': '50.7254753112793', 'rnti': '31219', 'slot': '0', 'ul_aggr_bytes_sdus': '0', 'ul_aggr_prb': '2919', 'ul_aggr_retx_prb': '0', 'ul_aggr_sdus': '3', 'ul_aggr_tbs': '4942', 'ul_bler': '6.547447028992792e-09', 'ul_curr_tbs': '0', 'ul_harq': "<Swig Object of type 'ui", 'ul_mcs1': '0', 'ul_mcs2': '0', 'ul_num_harq': '4', 'ul_sched_rb': '0', 'wb_cqi': '0'}
+[RLC] truong ind: ['rb_stats', 'tstamp']
+[RLC] phan tu[0]: {'mode': '0', 'rbid': '1', 'rnti': '31219', 'rxbuf_occ_bytes': '0', 'rxbuf_occ_pkts': '0', 'rxpdu_bytes': '115', 'rxpdu_dd_bytes': '0', 'rxpdu_dd_pkts': '0', 'rxpdu_dup_bytes': '0', 'rxpdu_dup_pkts': '0', 'rxpdu_ow_bytes': '0', 'rxpdu_ow_pkts': '0', 'rxpdu_pkts': '3', 'rxpdu_status_bytes': '0', 'rxpdu_status_pkts': '0', 'rxsdu_bytes': '0', 'rxsdu_dd_bytes': '0', 'rxsdu_dd_pkts': '0', 'rxsdu_pkts': '0', 'txbuf_occ_bytes': '0', 'txbuf_occ_pkts': '0', 'txpdu_bytes': '6', 'txpdu_dd_bytes': '0', 'txpdu_dd_pkts': '0', 'txpdu_pkts': '2', 'txpdu_retx_bytes': '0', 'txpdu_retx_pkts': '0', 'txpdu_segmented': '0', 'txpdu_status_bytes': '6', 'txpdu_status_pkts': '2', 'txpdu_wt_ms': '0', 'txsdu_avg_time_to_tx': '0.0', 'txsdu_bytes': '0', 'txsdu_pkts': '2', 'txsdu_wt_us': '0'}
+[PDCP] truong ind: ['rb_stats', 'tstamp']
+[PDCP] phan tu[0]: {'mode': '0', 'rbid': '1', 'rnti': '1', 'rxpdu_bytes': '104', 'rxpdu_dd_bytes': '0', 'rxpdu_dd_pkts': '0', 'rxpdu_oo_bytes': '0', 'rxpdu_oo_pkts': '0', 'rxpdu_pkts': '2', 'rxpdu_ro_count': '0', 'rxpdu_sn': '1', 'rxsdu_bytes': '0', 'rxsdu_pkts': '0', 'txpdu_bytes': '0', 'txpdu_pkts': '0', 'txpdu_sn': '0', 'txsdu_bytes': '98', 'txsdu_pkts': '2'}
+[GTP] truong ind: ['gtp_stats', 'tstamp']
+[GTP] phan tu[0]: {'qfi': '1', 'rnti': '1', 'teidgnb': '282493836', 'teidupf': '1'}
+[MAC] n=401 dt_tstamp median=10000.0 p95=10016 max=10216 | ue/ban tin: {3: 411}
+[RLC] n=311 dt_tstamp median=10000.0 p95=10019 max=10209 | ue/ban tin: {3: 311}
+[PDCP] n=211 dt_tstamp median=10000.0 p95=10009 max=10130 | ue/ban tin: {3: 211}
+[GTP] n=111 dt_tstamp median=10000.0 p95=10013 max=10083 | ue/ban tin: {3: 111}
+try_stop() = True
+[UTIL]: Setting the config -c file to /usr/local/etc/flexric/flexric.conf
+[UTIL]: Setting path -p for the shared libraries to /usr/local/lib/flexric/
+[xAapp]: Initializing ... 
+[xApp]: nearRT-RIC IP Address = 127.0.0.1, PORT = 36422
+[E2 AGENT]: Opening plugin from path = /usr/local/lib/flexric/libmac_sm.so 
+[E2 AGENT]: Opening plugin from path = /usr/local/lib/flexric/librlc_sm.so 
+[E2 AGENT]: Opening plugin from path = /usr/local/lib/flexric/libpdcp_sm.so 
+[E2 AGENT]: Opening plugin from path = /usr/local/lib/flexric/libslice_sm.so 
+[E2 AGENT]: Opening plugin from path = /usr/local/lib/flexric/libtc_sm.so 
+[E2 AGENT]: Opening plugin from path = /usr/local/lib/flexric/libgtp_sm.so 
+[E2 AGENT]: Opening plugin from path = /usr/local/lib/flexric/libkpm_sm.so 
+[E2 AGENT]: Opening plugin from path = /usr/local/lib/flexric/librc_sm.so 
+[E2 AGENT]: Opening plugin from path = /usr/local/lib/flexric/libccc_sm.so 
+[CCC SM Agent]: Initialized with JSON-based encoding
+[NEAR-RIC]: Loading SM ID = 142 with def = MAC_STATS_V0 
+[NEAR-RIC]: Loading SM ID = 143 with def = RLC_STATS_V0 
+[NEAR-RIC]: Loading SM ID = 144 with def = PDCP_STATS_V0 
+[NEAR-RIC]: Loading SM ID = 145 with def = SLICE_STATS_V0 
+[NEAR-RIC]: Loading SM ID = 146 with def = TC_STATS_V0 
+[NEAR-RIC]: Loading SM ID = 148 with def = GTP_STATS_V0 
+[NEAR-RIC]: Loading SM ID = 2 with def = ORAN-E2SM-KPM 
+[NEAR-RIC]: Loading SM ID = 3 with def = ORAN-E2SM-RC 
+[NEAR-RIC]: Loading SM ID = 4 with def = ORAN-E2SM-CCC 
+[xApp]: DB filename = /tmp/xapp_db_1793697488060750 
+ [xApp]: E42 SETUP-REQUEST tx
+[xApp]: E42 SETUP-RESPONSE rx 
+[xApp]: xApp ID = 8 
+[xApp]: E42 RIC SUBSCRIPTION REQUEST tx RAN_FUNC_ID 142 RIC_REQ_ID 1 
+[xApp]: SUBSCRIPTION RESPONSE rx
+[xApp]: Successfully subscribed to RAN_FUNC_ID 142 
+[xApp]: E42 RIC SUBSCRIPTION REQUEST tx RAN_FUNC_ID 143 RIC_REQ_ID 2 
+[xApp]: SUBSCRIPTION RESPONSE rx
+[xApp]: Successfully subscribed to RAN_FUNC_ID 143 
+[xApp]: E42 RIC SUBSCRIPTION REQUEST tx RAN_FUNC_ID 144 RIC_REQ_ID 3 
+[xApp]: SUBSCRIPTION RESPONSE rx
+[xApp]: Successfully subscribed to RAN_FUNC_ID 144 
+[xApp]: E42 RIC SUBSCRIPTION REQUEST tx RAN_FUNC_ID 148 RIC_REQ_ID 4 
+[xApp]: SUBSCRIPTION RESPONSE rx
+[xApp]: Successfully subscribed to RAN_FUNC_ID 148 
+
+[xApp]:Abruptly ending with signal number = 2
+
+[xApp]:Abruptly ending with signal number = 2
+[xApp]: E42 RIC_SUBSCRIPTION_DELETE_REQUEST tx RAN_FUNC_ID 142 RIC_REQ_ID 1 
+[xApp]: E42 SUBSCRIPTION DELETE RESPONSE rx
+[xApp]: E42 RIC_SUBSCRIPTION_DELETE_REQUEST tx RAN_FUNC_ID 143 RIC_REQ_ID 2 
+[xApp]: E42 SUBSCRIPTION DELETE RESPONSE rx
+[xApp]: E42 RIC_SUBSCRIPTION_DELETE_REQUEST tx RAN_FUNC_ID 144 RIC_REQ_ID 3 
+[xApp]: E42 SUBSCRIPTION DELETE RESPONSE rx
+[xApp]: E42 RIC_SUBSCRIPTION_DELETE_REQUEST tx RAN_FUNC_ID 148 RIC_REQ_ID 4 
+[xApp]: E42 SUBSCRIPTION DELETE RESPONSE rx
+[xApp]: Successfully stopped 

@@ -1,0 +1,7 @@
+NGUONG=5.0 kbit/s | 54 don vi, 18 run | cua so qua cong/don vi: min 60
+k=  1  acc_don_vi=0.833  CI_theo_run[0.759,0.907]  (54 don vi)
+k=  3  acc_don_vi=0.889  CI_theo_run[0.815,0.963]  (54 don vi)
+k=  5  acc_don_vi=0.889  CI_theo_run[0.815,0.963]  (54 don vi)
+k= 10  acc_don_vi=0.889  CI_theo_run[0.815,0.963]  (54 don vi)
+k= 20  acc_don_vi=0.889  CI_theo_run[0.815,0.963]  (54 don vi)
+k= 60  acc_don_vi=0.889  CI_theo_run[0.815,0.963]  (54 don vi)

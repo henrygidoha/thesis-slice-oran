@@ -1,0 +1,3 @@
+UE1: iperf3 -u -b 9797K -l 1357 -R
+UE2: iperf3 -u -b 609K -l 207 --bidir
+UE3: iperf3 -u -b 9K -l 111

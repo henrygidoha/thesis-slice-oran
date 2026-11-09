@@ -1,0 +1,2 @@
+xapp_kpm_sst: /home/henry/thesis_final_one/flexric/src/xApp/e42_xapp.c:280: e2_event_loop_xapp: Assertion `*e.p_ev != E42_RIC_SUBSCRIPTION_REQUEST_PENDING_EVENT && "Timeout waiting for Report. Connection lost with the RIC?"' failed.
+timeout: the monitored command dumped core

@@ -1,0 +1,60 @@
+RUN: /home/henry/thesis_final_one/run/data/runs/20261101_150716_multi3ue
+DBX: /tmp/xapp_db_1793520437394418
+[loop] wall=1793520446.3 rc=0 tmax=1793520446.29 build_s=0.14 1:0/chua_du 2:0/chua_du 3:0/chua_du
+[loop] wall=1793520448.3 rc=0 tmax=1793520448.29 build_s=0.13 1:0/chua_du 2:0/chua_du 3:0/chua_du
+[loop] wall=1793520450.3 rc=0 tmax=1793520450.29 build_s=0.15 1:0/chua_du 2:0/chua_du 3:0/chua_du
+[loop] wall=1793520452.3 rc=0 tmax=1793520452.29 build_s=0.23 1:0/chua_du 2:0/chua_du 3:0/chua_du
+[loop] wall=1793520454.3 rc=0 tmax=1793520454.29 build_s=0.26 1:2/chua_du 2:2/chua_du 3:2/chua_du
+[loop] wall=1793520456.3 rc=0 tmax=1793520456.29 build_s=0.31 1:4/1 2:4/2 3:4/3
+[loop] wall=1793520458.3 rc=0 tmax=1793520458.29 build_s=0.26 1:6/1 2:6/3 3:6/3
+[loop] wall=1793520460.3 rc=0 tmax=1793520460.29 build_s=0.28 1:8/1 2:8/3 3:8/3
+[loop] wall=1793520462.3 rc=0 tmax=1793520462.29 build_s=0.38 1:10/1 2:10/3 3:10/3
+[loop] wall=1793520464.3 rc=0 tmax=1793520464.29 build_s=0.35 1:12/1 2:12/3 3:12/3
+[loop] wall=1793520466.3 rc=0 tmax=1793520466.29 build_s=0.36 1:14/1 2:14/3 3:14/3
+[loop] wall=1793520468.3 rc=0 tmax=1793520468.29 build_s=0.47 1:16/1 2:16/3 3:16/3
+[loop] wall=1793520470.3 rc=0 tmax=1793520470.29 build_s=0.49 1:18/1 2:18/3 3:18/3
+[loop] wall=1793520472.3 rc=0 tmax=1793520472.29 build_s=0.57 1:20/1 2:20/3 3:20/3
+[loop] wall=1793520474.3 rc=0 tmax=1793520474.29 build_s=0.51 1:22/1 2:22/3 3:22/3
+[loop] wall=1793520476.3 rc=0 tmax=1793520476.29 build_s=0.68 1:24/1 2:24/3 3:24/3
+[loop] wall=1793520478.3 rc=0 tmax=1793520478.29 build_s=0.66 1:26/1 2:26/3 3:26/3
+[loop] wall=1793520480.3 rc=0 tmax=1793520480.29 build_s=0.76 1:28/1 2:28/3 3:28/3
+[loop] wall=1793520482.3 rc=0 tmax=1793520482.29 build_s=0.73 1:30/1 2:30/3 3:30/3
+[loop] wall=1793520484.3 rc=0 tmax=1793520484.29 build_s=0.75 1:32/1 2:32/3 3:32/3
+[loop] wall=1793520486.3 rc=0 tmax=1793520486.29 build_s=0.84 1:34/1 2:34/3 3:34/3
+[loop] wall=1793520488.3 rc=0 tmax=1793520488.29 build_s=0.84 1:36/1 2:36/3 3:36/3
+[loop] wall=1793520490.3 rc=0 tmax=1793520490.29 build_s=0.95 1:38/1 2:38/3 3:38/3
+[loop] wall=1793520492.3 rc=0 tmax=1793520492.29 build_s=0.99 1:40/1 2:40/3 3:40/3
+[loop] wall=1793520494.3 rc=0 tmax=1793520494.29 build_s=1.07 1:42/1 2:42/3 3:42/3
+[loop] wall=1793520496.3 rc=0 tmax=1793520496.29 build_s=1.09 1:44/1 2:44/3 3:44/3
+[loop] wall=1793520498.3 rc=0 tmax=1793520498.29 build_s=1.24 1:46/1 2:46/3 3:46/3
+[loop] wall=1793520500.3 rc=0 tmax=1793520500.29 build_s=1.21 1:48/1 2:48/3 3:48/3
+[loop] wall=1793520502.3 rc=0 tmax=1793520502.29 build_s=1.26 1:50/1 2:50/3 3:50/3
+[loop] wall=1793520504.3 rc=0 tmax=1793520504.29 build_s=1.42 1:52/1 2:52/3 3:52/3
+[loop] wall=1793520506.3 rc=0 tmax=1793520506.29 build_s=1.51 1:54/1 2:54/3 3:54/3
+[loop] wall=1793520508.3 rc=0 tmax=1793520508.29 build_s=1.56 1:56/1 2:56/3 3:56/3
+[loop] wall=1793520510.3 rc=0 tmax=1793520510.29 build_s=1.49 1:58/1 2:58/3 3:58/3
+[loop] wall=1793520512.3 rc=0 tmax=1793520512.29 build_s=1.08 1:60/1 2:60/3 3:60/3
+[loop] wall=1793520514.3 rc=0 tmax=1793520512.33 build_s=1.30 1:60/1 2:60/3 3:60/3
+[loop] wall=1793520516.3 rc=0 tmax=1793520512.33 build_s=1.06 1:60/1 2:60/3 3:60/3
+[loop] wall=1793520518.3 rc=0 tmax=1793520512.33 build_s=1.59 1:60/1 2:60/3 3:60/3
+[loop] wall=1793520520.3 rc=0 tmax=1793520512.33 build_s=1.39 1:60/1 2:60/3 3:60/3
+[loop] wall=1793520522.3 rc=0 tmax=1793520512.33 build_s=1.37 1:60/1 2:60/3 3:60/3
+[loop] wall=1793520524.3 rc=0 tmax=1793520512.33 build_s=1.51 1:60/1 2:60/3 3:60/3
+[loop] wall=1793520526.3 rc=0 tmax=1793520512.33 build_s=0.83 1:60/1 2:60/3 3:60/3
+[loop] wall=1793520528.3 rc=0 tmax=1793520512.33 build_s=0.73 1:60/1 2:60/3 3:60/3
+[loop] wall=1793520530.3 rc=0 tmax=1793520512.33 build_s=0.70 1:60/1 2:60/3 3:60/3
+[loop] wall=1793520532.3 rc=0 tmax=1793520512.33 build_s=0.72 1:60/1 2:60/3 3:60/3
+[loop] wall=1793520534.3 rc=0 tmax=1793520512.33 build_s=0.70 1:60/1 2:60/3 3:60/3
+Dung: tmax khong tang 20 s lien tiep
+Doi RUN/dataset.csv toi da 120 s...
+
+=== BANG TONG KET CUOI CUNG ===
+cu_ue_id nhan_that  du_doan_live  du_doan_off   dong_y dung/sai    tre_s
+       1         1             1            1       co     dung      2.0
+       2         2             3            3       co      sai      2.0
+       3         3             3            3       co     dung      2.0
+
+=== THONG SO BO SUNG ===
+so vong loi: 0
+so vong co du_phong_tg+du_phong_cuoi > 0: 0
+build_s lon nhat: 1.5857968050404452

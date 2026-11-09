@@ -1,0 +1,6 @@
+cho run moi (gmrp.db xuat hien sau luc nay)...
+theo doi /home/henry/thesis_final_one/run/data/runs/20261031_163926_multi3ue/gmrp.db
+MAC: lag p50=55.03s p95=154.03s max=165.00s | buoc tang tstamp moi lan: median=0.51s max=0.52s | 433 mau
+RLC: lag p50=55.03s p95=154.03s max=165.00s | buoc tang tstamp moi lan: median=0.51s max=0.52s | 433 mau
+PDCP: lag p50=55.03s p95=154.03s max=165.00s | buoc tang tstamp moi lan: median=0.51s max=0.52s | 433 mau
+ghi /home/henry/thesis_final_one/results/live_probe.csv

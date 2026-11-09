@@ -1,0 +1,14 @@
+--- 1. baseline (khong cap)
+[  5]   0.00-8.00   sec  48.3 MBytes  50.7 Mbits/sec  0.094 ms  118/42366 (0.28%)  receiver
+--- 2. thu DB ngan + phan loai (20 s)
+cu_ue_id    n  du_doan
+       1   22        1
+MAC_UE mapping: khop_RNTI 2736 du_phong_thoi_gian 0 du_phong_cuoi 0
+--- 3. nhan UE = 1 -> ap dung quy tac
+label=1 -> CAP=15 100 100
+2026-11-02 14:24:02 [0m[NR_MAC] [CLOSEDLOOP-SLICE] SLICE_CTRL_SM_V0_ADD rx: ratios=[s1=0.15, s2=1.00, s3=1.00]
+--- 4. do lai sau cap
+[  5]   0.00-8.00   sec  28.0 MBytes  29.3 Mbits/sec  0.363 ms  107/24548 (0.44%)  receiver
+--- 5. khoi phuc
+rtt min/avg/max/mdev = 9.575/10.067/10.559/0.492 ms
+du lieu: /tmp/cl_auto_142307

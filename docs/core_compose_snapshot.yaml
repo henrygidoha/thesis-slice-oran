@@ -1,0 +1,244 @@
+name: cn5g
+services:
+  ims:
+    container_name: ims
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - /bin/bash -c "pgrep asterisk"
+      timeout: 2s
+      interval: 5s
+      retries: 10
+    image: oaisoftwarealliance/ims:latest
+    networks:
+      public_net:
+        ipv4_address: 192.168.70.139
+    volumes:
+      - type: bind
+        source: /home/henry/thesis_final_one/cn5g/conf/sip.conf
+        target: /etc/asterisk/sip.conf
+        bind: {}
+      - type: bind
+        source: /home/henry/thesis_final_one/cn5g/conf/users.conf
+        target: /etc/asterisk/users.conf
+        bind: {}
+  mysql:
+    container_name: mysql
+    environment:
+      MYSQL_DATABASE: oai_db
+      MYSQL_PASSWORD: test
+      MYSQL_ROOT_PASSWORD: linux
+      MYSQL_USER: test
+      TZ: Europe/Paris
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - /bin/bash -c "/tmp/mysql-healthcheck.sh"
+      timeout: 2s
+      interval: 5s
+      retries: 10
+    image: mysql:9.6
+    networks:
+      public_net:
+        ipv4_address: 192.168.70.131
+    volumes:
+      - type: bind
+        source: /home/henry/thesis_final_one/cn5g/database/oai_db.sql
+        target: /docker-entrypoint-initdb.d/oai_db.sql
+        bind: {}
+      - type: bind
+        source: /home/henry/thesis_final_one/cn5g/healthscripts/mysql-healthcheck.sh
+        target: /tmp/mysql-healthcheck.sh
+        bind: {}
+  oai-amf:
+    container_name: oai-amf
+    depends_on:
+      mysql:
+        condition: service_started
+        required: true
+      oai-ausf:
+        condition: service_started
+        required: true
+      oai-nrf:
+        condition: service_started
+        required: true
+    environment:
+      TZ: Europe/Paris
+    expose:
+      - 80/tcp
+      - 8080/tcp
+      - 38412/sctp
+    image: oaisoftwarealliance/oai-amf:v2.2.1
+    networks:
+      public_net:
+        ipv4_address: 192.168.70.132
+    volumes:
+      - type: bind
+        source: /home/henry/thesis_final_one/cn5g/conf/config.yaml
+        target: /openair-amf/etc/config.yaml
+        bind: {}
+  oai-ausf:
+    container_name: oai-ausf
+    depends_on:
+      oai-udm:
+        condition: service_started
+        required: true
+    environment:
+      TZ: Europe/Paris
+    expose:
+      - 80/tcp
+      - 8080/tcp
+    image: oaisoftwarealliance/oai-ausf:v2.2.1
+    networks:
+      public_net:
+        ipv4_address: 192.168.70.138
+    volumes:
+      - type: bind
+        source: /home/henry/thesis_final_one/cn5g/conf/config.yaml
+        target: /openair-ausf/etc/config.yaml
+        bind: {}
+  oai-ext-dn:
+    command:
+      - /bin/bash
+      - -c
+      - 'trap : SIGTERM SIGINT; sleep infinity & wait'
+    container_name: oai-ext-dn
+    entrypoint:
+      - /bin/bash
+      - -c
+      - ' ip route add 10.0.0.0/16 via 192.168.70.134 dev eth0; ip route; iperf3 -s
+        -D; sleep infinity'
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - /bin/bash -c "ip r | grep 10.0.0"
+      timeout: 2s
+      interval: 5s
+      retries: 10
+    image: oaisoftwarealliance/trf-gen-cn5g:latest
+    init: true
+    networks:
+      public_net:
+        ipv4_address: 192.168.70.135
+    privileged: true
+  oai-nrf:
+    container_name: oai-nrf
+    environment:
+      TZ: Europe/Paris
+    expose:
+      - 80/tcp
+      - 8080/tcp
+    image: oaisoftwarealliance/oai-nrf:v2.2.1
+    networks:
+      public_net:
+        ipv4_address: 192.168.70.130
+    volumes:
+      - type: bind
+        source: /home/henry/thesis_final_one/cn5g/conf/config.yaml
+        target: /openair-nrf/etc/config.yaml
+        bind: {}
+  oai-smf:
+    container_name: oai-smf
+    depends_on:
+      oai-amf:
+        condition: service_started
+        required: true
+      oai-nrf:
+        condition: service_started
+        required: true
+    environment:
+      TZ: Europe/Paris
+    expose:
+      - 80/tcp
+      - 8080/tcp
+      - 8805/udp
+    image: oaisoftwarealliance/oai-smf:v2.2.1
+    networks:
+      public_net:
+        ipv4_address: 192.168.70.133
+    volumes:
+      - type: bind
+        source: /home/henry/thesis_final_one/cn5g/conf/config.yaml
+        target: /openair-smf/etc/config.yaml
+        bind: {}
+  oai-udm:
+    container_name: oai-udm
+    depends_on:
+      oai-udr:
+        condition: service_started
+        required: true
+    environment:
+      TZ: Europe/Paris
+    expose:
+      - 80/tcp
+      - 8080/tcp
+    image: oaisoftwarealliance/oai-udm:v2.2.1
+    networks:
+      public_net:
+        ipv4_address: 192.168.70.137
+    volumes:
+      - type: bind
+        source: /home/henry/thesis_final_one/cn5g/conf/config.yaml
+        target: /openair-udm/etc/config.yaml
+        bind: {}
+  oai-udr:
+    container_name: oai-udr
+    depends_on:
+      mysql:
+        condition: service_started
+        required: true
+      oai-nrf:
+        condition: service_started
+        required: true
+    environment:
+      TZ: Europe/Paris
+    expose:
+      - 80/tcp
+      - 8080/tcp
+    image: oaisoftwarealliance/oai-udr:v2.2.1
+    networks:
+      public_net:
+        ipv4_address: 192.168.70.136
+    volumes:
+      - type: bind
+        source: /home/henry/thesis_final_one/cn5g/conf/config.yaml
+        target: /openair-udr/etc/config.yaml
+        bind: {}
+  oai-upf:
+    cap_add:
+      - NET_ADMIN
+      - SYS_ADMIN
+    cap_drop:
+      - ALL
+    container_name: oai-upf
+    depends_on:
+      oai-nrf:
+        condition: service_started
+        required: true
+      oai-smf:
+        condition: service_started
+        required: true
+    environment:
+      TZ: Europe/Paris
+    expose:
+      - 2152/udp
+      - 8805/udp
+    image: oaisoftwarealliance/oai-upf:v2.2.1
+    networks:
+      public_net:
+        ipv4_address: 192.168.70.134
+    privileged: true
+    volumes:
+      - type: bind
+        source: /home/henry/thesis_final_one/cn5g/conf/config.yaml
+        target: /openair-upf/etc/config.yaml
+        bind: {}
+networks:
+  public_net:
+    name: oai-cn5g-public-net
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.name: oai-cn5g
+    ipam:
+      config:
+        - subnet: 192.168.70.128/26

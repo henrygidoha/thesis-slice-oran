@@ -1,0 +1,11 @@
+dac_trung,do_quan_trong
+dl_mean_pkt_size,0.157
+txbuf_occ_bytes_max,0.1058
+b_std_dl,0.0837
+ul_mean_pkt_size,0.0446
+d_rxsdu_bytes,0.0413
+b_max_slot_dl,0.0382
+d_txsdu_bytes,0.0342
+dl_curr_tbs_max,0.0336
+dl_bytes_per_s,0.0311
+b_max_slot_ul,0.0293

@@ -1,0 +1,21 @@
+== cl10_n6_20261103_1514.out
+  UE2 urllc that=2 doan=3 A=0.299
+  UE5 urllc that=2 doan=3 A=0.299
+== cl10_n6_rep1_20261103_1715.out
+  UE2 urllc that=2 doan=3 A=0.300
+  UE5 urllc that=2 doan=3 A=0.299
+== cl10_n6_rep1_20261103_1735.out
+  UE2 urllc that=2 doan=3 A=0.300
+  UE5 urllc that=2 doan=3 A=0.300
+== cl10_n6_rep2_20261103_1721.out
+== cl10_n6_rep2_20261103_1741.out
+  UE2 urllc that=2 doan=3 A=0.299
+  UE5 urllc that=2 doan=3 A=0.299
+== cl10_n10_20261103_1547.out
+  UE2 urllc that=2 doan=3 A=0.299
+  UE5 urllc that=2 doan=3 A=0.299
+  UE8 urllc that=2 doan=3 A=0.299
+== cl10_n10_rep1_20261103_1750.out
+== cl10_n10_rep2_20261103_1759.out
+  UE2 urllc that=2 doan=3 A=0.299
+  UE8 urllc that=2 doan=3 A=0.299

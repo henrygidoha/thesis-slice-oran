@@ -1,0 +1,33 @@
+governor=performance chrome=0
+RAM kha_dung=2321 MB, load=4.23
+--- A baseline
+--- B cap slice1=15% chua ASSOC
+--- C thu DB 20 s + phan loai
+classify rc=0
+cu_ue_id    n  du_doan
+       1   21        1
+       2   21        2
+       3   21        3
+       4   21        1
+       5   21        2
+       6   21        3
+       7   21        1
+       8   21        2
+       9   21        3
+      10   21        1
+MAC_UE mapping: khop_RNTI 26750 du_phong_thoi_gian 0 du_phong_cuoi 0
+--- D ASSOC theo nhan + cap slice1=15%
+ue1:song ue2:song ue3:song ue4:song ue5:song ue6:song ue7:song ue8:song ue9:song ue10:song 
+ ue    tai SST dung    doan |        A        B        D (Mbps)
+  1   embb   1    1       1 |    4.210    1.670    0.318
+  2  urllc   1    2       2 |    0.298    0.299    0.298
+  3   mmtc   2    3       3 |    0.030    0.030    0.030
+  4   embb   2    1       1 |    4.210    4.490    0.344
+  5  urllc   3    2       2 |    0.299    0.297    0.297
+  6   mmtc   3    3       3 |    0.030    0.030    0.030
+  7   embb   1    1       1 |    5.240    1.480    0.306
+  8  urllc   1    2       2 |    0.299    0.298    0.298
+  9   mmtc   2    3       3 |    0.030    0.030    0.030
+ 10   embb   3    1       1 |    4.780    4.630    0.434
+phan loai dung 10/10
+du lieu: /home/henry/thesis_final_one/results/cl10_runs/175038

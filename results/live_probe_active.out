@@ -1,0 +1,5 @@
+mau tong=433, mau trong luc run dang ghi=110 (~55s)
+lag (tuoi cua hang moi nhat): p50=0.01s p95=0.02s max=0.51s
+ba bang lech nhau toi da (s): 0.011155843734741211
+ti le lan hoi khong co hang moi: 0.0
+RUN PHU: hang traffic 162 | b_dt_ok True 159 | label_agree False 0

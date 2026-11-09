@@ -1,0 +1,2008 @@
+2026-11-02 14:18:15 CMDLINE: "./nr-softmodem" "-O" "/home/henry/thesis_final_one/run/gnb.conf" "--gNBs.[0].min_rxtxtime" "6" "--rfsim" 
+2026-11-02 14:18:15 [CONFIG] function config_libconfig_init returned 0
+2026-11-02 14:18:15 [UTIL]   running in SA mode (no --phy-test, --do-ra, --nsa option present)
+2026-11-02 14:18:15 [0m[OPT]    OPT disabled
+2026-11-02 14:18:15 [0m[HW]     Version: Branch: develop Abrev. Hash: cfee4c20b4 Date: Fri Oct 23 12:44:13 2026 +0200
+2026-11-02 14:18:15 [0m[GNB_APP] Initialized RAN Context: RC.nb_nr_inst = 1, RC.nb_nr_macrlc_inst = 1, RC.nb_nr_L1_inst = 1, RC.nb_RU = 1, RC.nb_nr_CC[0] = 1
+2026-11-02 14:18:15 [0m[NR_PHY] Initializing gNB RAN context: RC.nb_nr_L1_inst = 1 
+2026-11-02 14:18:15 [0m[NR_PHY] Registered with MAC interface module (0x30e0bfd0)
+2026-11-02 14:18:15 [0m[NR_PHY] Initializing NR L1: RC.nb_nr_L1_inst = 1
+2026-11-02 14:18:15 [0m[NR_PHY] thread cores for L1_RX -1 L1_TX -1
+2026-11-02 14:18:15 [0m[NR_PHY] TX_AMP = 519 (-36 dBFS)
+2026-11-02 14:18:15 [0m[PHY]    No prs_config configuration found..!!
+2026-11-02 14:18:15 [0m[GNB_APP] pdsch_AntennaPorts N1 1 N2 1 XP 1 pusch_AntennaPorts 1
+2026-11-02 14:18:15 [0m[GNB_APP] minTXRXTIME 6
+2026-11-02 14:18:15 [0m[GNB_APP] CSI-RS 0, SRS none, report type 0 (ssb_rsrp), 256 QAM may be on, delta_MCS off, maxMIMO_Layers -1, HARQ feedback enabled, num DLHARQ:16, num ULHARQ:16
+2026-11-02 14:18:15 [0m[GNB_APP] No RedCap configuration found
+2026-11-02 14:18:15 [0m[GNB_APP] No PTRS configuration found
+2026-11-02 14:18:15 [0m[GNB_APP] sr_ProhibitTimer 0, sr_TransMax 64, sr_ProhibitTimer_v1700 0, t300 400, t301 400, t310 2000, n310 10, t311 3000, n311 1, t319 400
+2026-11-02 14:18:15 [0m[NR_MAC] Candidates per PDCCH aggregation level on UESS: L1: 0, L2: 2, L4: 0, L8: 0, L16: 0
+2026-11-02 14:18:15 [0m[RRC]    Read in ServingCellConfigCommon (PhysCellId 0, ABSFREQSSB 621312, DLBand 78, ABSFREQPOINTA 620040, DLBW 106,RACH_TargetReceivedPower -104
+2026-11-02 14:18:15 [0m[NR_MAC] Computing frequency (nrarfcn 621312 => 3319680 KHz, NR band 78
+2026-11-02 14:18:15 [0m[RRC]    absoluteFrequencySSB 621312 corresponds to 3319680000 Hz
+2026-11-02 14:18:15 [0m[NR_MAC] Computing frequency (nrarfcn 620040 => 3300600 KHz, NR band 78
+2026-11-02 14:18:15 [0m[NR_MAC] PUSCH Target 200 RSSI thresh 0 Failure 10, PUCCH Target 200 RSSI thresh 0 Failure 10
+2026-11-02 14:18:15 [0m[UTIL]   threadCreate() for MAC_STATS: creating thread with affinity ffffffff, priority 2
+2026-11-02 14:18:15 [0m[NR_PHY] Copying 0 blacklisted PRB to L1 context
+2026-11-02 14:18:15 [0m[GNB_APP] Beamforming method straight-wire: 1 beams per period, beam duration 1 slot(s), 0 static beam(s), 0 digital beam(s)
+2026-11-02 14:18:15 [0m[NR_MAC] Computing frequency (nrarfcn 620040 => 3300600 KHz, NR band 78
+2026-11-02 14:18:15 [0m[NR_MAC] Computing frequency (nrarfcn 620040 => 3300600 KHz, NR band 78
+2026-11-02 14:18:15 [0m[NR_MAC] Set TX antenna number to 1, Set RX antenna number to 1 (num ssb 1: 80000000,0)
+2026-11-02 14:18:15 [0m[NR_MAC] TDD period index = 6, based on the sum of dl_UL_TransmissionPeriodicity from Pattern1 (5.000000 ms) and Pattern2 (0.000000 ms): Total = 5.000000 ms
+2026-11-02 14:18:15 [0m[NR_MAC] Set TDD configuration period to: 8 DL slots, 3 UL slots, 10 slots per period (NR_TDD_UL_DL_Pattern is 7 DL slots, 2 UL slots, 6 DL symbols, 4 UL symbols)
+2026-11-02 14:18:15 [0m[NR_MAC] Configured 1 TDD patterns (total slots: pattern1 = 10, pattern2 = 0)
+2026-11-02 14:18:15 [0m[NR_PHY] Set TDD Period Configuration: 2 periods per frame, 20 slots to be configured (8 DL, 3 UL)
+2026-11-02 14:18:15 [0m[NR_PHY] TDD period configuration: slot 0 is DOWNLINK
+2026-11-02 14:18:15 [0m[NR_PHY] TDD period configuration: slot 1 is DOWNLINK
+2026-11-02 14:18:15 [0m[NR_PHY] TDD period configuration: slot 2 is DOWNLINK
+2026-11-02 14:18:15 [0m[NR_PHY] TDD period configuration: slot 3 is DOWNLINK
+2026-11-02 14:18:15 [0m[NR_PHY] TDD period configuration: slot 4 is DOWNLINK
+2026-11-02 14:18:15 [0m[NR_PHY] TDD period configuration: slot 5 is DOWNLINK
+2026-11-02 14:18:15 [0m[NR_PHY] TDD period configuration: slot 6 is DOWNLINK
+2026-11-02 14:18:15 [0m[NR_PHY] TDD period configuration: slot 7 is FLEXIBLE: DDDDDDFFFFUUUU
+2026-11-02 14:18:15 [0m[NR_PHY] TDD period configuration: slot 8 is UPLINK
+2026-11-02 14:18:15 [0m[NR_PHY] TDD period configuration: slot 9 is UPLINK
+2026-11-02 14:18:15 [0m[NR_MAC] Command line parameters for OAI UE: -C 3319680000 -r 106 --numerology 1 --band 78 --ssb 516 
+2026-11-02 14:18:15 [0m[PHY]    DL frequency 3319680000 Hz, UL frequency 3319680000 Hz: uldl offset 0 Hz
+2026-11-02 14:18:15 [0m[PHY]    Initializing frame parms for mu 1, N_RB 106, Ncp 0
+2026-11-02 14:18:15 [0m[PHY]    Init: N_RB_DL 106, first_carrier_offset 1412, nb_prefix_samples 144,nb_prefix_samples0 176, ofdm_symbol_size 2048
+2026-11-02 14:18:15 [0m[NR_MAC] TDD period index = 6, based on the sum of dl_UL_TransmissionPeriodicity from Pattern1 (5.000000 ms) and Pattern2 (0.000000 ms): Total = 5.000000 ms
+2026-11-02 14:18:15 [0m[NR_MAC] TDA index 0: start 0 length 13 k2 6
+2026-11-02 14:18:15 [0m[NR_MAC] TDA index 1: start 10 length 3 k2 6
+2026-11-02 14:18:15 [0m[NR_PHY] No positioning_config configuration found..!!
+2026-11-02 14:18:15 [0m[NR_RRC] SIB1 freq: offsetToPointA 86
+2026-11-02 14:18:15 [0m[GNB_APP] F1AP: gNB idx 0 gNB_DU_id 3584, gNB_DU_name gnb-rfsim, TAC 1 MCC/MNC/length 1/1/2 cellID 12345678
+2026-11-02 14:18:15 [0m[GNB_APP] ngran_DU: Configuring Cell 0 for TDD
+2026-11-02 14:18:15 [0m[GNB_APP] Configured DU: cell ID 12345678, PCI 0
+2026-11-02 14:18:15 [0m[GNB_APP] gNB 0: neighbour_list has 0 serving cell(s)
+2026-11-02 14:18:15 [0m[GNB_APP] SDAP UL/DL headers in RRC are present
+2026-11-02 14:18:15 [0m[GNB_APP] gNB 0 SIB2 config: q_Hyst=0 dB, cellReselPrio=0, q_RxLevMin=-56 dBm, t_ReselectionNR=1 s
+2026-11-02 14:18:15 [0m[NR_RRC] NR-DC: 0 combinations configured
+2026-11-02 14:18:15 [0m[GNB_APP] Parsed IPv4 address for NG AMF: 192.168.70.129
+2026-11-02 14:18:15 [0m[UTIL]   threadCreate() for TASK_SCTP: creating thread with affinity ffffffff, priority 50
+2026-11-02 14:18:15 [0m[X2AP]   X2AP is disabled.
+2026-11-02 14:18:15 [0m[UTIL]   threadCreate() for TASK_NGAP: creating thread with affinity ffffffff, priority 50
+2026-11-02 14:18:15 [0m[UTIL]   threadCreate() for TASK_NRPPA: creating thread with affinity ffffffff, priority 50
+2026-11-02 14:18:15 [0m[UTIL]   threadCreate() for TASK_RRC_GNB: creating thread with affinity ffffffff, priority 50
+2026-11-02 14:18:15 [0m[NGAP]   Registered new gNB[0] and macro gNB id 3584
+2026-11-02 14:18:15 [0m[NGAP]   [gNB 0] check the amf registration state
+2026-11-02 14:18:15 [0m[NRPPA]  Starting NRPPA layer
+2026-11-02 14:18:15 [0m[GTPU]   Configuring GTPu
+2026-11-02 14:18:15 [0m[GTPU]   SA mode 
+2026-11-02 14:18:15 [0m[GTPU]   Configuring GTPu address : 192.168.70.129, port : 2152
+2026-11-02 14:18:15 [0m[GTPU]   Initializing UDP for local address 192.168.70.129 with port 2152
+2026-11-02 14:18:15 [0m[NR_RRC] Entering main loop of NR_RRC message task
+2026-11-02 14:18:15 [0m[GTPU]   Created gtpu instance id: 83
+2026-11-02 14:18:15 [0m[UTIL]   threadCreate() for GTPrx_83: creating thread with affinity ffffffff, priority 50
+2026-11-02 14:18:15 [0m[32m[NGAP]   Send NGSetupRequest to AMF
+2026-11-02 14:18:15 [0m[NGAP]   3584 -> 0000e000
+2026-11-02 14:18:15 [0m[NGAP]   Supported PLMN 0: MCC=001 MNC=01
+2026-11-02 14:18:15 [0m[NGAP]   Supported slice (PLMN 0): SST=0x01 SD=000
+2026-11-02 14:18:15 [0m[NGAP]   Supported slice (PLMN 0): SST=0x02 SD=000
+2026-11-02 14:18:15 [0m[NGAP]   Supported slice (PLMN 0): SST=0x03 SD=000
+2026-11-02 14:18:15 [0m[93m[ITTI]   tried to remove a non existing timer
+2026-11-02 14:18:15 [0m[32m[NGAP]   Received NGSetupResponse from AMF
+2026-11-02 14:18:15 [0m[UTIL]   threadCreate() for TASK_GNB_APP: creating thread with affinity ffffffff, priority 50
+2026-11-02 14:18:15 [0m[NR_RRC] Accepting new CU-UP ID 3584 name gnb-rfsim (assoc_id -1)
+2026-11-02 14:18:15 [0m[UTIL]   threadCreate() for TASK_GTPV1_U: creating thread with affinity ffffffff, priority 50
+2026-11-02 14:18:15 [0m[XNAP]   Xn interface disabled (gNB Xn-C address not configured)
+2026-11-02 14:18:15 [0m[GNB_APP] [gNB 0] Received NGAP_REGISTER_GNB_CNF: associated AMF 1
+2026-11-02 14:18:15 [0m[NR_RRC] Received F1 Setup Request from gNB_DU 3584 (gnb-rfsim) on assoc_id -1
+2026-11-02 14:18:15 [0m[NR_RRC] Accepting DU 3584 (gnb-rfsim) (RRC version 17.3.0)
+2026-11-02 14:18:15 [0m[NR_RRC] Added cell 12345678 to DU cells array (total cells = 1)
+2026-11-02 14:18:15 [0m[NR_RRC] DU 3584: Added cell 12345678
+2026-11-02 14:18:15 [0m[NR_RRC] DU 3584 (gnb-rfsim): sending F1 Setup Response
+2026-11-02 14:18:15 [0m[MAC]    received F1 Setup Response from CU (null)
+2026-11-02 14:18:15 [0m[MAC]    CU uses RRC version 17.3.0
+2026-11-02 14:18:15 [0m[MAC]    Clearing the DU's UE states before, if any.
+2026-11-02 14:18:15 [0m[NR_RRC] cell PLMN 001.01 Cell ID 12345678 is in service
+2026-11-02 14:18:15 [0m[MAC]    received gNB-DU configuration update acknowledge
+2026-11-02 14:18:15 [0m[UTIL]   threadCreate() for timer thread: creating thread with affinity ffffffff, priority 2
+2026-11-02 14:18:15 [0m[UTIL]   threadCreate() for time source iq samples: creating thread with affinity ffffffff, priority 2
+2026-11-02 14:18:15 [0m[UTIL]   time manager configuration: [time source: iq_samples] [mode: standalone] [server IP: 127.0.0.1} [server port: 7374] (server IP/port not used)
+2026-11-02 14:18:15 [0m[PHY]    number of L1 instances 1, number of RU 1, number of CPU cores 16
+2026-11-02 14:18:15 [0m[PHY]    RU thread-pool core string -1,-1 (size 2)
+2026-11-02 14:18:15 [0m[UTIL]   threadCreate() for Tpool0_-1: creating thread with affinity ffffffff, priority 97
+2026-11-02 14:18:15 [0m[UTIL]   threadCreate() for Tpool1_-1: creating thread with affinity ffffffff, priority 97
+2026-11-02 14:18:15 [0mAfter RCconfig_NR_E2agent /usr/local/lib/flexric/ 127.0.0.1 
+2026-11-02 14:18:16 [E2 NODE]: mcc = 1 mnc = 1 mnc_digit = 2 nb_id = 3584 
+2026-11-02 14:18:16 [E2 NODE]: Args 127.0.0.1 /usr/local/lib/flexric/ 
+2026-11-02 14:18:16 [E2 AGENT]: nearRT-RIC IP Address = 127.0.0.1, PORT = 36421, RAN type = ngran_gNB, nb_id = 3584
+2026-11-02 14:18:16 [E2 AGENT]: Initializing ... 
+2026-11-02 14:18:16 [E2 AGENT]: Opening plugin from path = /usr/local/lib/flexric/libmac_sm.so 
+2026-11-02 14:18:16 [E2 AGENT]: Opening plugin from path = /usr/local/lib/flexric/librlc_sm.so 
+2026-11-02 14:18:16 [E2 AGENT]: Opening plugin from path = /usr/local/lib/flexric/libpdcp_sm.so 
+2026-11-02 14:18:16 [E2 AGENT]: Opening plugin from path = /usr/local/lib/flexric/libslice_sm.so 
+2026-11-02 14:18:16 [E2 AGENT]: Opening plugin from path = /usr/local/lib/flexric/libtc_sm.so 
+2026-11-02 14:18:16 [E2 AGENT]: Opening plugin from path = /usr/local/lib/flexric/libgtp_sm.so 
+2026-11-02 14:18:16 [E2 AGENT]: Opening plugin from path = /usr/local/lib/flexric/libkpm_sm.so 
+2026-11-02 14:18:16 [E2 AGENT]: Opening plugin from path = /usr/local/lib/flexric/librc_sm.so 
+2026-11-02 14:18:16 [E2 AGENT]: Opening plugin from path = /usr/local/lib/flexric/libccc_sm.so 
+2026-11-02 14:18:16 [CCC SM Agent]: Initialized with JSON-based encoding
+2026-11-02 14:18:16 [UTIL]   threadCreate() for ru_thread: creating thread with affinity ffffffff, priority 97
+2026-11-02 14:18:16 [0m[PHY]    Starting RU 0 (,synch_to_ext_device) on cpu 11
+2026-11-02 14:18:16 [0m[PHY]    Initializing frame parms for mu 1, N_RB 106, Ncp 0
+2026-11-02 14:18:16 [0m[PHY]    Init: N_RB_DL 106, first_carrier_offset 1412, nb_prefix_samples 144,nb_prefix_samples0 176, ofdm_symbol_size 2048
+2026-11-02 14:18:16 [0m[PHY]    fp->scs=30000
+2026-11-02 14:18:16 [0m[PHY]    fp->ofdm_symbol_size=2048
+2026-11-02 14:18:16 [0m[PHY]    fp->nb_prefix_samples0=176
+2026-11-02 14:18:16 [0m[PHY]    fp->nb_prefix_samples=144
+2026-11-02 14:18:16 [0m[PHY]    fp->slots_per_subframe=2
+2026-11-02 14:18:16 [0m[PHY]    fp->samples_per_subframe_wCP=57344
+2026-11-02 14:18:16 [0m[PHY]    fp->samples_per_frame_wCP=573440
+2026-11-02 14:18:16 [0m[PHY]    fp->samples_per_subframe=61440
+2026-11-02 14:18:16 [0m[PHY]    fp->samples_per_frame=614400
+2026-11-02 14:18:16 [0m[PHY]    fp->dl_CarrierFreq=3319680000
+2026-11-02 14:18:16 [0m[PHY]    fp->ul_CarrierFreq=3319680000
+2026-11-02 14:18:16 [0m[PHY]    fp->Nid_cell=0
+2026-11-02 14:18:16 [0m[PHY]    fp->first_carrier_offset=1412
+2026-11-02 14:18:16 [0m[PHY]    fp->ssb_start_subcarrier=0
+2026-11-02 14:18:16 [0m[PHY]    fp->Ncp=0
+2026-11-02 14:18:16 [0m[PHY]    fp->N_RB_DL=106
+2026-11-02 14:18:16 [0m[PHY]    fp->numerology_index=1
+2026-11-02 14:18:16 [0m[PHY]    fp->ofdm_offset_divisor=8
+2026-11-02 14:18:16 [0m[PHY]    fp->threequarter_fs=0
+2026-11-02 14:18:16 [0m[PHY]    fp->sl_CarrierFreq=0
+2026-11-02 14:18:16 [0m[PHY]    fp->N_RB_SL=0
+2026-11-02 14:18:16 [0m[NR_PHY] nb_tx_streams 1, nb_rx_streams 1
+2026-11-02 14:18:16 [0m[PHY]    Setting RF config for N_RB 106, NB_RX 1, NB_TX 1
+2026-11-02 14:18:16 [0m[PHY]    tune_offset 0 Hz, sample_rate 61440000 Hz
+2026-11-02 14:18:16 [0m[PHY]    Channel 0: setting tx_gain offset 0, tx_freq 3319680000 Hz
+2026-11-02 14:18:16 [0m[PHY]    Channel 0: setting rx_gain offset 75, rx_freq 3319680000 Hz
+2026-11-02 14:18:16 [0m[HW]     Running as server waiting opposite rfsimulators to connect
+2026-11-02 14:18:16 [0mInitializing random number generator, seed 4687227643885877854
+2026-11-02 14:18:16 [HW]     [RAU] has loaded RFSIMULATOR device.
+2026-11-02 14:18:16 [0m[PHY]    RU 0 Setting N_TA_offset to 800 samples (UL Freq 3300600, N_RB 106, mu 1)
+2026-11-02 14:18:16 [0m[PHY]    Signaling main thread that RU 0 is ready, sl_ahead 6
+2026-11-02 14:18:16 [0m[PHY]    L1 configured without analog beamforming
+2026-11-02 14:18:17 [0m[PHY]    Attaching RU 0 antenna 0 to gNB antenna 0
+2026-11-02 14:18:17 [0m[UTIL]   threadCreate() for Tpool0_-1: creating thread with affinity ffffffff, priority 97
+2026-11-02 14:18:17 [0m[UTIL]   threadCreate() for Tpool1_-1: creating thread with affinity ffffffff, priority 97
+2026-11-02 14:18:17 [0m[UTIL]   threadCreate() for Tpool2_-1: creating thread with affinity ffffffff, priority 97
+2026-11-02 14:18:17 [0m[UTIL]   threadCreate() for Tpool3_-1: creating thread with affinity ffffffff, priority 97
+2026-11-02 14:18:17 [0m[UTIL]   threadCreate() for Tpool4_-1: creating thread with affinity ffffffff, priority 97
+2026-11-02 14:18:17 [0m[UTIL]   threadCreate() for Tpool5_-1: creating thread with affinity ffffffff, priority 97
+2026-11-02 14:18:17 [0m[UTIL]   threadCreate() for Tpool6_-1: creating thread with affinity ffffffff, priority 97
+2026-11-02 14:18:17 [0m[UTIL]   threadCreate() for Tpool7_-1: creating thread with affinity ffffffff, priority 97
+2026-11-02 14:18:17 [0m[UTIL]   threadCreate() for L1_rx_thread: creating thread with affinity ffffffff, priority 97
+2026-11-02 14:18:17 [0m[UTIL]   threadCreate() for L1_tx_thread: creating thread with affinity ffffffff, priority 97
+2026-11-02 14:18:17 [0m[UTIL]   threadCreate() for L1_stats: creating thread with affinity ffffffff, priority 1
+2026-11-02 14:18:17 [0mTYPE <CTRL-C> TO TERMINATE
+2026-11-02 14:18:17 [PHY]    got sync (L1_stats_thread)
+2026-11-02 14:18:17 [0m[PHY]    got sync (ru_thread)
+2026-11-02 14:18:17 [0m[PHY]    RU 0 rf device ready
+2026-11-02 14:18:17 [0m[PHY]    RU 0 RF started cpu_meas_enabled 0
+2026-11-02 14:18:17 [0m[HW]     No connected device, generating void samples...
+2026-11-02 14:18:17 [0m[E2-AGENT]: E2 SETUP-REQUEST tx 
+2026-11-02 14:18:17 [E2-AGENT]: E2 SETUP RESPONSE rx
+2026-11-02 14:18:17 [E2-AGENT]: Transaction ID E2 SETUP-REQUEST 0 E2 SETUP-RESPONSE 0 
+2026-11-02 14:18:18 [32m[PHY]    Command line parameters for OAI UE: -C 3319680000 -r 106 --numerology 1 --ssb 516 
+2026-11-02 14:18:20 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:18:20 
+2026-11-02 14:18:23 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:18:23 
+2026-11-02 14:18:26 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:18:26 
+2026-11-02 14:18:28 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:18:28 
+2026-11-02 14:18:31 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:18:31 
+2026-11-02 14:18:34 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:18:34 
+2026-11-02 14:18:37 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:18:37 
+2026-11-02 14:18:40 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:18:40 
+2026-11-02 14:18:43 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:18:43 
+2026-11-02 14:18:46 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:18:46 
+2026-11-02 14:18:49 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:18:49 
+2026-11-02 14:18:52 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:18:52 
+2026-11-02 14:18:55 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:18:55 
+2026-11-02 14:18:58 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:18:58 
+2026-11-02 14:19:01 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:19:01 
+2026-11-02 14:19:03 [0m[HW]     Client connects from ::ffff:10.201.1.1:54490
+2026-11-02 14:19:03 [0m[32m[HW]     RFsim: Number of antennas changed from 0 to 1
+2026-11-02 14:19:03 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:19:03 
+2026-11-02 14:19:03 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:19:03 
+2026-11-02 14:19:04 [0m[32m[NR_PHY] [RAPROC] 237.19 Initiating RA procedure with preamble 12, energy 59.7 dB (I0 0, thres 200), delay 0 start symbol 4 freq index 0
+2026-11-02 14:19:04 [0m[32m[NR_MAC] 237.19 UE RA-RNTI 010f TC-RNTI 31aa: initiating RA procedure for RAPID 12 with TA 0 units
+2026-11-02 14:19:04 [0m[NR_MAC] UE 31aa: Sync beam index 0
+2026-11-02 14:19:04 [0m[NR_MAC] UE 31aa: Msg3 scheduled at 238.19 (238.10 TDA 0) start 0 RBs 8
+2026-11-02 14:19:04 [0m[32m[NR_MAC] UE 31aa: 238.10 Generating RA-Msg2 DCI, RA RNTI 0x10f, state 1, preamble_index(RAPID) 12, timing_offset = 0 (estimated distance 0.0 [m])
+2026-11-02 14:19:04 [0m[NR_MAC]  238.19 PUSCH with TC_RNTI 0x31aa received correctly
+2026-11-02 14:19:04 [0m[MAC]    [RAPROC] Received SDU for CCCH length 6 for UE 31aa
+2026-11-02 14:19:04 [0m[RLC]    Activated srb0 for UE 12714
+2026-11-02 14:19:04 [0m[NR_RRC] SRS configured with 1 ports
+2026-11-02 14:19:04 [0m[RLC]    Added srb 1 to UE 12714
+2026-11-02 14:19:04 [0m[NR_MAC] Activating scheduling Msg4 for TC_RNTI 0x31aa (state WAIT_Msg3)
+2026-11-02 14:19:04 [0m[NR_RRC] Decoding CCCH: RNTI 31aa, payload_size 6
+2026-11-02 14:19:04 [0m[32m[NR_RRC] [--] (cellID 0, UE ID 1 RNTI 31aa) Create UE context: CU UE ID 1 DU UE ID 12714 (rnti: 31aa, random ue id 7e379393a8000000)
+2026-11-02 14:19:04 [0m[NR_RRC] Adding new PCell (cell 12345678, assoc_id -1)
+2026-11-02 14:19:04 [0m[RRC]    activate SRB 1 of UE 1
+2026-11-02 14:19:04 [0m[32m[NR_RRC] [DL] (cellID bc614e, UE ID 1 RNTI 31aa) Send RRC Setup
+2026-11-02 14:19:04 [0m[NR_MAC] UE 31aa Generate Msg4: feedback at  239.17, payload 157 bytes, next state nrRA_WAIT_Msg4_MsgB_ACK
+2026-11-02 14:19:04 [0m[32m[NR_MAC]  239.17 UE 31aa: Received Ack of Msg4. CBRA procedure succeeded (UE Connected)
+2026-11-02 14:19:04 [0m[NR_MAC] Adding new UE context with RNTI 0x31aa
+2026-11-02 14:19:04 [0m[32m[NR_RRC] [UL] (cellID bc614e, UE ID 1 RNTI 31aa) Received RRCSetupComplete (RRC_CONNECTED reached)
+2026-11-02 14:19:04 [0m[NGAP]   Selected PLMN in the NG Initial UE Message: MCC=001 MNC=01
+2026-11-02 14:19:04 [0m[NGAP]   UE 1: Selected AMF 'OAI-AMF' (assoc_id 3163) through selected PLMN MCC=001 MNC=01
+2026-11-02 14:19:04 [0m[NGAP]   Create UE context (ID 1) for AMF 'OAI-AMF' (assoc_id 3163)
+2026-11-02 14:19:04 [0m[32m[NR_RRC] [DL] (cellID bc614e, UE ID 1 RNTI 31aa) Send DL Information Transfer [42 bytes]
+2026-11-02 14:19:04 [0m[32m[NR_RRC] [UL] (cellID bc614e, UE ID 1 RNTI 31aa) Received RRC UL Information Transfer [24 bytes]
+2026-11-02 14:19:04 [0m[32m[NR_RRC] [DL] (cellID bc614e, UE ID 1 RNTI 31aa) Send DL Information Transfer [21 bytes]
+2026-11-02 14:19:04 [0m[32m[NR_RRC] [UL] (cellID bc614e, UE ID 1 RNTI 31aa) Received RRC UL Information Transfer [60 bytes]
+2026-11-02 14:19:04 [0m[NGAP]   Initial Context Setup UE RAN ID 1 UE AMF ID 3: 0 PDU session(s)
+2026-11-02 14:19:04 [0m[32m[NR_RRC] [--] (cellID bc614e, UE ID 1 RNTI 31aa) Selected security algorithms: ciphering 0, integrity 2
+2026-11-02 14:19:04 [0m[NR_RRC] [UE 31aa] Saved security key A7
+2026-11-02 14:19:04 [0m[NR_RRC] UE 1 Logical Channel DL-DCCH, Generate SecurityModeCommand (bytes 3)
+2026-11-02 14:19:04 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:19:04 UE RNTI 31aa CU-UE-ID 1 in-sync PH 61 dB PCMAX 20 dBm, average RSRP -43 (1 meas)
+2026-11-02 14:19:04 UE 31aa: dlsch_rounds 7/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.09000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:04 UE 31aa: ulsch_rounds 13/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.09000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 8 SNR 24.4 (+4.4) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:04 UE 31aa: LCID 1, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:04 
+2026-11-02 14:19:04 [0m[32m[NR_RRC] [UL] (cellID bc614e, UE ID 1 RNTI 31aa) Received Security Mode Complete
+2026-11-02 14:19:04 [0m[NR_RRC] UE 1: Logical Channel DL-DCCH, Generate NR UECapabilityEnquiry for band 78 (bytes 8, xid 1)
+2026-11-02 14:19:04 [0m[32m[NR_RRC] [UL] (cellID bc614e, UE ID 1 RNTI 31aa) Received UE capabilities
+2026-11-02 14:19:04 [0m[NR_RRC] Send message to ngap: NGAP_UE_CAPABILITIES_IND
+2026-11-02 14:19:04 [0m[32m[NR_RRC] [DL] (cellID bc614e, UE ID 1 RNTI 31aa) Send DL Information Transfer [61 bytes]
+2026-11-02 14:19:04 [0m[NR_RRC] Send message to sctp: NGAP_InitialContextSetupResponse
+2026-11-02 14:19:04 [0m[32m[NR_RRC] [UL] (cellID bc614e, UE ID 1 RNTI 31aa) Received RRC UL Information Transfer [13 bytes]
+2026-11-02 14:19:04 [0m[32m[NR_RRC] [UL] (cellID bc614e, UE ID 1 RNTI 31aa) Received RRC UL Information Transfer [35 bytes]
+2026-11-02 14:19:04 [0m[NGAP]   PDUSESSIONSetup initiating message
+2026-11-02 14:19:04 [0m[NR_RRC] UE 1: received PDU Session Resource Setup Request
+2026-11-02 14:19:04 [0m[NR_RRC] UE 1: added QoS flow with QFI=1, total number of QoS flows = 1
+2026-11-02 14:19:04 [0m[NR_RRC] Added PDU Session 1, (total nb of sessions = 1)
+2026-11-02 14:19:04 [0m[NR_RRC] UE 1: created new DRB 1 for QFI 1 (5QI 9)
+2026-11-02 14:19:04 [0m[NR_RRC] UE 1: assigned DRB 1 to QFI 1 (5QI 9) in PDU session 1
+2026-11-02 14:19:04 [0m[NR_RRC] PDU Session to Setup: PDU Session ID=1, incoming TEID=0x00000003, Addr=192.168.70.134
+2026-11-02 14:19:04 [0m[32m[NR_RRC] [--] (cellID bc614e, UE ID 1 RNTI 31aa) selecting CU-UP ID 3584 based on exact NSSAI match (1:0xffffff)
+2026-11-02 14:19:04 [0m[RRC]    UE 1 associating to CU-UP assoc_id -1 out of 1 CU-UPs
+2026-11-02 14:19:04 [0m[E1AP]   UE 1: set up PDU session ID 1 (1 bearers)
+2026-11-02 14:19:04 [0m[SDAP]   Creating SDAP entity ue_id=1 pdu_session_id=1
+2026-11-02 14:19:04 [0m[SDAP]   Default DRB for the created SDAP entity: DRB 1 
+2026-11-02 14:19:04 [0m[PDCP]   Added DRB 1 to UE ID 1
+2026-11-02 14:19:04 [0m[GTPU]   N3 GTP-U tunnel: PDUSession=1/UL TEID=0x00000003
+2026-11-02 14:19:04 [0m[GTPU]   [83] UE ID 1: Create tunnel TEID incoming 0x2d8a8385 outgoing 0x3 to remote IPv4 192.168.70.134, IPv6 ::, port 2152
+2026-11-02 14:19:04 [0m[RRC]    activate SRB 2 of UE 1
+2026-11-02 14:19:04 [0m[RLC]    Added srb 2 to UE 12714
+2026-11-02 14:19:04 [0m[RLC]    Added drb 1 to UE 12714
+2026-11-02 14:19:04 [0m[RLC]    Added DRB to UE 12714
+2026-11-02 14:19:04 [0m[RRC]    UE 1 trigger UE context setup request with 1 DRBs
+2026-11-02 14:19:04 [0m[E1AP]   UE 1: updating PDU session ID 1 (0 setup, 1 modify bearers)
+2026-11-02 14:19:04 [0m[PDCP]   DRB 1 re-established
+2026-11-02 14:19:04 [0m[NR_RRC] PDU Session New: status to ESTABLISH for PDU Session 1 
+2026-11-02 14:19:04 [0m[32m[NR_RRC] [DL] (cellID bc614e, UE ID 1 RNTI 31aa) Generate RRCReconfiguration (bytes 313, xid 3)
+2026-11-02 14:19:04 [0m[NR_RRC] Received E1AP Bearer Context Modification Response for UE CU-CP ID 1
+2026-11-02 14:19:04 [0m[RRC]    UE 1: PDU session ID 1 modified 1 bearers, setup 0 bearers
+2026-11-02 14:19:04 [0m[32m[NR_RRC] [UL] (cellID bc614e, UE ID 1 RNTI 31aa) Received RRCReconfigurationComplete
+2026-11-02 14:19:04 [0m[NR_RRC] PDU Session Setup: ID=1, outgoing TEID=0x2d8a8385, Addr=192.168.70.129
+2026-11-02 14:19:04 [0m[NR_RRC] NGAP_PDUSESSION_SETUP_RESP: sending the message
+2026-11-02 14:19:04 [0m[NR_MAC] DU received confirmation of successful RRC Reconfiguration
+2026-11-02 14:19:04 [0m[93m[NR_RRC] NR-DC: UE 1: no NR-DC combination found, NR-DC will not be activated
+2026-11-02 14:19:04 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:19:04 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:04 UE 31aa: dlsch_rounds 15/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.05905 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:04 UE 31aa: ulsch_rounds 49/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.02542 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 17 SNR 23.6 (+3.6) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:04 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:04 
+2026-11-02 14:19:05 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:19:05 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:05 UE 31aa: dlsch_rounds 17/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.04783 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:05 UE 31aa: ulsch_rounds 66/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00646 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.0 (+2.0) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:05 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:05 
+2026-11-02 14:19:05 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:19:05 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:05 UE 31aa: dlsch_rounds 20/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.03487 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:05 UE 31aa: ulsch_rounds 80/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00182 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.3 (+2.3) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:05 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:05 
+2026-11-02 14:19:06 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:19:06 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:06 UE 31aa: dlsch_rounds 22/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.02824 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:06 UE 31aa: ulsch_rounds 97/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00046 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.9 (+1.9) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:06 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:06 
+2026-11-02 14:19:06 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:19:06 UE RNTI 31aa CU-UE-ID 1 in-sync PH 56 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:06 UE 31aa: dlsch_rounds 25/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.02059 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:06 UE 31aa: ulsch_rounds 115/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00013 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 31 SNR 23.1 (+3.1) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:06 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:06 
+2026-11-02 14:19:07 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:19:07 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:07 UE 31aa: dlsch_rounds 27/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.01668 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:07 UE 31aa: ulsch_rounds 130/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00003 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.1 (+2.1) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:07 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:07 
+2026-11-02 14:19:07 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:19:07 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:07 UE 31aa: dlsch_rounds 30/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.01216 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:07 UE 31aa: ulsch_rounds 146/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00001 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.8 (+1.8) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:07 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:07 
+2026-11-02 14:19:07 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:19:07 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:07 UE 31aa: dlsch_rounds 32/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00985 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:07 UE 31aa: ulsch_rounds 161/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.9 (+1.9) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:07 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:07 
+2026-11-02 14:19:08 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:19:08 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:08 UE 31aa: dlsch_rounds 35/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00718 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:08 UE 31aa: ulsch_rounds 179/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 23.0 (+3.0) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:08 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:08 
+2026-11-02 14:19:08 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:19:08 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:08 UE 31aa: dlsch_rounds 37/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00581 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:08 UE 31aa: ulsch_rounds 195/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.8 (+2.8) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:08 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:08 
+2026-11-02 14:19:09 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:19:09 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:09 UE 31aa: dlsch_rounds 41/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00424 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:09 UE 31aa: ulsch_rounds 217/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.6 (+2.6) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:09 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:09 
+2026-11-02 14:19:09 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:19:09 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:09 UE 31aa: dlsch_rounds 43/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00343 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:09 UE 31aa: ulsch_rounds 231/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.9 (+1.9) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:09 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:09 
+2026-11-02 14:19:09 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:19:09 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:09 UE 31aa: dlsch_rounds 46/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00250 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:09 UE 31aa: ulsch_rounds 250/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 17 SNR 22.1 (+2.1) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:09 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:09 
+2026-11-02 14:19:10 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:19:10 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:10 UE 31aa: dlsch_rounds 49/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00182 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:10 UE 31aa: ulsch_rounds 266/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.6 (+2.6) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:10 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:10 
+2026-11-02 14:19:10 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:19:10 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:10 UE 31aa: dlsch_rounds 51/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00148 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:10 UE 31aa: ulsch_rounds 281/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.6 (+2.6) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:10 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:10 
+2026-11-02 14:19:11 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:19:11 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:11 UE 31aa: dlsch_rounds 53/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00133 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:11 UE 31aa: ulsch_rounds 297/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.4 (+2.4) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:11 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:11 
+2026-11-02 14:19:11 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:19:11 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:11 UE 31aa: dlsch_rounds 57/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00108 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:11 UE 31aa: ulsch_rounds 321/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.8 (+1.8) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:11 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:11 
+2026-11-02 14:19:11 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:19:11 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:11 UE 31aa: dlsch_rounds 61/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00087 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:11 UE 31aa: ulsch_rounds 340/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.7 (+2.7) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:11 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:11 
+2026-11-02 14:19:12 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:19:12 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:12 UE 31aa: dlsch_rounds 65/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00071 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:12 UE 31aa: ulsch_rounds 362/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.8 (+1.8) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:12 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:12 
+2026-11-02 14:19:12 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:19:12 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:12 UE 31aa: dlsch_rounds 67/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00064 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:12 UE 31aa: ulsch_rounds 377/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.9 (+1.9) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:12 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:12 
+2026-11-02 14:19:13 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:19:13 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:13 UE 31aa: dlsch_rounds 70/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00046 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:13 UE 31aa: ulsch_rounds 393/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.6 (+2.6) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:13 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:13 
+2026-11-02 14:19:13 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:19:13 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:13 UE 31aa: dlsch_rounds 73/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00034 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:13 UE 31aa: ulsch_rounds 411/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 1 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.8 (+2.8) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:13 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:13 
+2026-11-02 14:19:14 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:19:14 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:14 UE 31aa: dlsch_rounds 75/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00027 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:14 UE 31aa: ulsch_rounds 426/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.9 (+1.9) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:14 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:14 
+2026-11-02 14:19:14 [0m[E2 AGENT]: RIC_SUBSCRIPTION_REQUEST rx RAN_FUNC_ID 145 RIC_REQ_ID 1021
+2026-11-02 14:19:14 [E2-AGENT]: RIC_SUBSCRIPTION_REQUEST rx
+2026-11-02 14:19:14 [NR_MAC] Frame.Slot 256.0
+2026-11-02 14:19:14 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:14 UE 31aa: dlsch_rounds 77/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00022 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:14 UE 31aa: ulsch_rounds 442/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.6 (+2.6) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:14 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:14 
+2026-11-02 14:19:14 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:19:14 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:14 UE 31aa: dlsch_rounds 80/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00016 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:14 UE 31aa: ulsch_rounds 457/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.6 (+2.6) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:14 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:14 
+2026-11-02 14:19:15 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:19:15 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:15 UE 31aa: dlsch_rounds 83/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00012 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:15 UE 31aa: ulsch_rounds 475/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.8 (+2.8) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:15 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:15 
+2026-11-02 14:19:15 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:19:15 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:15 UE 31aa: dlsch_rounds 85/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00010 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:15 UE 31aa: ulsch_rounds 491/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.5 (+2.5) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:15 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:15 
+2026-11-02 14:19:16 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:19:16 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:16 UE 31aa: dlsch_rounds 88/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00007 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:16 UE 31aa: ulsch_rounds 506/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.5 (+2.5) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:16 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:16 
+2026-11-02 14:19:16 [0m[NR_MAC] [CLOSEDLOOP-SLICE] SLICE_CTRL_SM_V0_ADD rx: ratios=[s1=1.00, s2=1.00, s3=1.00]
+2026-11-02 14:19:16 [0m[E2-AGENT]: CONTROL ACKNOWLEDGE tx
+2026-11-02 14:19:16 [NR_MAC] Frame.Slot 896.0
+2026-11-02 14:19:16 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:16 UE 31aa: dlsch_rounds 90/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00006 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:16 UE 31aa: ulsch_rounds 522/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.3 (+2.3) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:16 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:16 
+2026-11-02 14:19:16 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:19:16 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:16 UE 31aa: dlsch_rounds 93/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00004 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:16 UE 31aa: ulsch_rounds 541/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 1 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.2 (+2.2) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:16 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:16 
+2026-11-02 14:19:17 [0m[E2-AGENT]: RIC_SUBSCRIPTION_DELETE_REQUEST rx RAN_FUNC_ID 145  RIC_REQ_ID 1021  
+2026-11-02 14:19:17 [NR_MAC] Frame.Slot 128.0
+2026-11-02 14:19:17 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:17 UE 31aa: dlsch_rounds 95/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00003 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:17 UE 31aa: ulsch_rounds 555/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.5 (+2.5) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:17 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:17 
+2026-11-02 14:19:17 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:19:17 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:17 UE 31aa: dlsch_rounds 99/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00002 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:17 UE 31aa: ulsch_rounds 577/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.5 (+2.5) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:17 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:17 
+2026-11-02 14:19:18 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:19:18 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:18 UE 31aa: dlsch_rounds 101/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00002 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:18 UE 31aa: ulsch_rounds 591/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.8 (+1.8) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:18 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:18 
+2026-11-02 14:19:18 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:19:18 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:18 UE 31aa: dlsch_rounds 104/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00001 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:18 UE 31aa: ulsch_rounds 610/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.7 (+2.7) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:18 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:18 
+2026-11-02 14:19:18 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:19:18 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:18 UE 31aa: dlsch_rounds 106/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00001 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:18 UE 31aa: ulsch_rounds 626/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.5 (+2.5) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:18 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:18 
+2026-11-02 14:19:19 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:19:19 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:19 UE 31aa: dlsch_rounds 109/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00001 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:19 UE 31aa: ulsch_rounds 641/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.5 (+2.5) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:19 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:19 
+2026-11-02 14:19:19 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:19:19 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:19 UE 31aa: dlsch_rounds 111/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00001 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:19 UE 31aa: ulsch_rounds 657/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.2 (+2.2) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:19 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:19 
+2026-11-02 14:19:19 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:19:19 UE RNTI 31aa CU-UE-ID 1 in-sync PH 56 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:19 UE 31aa: dlsch_rounds 114/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:19 UE 31aa: ulsch_rounds 675/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 31 SNR 23.4 (+3.4) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:19 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:19 
+2026-11-02 14:19:20 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:19:20 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:20 UE 31aa: dlsch_rounds 117/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:20 UE 31aa: ulsch_rounds 690/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.4 (+2.4) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:20 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:20 
+2026-11-02 14:19:20 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:19:20 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:20 UE 31aa: dlsch_rounds 119/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:20 UE 31aa: ulsch_rounds 706/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.2 (+2.2) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:20 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:20 
+2026-11-02 14:19:21 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:19:21 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:21 UE 31aa: dlsch_rounds 121/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:21 UE 31aa: ulsch_rounds 721/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.2 (+2.2) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:21 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:21 
+2026-11-02 14:19:21 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:19:21 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:21 UE 31aa: dlsch_rounds 124/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:21 UE 31aa: ulsch_rounds 739/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 23.4 (+3.4) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:21 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:21 
+2026-11-02 14:19:22 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:19:22 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:22 UE 31aa: dlsch_rounds 127/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:22 UE 31aa: ulsch_rounds 755/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.2 (+2.2) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:22 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:22 
+2026-11-02 14:19:22 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:19:22 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:22 UE 31aa: dlsch_rounds 798/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 6 (Qm 2) CCE fail 1
+2026-11-02 14:19:22 UE 31aa: ulsch_rounds 824/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 6 (Qm 2 deltaMCS 0) NPRB 5 SNR 23.0 (+3.0) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:22 UE 31aa: LCID 1,2,4, goodput DL    5.44 UL    0.01 Mbps
+2026-11-02 14:19:22 
+2026-11-02 14:19:22 [0m[NR_MAC] [SLICE_ENFORCE] frame=800 used=[143554,0,0] cap=[106,106,106] enabled=1
+2026-11-02 14:19:23 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:19:23 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:23 UE 31aa: dlsch_rounds 2350/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 19 (Qm 6) CCE fail 1
+2026-11-02 14:19:23 UE 31aa: ulsch_rounds 901/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 18 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.9 (+2.9) RSSI -41.2 CCE fail 0
+2026-11-02 14:19:23 UE 31aa: LCID 1,2,4, goodput DL   31.36 UL    0.01 Mbps
+2026-11-02 14:19:23 
+2026-11-02 14:19:23 [0m[NR_MAC] [SLICE_ENFORCE] frame=900 used=[165750,0,0] cap=[106,106,106] enabled=1
+2026-11-02 14:19:23 [0m[NR_MAC] [SLICE_ENFORCE] frame=1000 used=[51037,0,0] cap=[106,106,106] enabled=1
+2026-11-02 14:19:23 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:19:23 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:23 UE 31aa: dlsch_rounds 3233/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:23 UE 31aa: ulsch_rounds 981/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 23.4 (+3.4) RSSI -41.6 CCE fail 0
+2026-11-02 14:19:23 UE 31aa: LCID 1,2,4, goodput DL   23.62 UL    0.03 Mbps
+2026-11-02 14:19:23 
+2026-11-02 14:19:24 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:19:24 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:24 UE 31aa: dlsch_rounds 4009/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:24 UE 31aa: ulsch_rounds 1061/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.1 (+2.1) RSSI -41.9 CCE fail 0
+2026-11-02 14:19:24 UE 31aa: LCID 1,2,4, goodput DL   20.91 UL    0.04 Mbps
+2026-11-02 14:19:24 
+2026-11-02 14:19:24 [0m[NR_MAC] [SLICE_ENFORCE] frame=200 used=[64650,0,0] cap=[106,106,106] enabled=1
+2026-11-02 14:19:24 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:19:24 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:24 UE 31aa: dlsch_rounds 4762/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:24 UE 31aa: ulsch_rounds 1139/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.8 (+2.8) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:24 UE 31aa: LCID 1,2,4, goodput DL   20.75 UL    0.05 Mbps
+2026-11-02 14:19:24 
+2026-11-02 14:19:24 [0m[NR_MAC] [SLICE_ENFORCE] frame=300 used=[26616,0,0] cap=[106,106,106] enabled=1
+2026-11-02 14:19:25 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:19:25 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:25 UE 31aa: dlsch_rounds 5492/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:25 UE 31aa: ulsch_rounds 1220/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.2 (+2.2) RSSI -41.9 CCE fail 0
+2026-11-02 14:19:25 UE 31aa: LCID 1,2,4, goodput DL   19.87 UL    0.05 Mbps
+2026-11-02 14:19:25 
+2026-11-02 14:19:25 [0m[NR_MAC] [SLICE_ENFORCE] frame=400 used=[28150,0,0] cap=[106,106,106] enabled=1
+2026-11-02 14:19:25 [0m[NR_MAC] [SLICE_ENFORCE] frame=500 used=[26360,0,0] cap=[106,106,106] enabled=1
+2026-11-02 14:19:25 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:19:25 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:25 UE 31aa: dlsch_rounds 6235/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:25 UE 31aa: ulsch_rounds 1301/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 23.0 (+3.0) RSSI -41.9 CCE fail 0
+2026-11-02 14:19:25 UE 31aa: LCID 1,2,4, goodput DL   19.31 UL    0.05 Mbps
+2026-11-02 14:19:25 
+2026-11-02 14:19:26 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:19:26 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:26 UE 31aa: dlsch_rounds 6986/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:26 UE 31aa: ulsch_rounds 1381/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 23.3 (+3.3) RSSI -41.9 CCE fail 0
+2026-11-02 14:19:26 UE 31aa: LCID 1,2,4, goodput DL   20.61 UL    0.05 Mbps
+2026-11-02 14:19:26 
+2026-11-02 14:19:26 [0m[NR_MAC] [SLICE_ENFORCE] frame=700 used=[56366,0,0] cap=[106,106,106] enabled=1
+2026-11-02 14:19:26 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:19:26 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:26 UE 31aa: dlsch_rounds 7731/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:26 UE 31aa: ulsch_rounds 1459/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 23.3 (+3.3) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:26 UE 31aa: LCID 1,2,4, goodput DL   19.81 UL    0.05 Mbps
+2026-11-02 14:19:26 
+2026-11-02 14:19:26 [0m[NR_MAC] [SLICE_ENFORCE] frame=800 used=[27285,0,0] cap=[106,106,106] enabled=1
+2026-11-02 14:19:27 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:19:27 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:27 UE 31aa: dlsch_rounds 8459/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:27 UE 31aa: ulsch_rounds 1540/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 21.6 (+1.6) RSSI -41.8 CCE fail 0
+2026-11-02 14:19:27 UE 31aa: LCID 1,2,4, goodput DL   19.62 UL    0.05 Mbps
+2026-11-02 14:19:27 
+2026-11-02 14:19:27 [0m[NR_MAC] [SLICE_ENFORCE] frame=1000 used=[55457,0,0] cap=[106,106,106] enabled=1
+2026-11-02 14:19:27 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:19:27 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:27 UE 31aa: dlsch_rounds 9224/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:27 UE 31aa: ulsch_rounds 1621/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 21.7 (+1.7) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:27 UE 31aa: LCID 1,2,4, goodput DL   20.55 UL    0.05 Mbps
+2026-11-02 14:19:27 
+2026-11-02 14:19:27 [0m[NR_MAC] [SLICE_ENFORCE] frame=0 used=[7500,0,0] cap=[106,106,106] enabled=1
+2026-11-02 14:19:28 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:19:28 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:28 UE 31aa: dlsch_rounds 9983/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:28 UE 31aa: ulsch_rounds 1701/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.2 (+2.2) RSSI -41.9 CCE fail 0
+2026-11-02 14:19:28 UE 31aa: LCID 1,2,4, goodput DL   19.81 UL    0.05 Mbps
+2026-11-02 14:19:28 
+2026-11-02 14:19:28 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:19:28 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:28 UE 31aa: dlsch_rounds 10743/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:28 UE 31aa: ulsch_rounds 1779/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.8 (+2.8) RSSI -41.9 CCE fail 0
+2026-11-02 14:19:28 UE 31aa: LCID 1,2,4, goodput DL   20.72 UL    0.05 Mbps
+2026-11-02 14:19:28 
+2026-11-02 14:19:29 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:19:29 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:29 UE 31aa: dlsch_rounds 11515/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:29 UE 31aa: ulsch_rounds 1857/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.8 (+2.8) RSSI -41.9 CCE fail 0
+2026-11-02 14:19:29 UE 31aa: LCID 1,2,4, goodput DL   21.21 UL    0.05 Mbps
+2026-11-02 14:19:29 
+2026-11-02 14:19:29 [0m[NR_MAC] [SLICE_ENFORCE] frame=400 used=[115138,0,0] cap=[106,106,106] enabled=1
+2026-11-02 14:19:29 [0m[NR_MAC] [SLICE_ENFORCE] frame=500 used=[27517,0,0] cap=[106,106,106] enabled=1
+2026-11-02 14:19:29 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:19:29 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:29 UE 31aa: dlsch_rounds 12266/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:29 UE 31aa: ulsch_rounds 1935/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.8 (+2.8) RSSI -41.9 CCE fail 0
+2026-11-02 14:19:29 UE 31aa: LCID 1,2,4, goodput DL   20.47 UL    0.05 Mbps
+2026-11-02 14:19:29 
+2026-11-02 14:19:30 [0m[NR_MAC] [SLICE_ENFORCE] frame=600 used=[30179,0,0] cap=[106,106,106] enabled=1
+2026-11-02 14:19:30 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:19:30 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:30 UE 31aa: dlsch_rounds 13097/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:30 UE 31aa: ulsch_rounds 2015/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.4 (+2.4) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:30 UE 31aa: LCID 1,2,4, goodput DL   21.94 UL    0.05 Mbps
+2026-11-02 14:19:30 
+2026-11-02 14:19:30 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:19:30 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:30 UE 31aa: dlsch_rounds 13479/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:30 UE 31aa: ulsch_rounds 2070/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 24 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.6 (+2.6) RSSI -41.8 CCE fail 0
+2026-11-02 14:19:30 UE 31aa: LCID 1,2,4, goodput DL    7.09 UL    0.05 Mbps
+2026-11-02 14:19:30 
+2026-11-02 14:19:31 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:19:31 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:31 UE 31aa: dlsch_rounds 13482/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 25 (Qm 6) CCE fail 1
+2026-11-02 14:19:31 UE 31aa: ulsch_rounds 2084/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 12 (Qm 4 deltaMCS 0) NPRB 5 SNR 21.8 (+1.8) RSSI -41.6 CCE fail 0
+2026-11-02 14:19:31 UE 31aa: LCID 1,2,4, goodput DL    0.92 UL    0.03 Mbps
+2026-11-02 14:19:31 
+2026-11-02 14:19:31 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:19:31 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:31 UE 31aa: dlsch_rounds 13484/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 23 (Qm 6) CCE fail 1
+2026-11-02 14:19:31 UE 31aa: ulsch_rounds 2099/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.8 (+1.8) RSSI -41.7 CCE fail 0
+2026-11-02 14:19:31 UE 31aa: LCID 1,2,4, goodput DL    0.12 UL    0.02 Mbps
+2026-11-02 14:19:31 
+2026-11-02 14:19:31 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:19:31 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:31 UE 31aa: dlsch_rounds 13487/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 20 (Qm 6) CCE fail 1
+2026-11-02 14:19:31 UE 31aa: ulsch_rounds 2117/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.9 (+2.9) RSSI -41.8 CCE fail 0
+2026-11-02 14:19:31 UE 31aa: LCID 1,2,4, goodput DL    0.02 UL    0.01 Mbps
+2026-11-02 14:19:31 
+2026-11-02 14:19:32 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:19:32 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:32 UE 31aa: dlsch_rounds 13490/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 17 (Qm 6) CCE fail 1
+2026-11-02 14:19:32 UE 31aa: ulsch_rounds 2133/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.8 (+1.8) RSSI -41.9 CCE fail 0
+2026-11-02 14:19:32 UE 31aa: LCID 1,2,4, goodput DL    0.01 UL    0.01 Mbps
+2026-11-02 14:19:32 
+2026-11-02 14:19:32 [0m[E2 AGENT]: RIC_SUBSCRIPTION_REQUEST rx RAN_FUNC_ID 145 RIC_REQ_ID 1023
+2026-11-02 14:19:32 [E2-AGENT]: RIC_SUBSCRIPTION_REQUEST rx
+2026-11-02 14:19:32 [NR_MAC] Frame.Slot 384.0
+2026-11-02 14:19:32 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:32 UE 31aa: dlsch_rounds 13492/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 15 (Qm 4) CCE fail 1
+2026-11-02 14:19:32 UE 31aa: ulsch_rounds 2148/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.7 (+2.7) RSSI -41.9 CCE fail 0
+2026-11-02 14:19:32 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:32 
+2026-11-02 14:19:33 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:19:33 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:33 UE 31aa: dlsch_rounds 13494/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 13 (Qm 4) CCE fail 1
+2026-11-02 14:19:33 UE 31aa: ulsch_rounds 2164/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.5 (+2.5) RSSI -41.9 CCE fail 0
+2026-11-02 14:19:33 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:33 
+2026-11-02 14:19:33 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:19:33 UE RNTI 31aa CU-UE-ID 1 in-sync PH 56 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:33 UE 31aa: dlsch_rounds 13497/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 10 (Qm 4) CCE fail 1
+2026-11-02 14:19:33 UE 31aa: ulsch_rounds 2182/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 31 SNR 22.8 (+2.8) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:33 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:33 
+2026-11-02 14:19:33 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:19:33 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:33 UE 31aa: dlsch_rounds 13500/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 7 (Qm 2) CCE fail 1
+2026-11-02 14:19:33 UE 31aa: ulsch_rounds 2197/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.8 (+1.8) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:33 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:33 
+2026-11-02 14:19:34 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:19:34 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:34 UE 31aa: dlsch_rounds 13502/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 5 (Qm 2) CCE fail 1
+2026-11-02 14:19:34 UE 31aa: ulsch_rounds 2213/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.6 (+2.6) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:34 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:34 
+2026-11-02 14:19:34 [0m[NR_MAC] [CLOSEDLOOP-SLICE] SLICE_CTRL_SM_V0_ADD rx: ratios=[s1=0.15, s2=1.00, s3=1.00]
+2026-11-02 14:19:34 [0m[E2-AGENT]: CONTROL ACKNOWLEDGE tx
+2026-11-02 14:19:34 [NR_MAC] Frame.Slot 0.0
+2026-11-02 14:19:34 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:34 UE 31aa: dlsch_rounds 13504/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 4 (Qm 2) CCE fail 1
+2026-11-02 14:19:34 UE 31aa: ulsch_rounds 2228/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.7 (+2.7) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:34 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:34 
+2026-11-02 14:19:35 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:19:35 UE RNTI 31aa CU-UE-ID 1 in-sync PH 56 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:35 UE 31aa: dlsch_rounds 13509/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 1 (Qm 2) CCE fail 1
+2026-11-02 14:19:35 UE 31aa: ulsch_rounds 2253/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 31 SNR 22.8 (+2.8) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:35 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:35 
+2026-11-02 14:19:35 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:19:35 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:35 UE 31aa: dlsch_rounds 13511/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:35 UE 31aa: ulsch_rounds 2268/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.9 (+1.9) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:35 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:35 
+2026-11-02 14:19:35 [0m[E2-AGENT]: RIC_SUBSCRIPTION_DELETE_REQUEST rx RAN_FUNC_ID 145  RIC_REQ_ID 1023  
+2026-11-02 14:19:35 [NR_MAC] Frame.Slot 384.0
+2026-11-02 14:19:35 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:35 UE 31aa: dlsch_rounds 13513/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:35 UE 31aa: ulsch_rounds 2284/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.6 (+2.6) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:35 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:35 
+2026-11-02 14:19:36 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:19:36 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:36 UE 31aa: dlsch_rounds 13515/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:36 UE 31aa: ulsch_rounds 2299/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.7 (+2.7) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:36 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:36 
+2026-11-02 14:19:36 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:19:36 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:36 UE 31aa: dlsch_rounds 13519/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:36 UE 31aa: ulsch_rounds 2317/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.9 (+2.9) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:36 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:36 
+2026-11-02 14:19:37 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:19:37 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:37 UE 31aa: dlsch_rounds 13521/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:37 UE 31aa: ulsch_rounds 2333/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.7 (+2.7) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:37 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:37 
+2026-11-02 14:19:37 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:19:37 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:37 UE 31aa: dlsch_rounds 13523/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:37 UE 31aa: ulsch_rounds 2348/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.7 (+2.7) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:37 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:37 
+2026-11-02 14:19:37 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:19:37 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:37 UE 31aa: dlsch_rounds 13526/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:37 UE 31aa: ulsch_rounds 2364/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.4 (+2.4) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:37 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:37 
+2026-11-02 14:19:38 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:19:38 UE RNTI 31aa CU-UE-ID 1 in-sync PH 56 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:38 UE 31aa: dlsch_rounds 13529/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:38 UE 31aa: ulsch_rounds 2383/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 31 SNR 23.3 (+3.3) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:38 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:38 
+2026-11-02 14:19:38 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:19:38 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:38 UE 31aa: dlsch_rounds 13531/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:38 UE 31aa: ulsch_rounds 2397/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.6 (+2.6) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:38 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:38 
+2026-11-02 14:19:39 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:19:39 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:39 UE 31aa: dlsch_rounds 13533/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:39 UE 31aa: ulsch_rounds 2414/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.0 (+2.0) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:39 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:39 
+2026-11-02 14:19:39 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:19:39 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:39 UE 31aa: dlsch_rounds 13536/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:39 UE 31aa: ulsch_rounds 2428/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.3 (+2.3) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:39 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:39 
+2026-11-02 14:19:39 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:19:39 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:39 UE 31aa: dlsch_rounds 13655/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 1 (Qm 2) CCE fail 1
+2026-11-02 14:19:39 UE 31aa: ulsch_rounds 2473/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 2 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.0 (+2.0) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:39 UE 31aa: LCID 1,2,4, goodput DL    0.10 UL    0.01 Mbps
+2026-11-02 14:19:39 
+2026-11-02 14:19:40 [0m[NR_MAC] [SLICE_ENFORCE] frame=700 used=[46999,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:40 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:19:40 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:40 UE 31aa: dlsch_rounds 15207/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 14 (Qm 4) CCE fail 1
+2026-11-02 14:19:40 UE 31aa: ulsch_rounds 2540/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 13 (Qm 4 deltaMCS 0) NPRB 5 SNR 22.5 (+2.5) RSSI -41.5 CCE fail 0
+2026-11-02 14:19:40 UE 31aa: LCID 1,2,4, goodput DL    2.94 UL    0.01 Mbps
+2026-11-02 14:19:40 
+2026-11-02 14:19:40 [0m[NR_MAC] [SLICE_ENFORCE] frame=800 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:40 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:19:40 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:40 UE 31aa: dlsch_rounds 16759/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 27 (Qm 6) CCE fail 1
+2026-11-02 14:19:40 UE 31aa: ulsch_rounds 2616/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 25 (Qm 6 deltaMCS 0) NPRB 5 SNR 23.3 (+3.3) RSSI -41.4 CCE fail 0
+2026-11-02 14:19:40 UE 31aa: LCID 1,2,4, goodput DL    8.85 UL    0.02 Mbps
+2026-11-02 14:19:40 
+2026-11-02 14:19:40 [0m[NR_MAC] [SLICE_ENFORCE] frame=900 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:41 [0m[NR_MAC] [SLICE_ENFORCE] frame=1000 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:41 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:19:41 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:41 UE 31aa: dlsch_rounds 18311/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:41 UE 31aa: ulsch_rounds 2692/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.7 (+2.7) RSSI -41.9 CCE fail 0
+2026-11-02 14:19:41 UE 31aa: LCID 1,2,4, goodput DL   12.53 UL    0.04 Mbps
+2026-11-02 14:19:41 
+2026-11-02 14:19:41 [0m[NR_MAC] [SLICE_ENFORCE] frame=0 used=[5760,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:41 [0m[NR_MAC] [SLICE_ENFORCE] frame=100 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:41 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:19:41 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:41 UE 31aa: dlsch_rounds 19863/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:41 UE 31aa: ulsch_rounds 2768/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.5 (+2.5) RSSI -41.9 CCE fail 0
+2026-11-02 14:19:41 UE 31aa: LCID 1,2,4, goodput DL   13.01 UL    0.04 Mbps
+2026-11-02 14:19:41 
+2026-11-02 14:19:42 [0m[NR_MAC] [SLICE_ENFORCE] frame=200 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:42 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:19:42 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:42 UE 31aa: dlsch_rounds 21415/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:42 UE 31aa: ulsch_rounds 2840/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.8 (+2.8) RSSI -41.9 CCE fail 0
+2026-11-02 14:19:42 UE 31aa: LCID 1,2,4, goodput DL   13.07 UL    0.05 Mbps
+2026-11-02 14:19:42 
+2026-11-02 14:19:42 [0m[NR_MAC] [SLICE_ENFORCE] frame=300 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:42 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:19:42 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:42 UE 31aa: dlsch_rounds 22967/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:42 UE 31aa: ulsch_rounds 2916/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.7 (+2.7) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:42 UE 31aa: LCID 1,2,4, goodput DL   13.08 UL    0.05 Mbps
+2026-11-02 14:19:42 
+2026-11-02 14:19:42 [0m[NR_MAC] [SLICE_ENFORCE] frame=400 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:43 [0m[NR_MAC] [SLICE_ENFORCE] frame=500 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:43 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:19:43 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:43 UE 31aa: dlsch_rounds 24519/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:43 UE 31aa: ulsch_rounds 2990/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.5 (+2.5) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:43 UE 31aa: LCID 1,2,4, goodput DL   13.08 UL    0.05 Mbps
+2026-11-02 14:19:43 
+2026-11-02 14:19:43 [0m[NR_MAC] [SLICE_ENFORCE] frame=600 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:43 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:19:43 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:43 UE 31aa: dlsch_rounds 26071/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:43 UE 31aa: ulsch_rounds 3064/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.6 (+2.6) RSSI -41.9 CCE fail 0
+2026-11-02 14:19:43 UE 31aa: LCID 1,2,4, goodput DL   13.08 UL    0.05 Mbps
+2026-11-02 14:19:43 
+2026-11-02 14:19:44 [0m[NR_MAC] [SLICE_ENFORCE] frame=700 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:44 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:19:44 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:44 UE 31aa: dlsch_rounds 27623/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:44 UE 31aa: ulsch_rounds 3138/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.7 (+2.7) RSSI -41.8 CCE fail 0
+2026-11-02 14:19:44 UE 31aa: LCID 1,2,4, goodput DL   13.08 UL    0.05 Mbps
+2026-11-02 14:19:44 
+2026-11-02 14:19:44 [0m[NR_MAC] [SLICE_ENFORCE] frame=800 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:44 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:19:44 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:44 UE 31aa: dlsch_rounds 29175/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:44 UE 31aa: ulsch_rounds 3214/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.5 (+2.5) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:44 UE 31aa: LCID 1,2,4, goodput DL   13.08 UL    0.05 Mbps
+2026-11-02 14:19:44 
+2026-11-02 14:19:44 [0m[NR_MAC] [SLICE_ENFORCE] frame=900 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:45 [0m[NR_MAC] [SLICE_ENFORCE] frame=1000 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:45 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:19:45 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:45 UE 31aa: dlsch_rounds 30727/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:45 UE 31aa: ulsch_rounds 3288/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 23.2 (+3.2) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:45 UE 31aa: LCID 1,2,4, goodput DL   13.08 UL    0.05 Mbps
+2026-11-02 14:19:45 
+2026-11-02 14:19:45 [0m[NR_MAC] [SLICE_ENFORCE] frame=0 used=[5760,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:45 [0m[NR_MAC] [SLICE_ENFORCE] frame=100 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:45 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:19:45 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:45 UE 31aa: dlsch_rounds 32279/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:45 UE 31aa: ulsch_rounds 3364/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.8 (+2.8) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:45 UE 31aa: LCID 1,2,4, goodput DL   13.08 UL    0.05 Mbps
+2026-11-02 14:19:45 
+2026-11-02 14:19:46 [0m[NR_MAC] [SLICE_ENFORCE] frame=200 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:46 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:19:46 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:46 UE 31aa: dlsch_rounds 33831/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:46 UE 31aa: ulsch_rounds 3437/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.4 (+2.4) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:46 UE 31aa: LCID 1,2,4, goodput DL   13.08 UL    0.05 Mbps
+2026-11-02 14:19:46 
+2026-11-02 14:19:46 [0m[NR_MAC] [SLICE_ENFORCE] frame=300 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:47 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:19:47 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:47 UE 31aa: dlsch_rounds 35383/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:47 UE 31aa: ulsch_rounds 3512/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.2 (+2.2) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:47 UE 31aa: LCID 1,2,4, goodput DL   13.08 UL    0.05 Mbps
+2026-11-02 14:19:47 
+2026-11-02 14:19:47 [0m[NR_MAC] [SLICE_ENFORCE] frame=400 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:47 [0m[NR_MAC] [SLICE_ENFORCE] frame=500 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:47 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:19:47 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:47 UE 31aa: dlsch_rounds 36935/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:47 UE 31aa: ulsch_rounds 3585/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 21.6 (+1.6) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:47 UE 31aa: LCID 1,2,4, goodput DL   13.08 UL    0.05 Mbps
+2026-11-02 14:19:47 
+2026-11-02 14:19:47 [0m[NR_MAC] [SLICE_ENFORCE] frame=600 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:48 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:19:48 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:48 UE 31aa: dlsch_rounds 38487/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:48 UE 31aa: ulsch_rounds 3660/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 23.0 (+3.0) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:48 UE 31aa: LCID 1,2,4, goodput DL   13.08 UL    0.05 Mbps
+2026-11-02 14:19:48 
+2026-11-02 14:19:48 [0m[NR_MAC] [SLICE_ENFORCE] frame=700 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:48 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:19:48 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:48 UE 31aa: dlsch_rounds 40039/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:48 UE 31aa: ulsch_rounds 3738/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.9 (+2.9) RSSI -41.9 CCE fail 0
+2026-11-02 14:19:48 UE 31aa: LCID 1,2,4, goodput DL   13.08 UL    0.05 Mbps
+2026-11-02 14:19:48 
+2026-11-02 14:19:48 [0m[NR_MAC] [SLICE_ENFORCE] frame=800 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:49 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:19:49 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:49 UE 31aa: dlsch_rounds 41591/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:49 UE 31aa: ulsch_rounds 3814/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.5 (+2.5) RSSI -41.9 CCE fail 0
+2026-11-02 14:19:49 UE 31aa: LCID 1,2,4, goodput DL   13.08 UL    0.05 Mbps
+2026-11-02 14:19:49 
+2026-11-02 14:19:49 [0m[NR_MAC] [SLICE_ENFORCE] frame=900 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:49 [0m[NR_MAC] [SLICE_ENFORCE] frame=1000 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:49 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:19:49 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:49 UE 31aa: dlsch_rounds 43143/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:49 UE 31aa: ulsch_rounds 3888/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.6 (+2.6) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:49 UE 31aa: LCID 1,2,4, goodput DL   13.08 UL    0.05 Mbps
+2026-11-02 14:19:49 
+2026-11-02 14:19:49 [0m[NR_MAC] [SLICE_ENFORCE] frame=0 used=[5760,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:50 [0m[NR_MAC] [SLICE_ENFORCE] frame=100 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:50 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:19:50 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:50 UE 31aa: dlsch_rounds 44695/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:50 UE 31aa: ulsch_rounds 3964/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 23.1 (+3.1) RSSI -41.9 CCE fail 0
+2026-11-02 14:19:50 UE 31aa: LCID 1,2,4, goodput DL   13.08 UL    0.05 Mbps
+2026-11-02 14:19:50 
+2026-11-02 14:19:50 [0m[NR_MAC] [SLICE_ENFORCE] frame=200 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:50 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:19:50 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:50 UE 31aa: dlsch_rounds 46247/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:50 UE 31aa: ulsch_rounds 4038/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.4 (+2.4) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:50 UE 31aa: LCID 1,2,4, goodput DL   13.08 UL    0.05 Mbps
+2026-11-02 14:19:50 
+2026-11-02 14:19:50 [0m[NR_MAC] [SLICE_ENFORCE] frame=300 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:51 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:19:51 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:51 UE 31aa: dlsch_rounds 47799/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:51 UE 31aa: ulsch_rounds 4112/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 23.2 (+3.2) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:51 UE 31aa: LCID 1,2,4, goodput DL   13.08 UL    0.05 Mbps
+2026-11-02 14:19:51 
+2026-11-02 14:19:51 [0m[NR_MAC] [SLICE_ENFORCE] frame=400 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:51 [0m[NR_MAC] [SLICE_ENFORCE] frame=500 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:51 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:19:51 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:51 UE 31aa: dlsch_rounds 49351/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:51 UE 31aa: ulsch_rounds 4188/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.1 (+2.1) RSSI -41.9 CCE fail 0
+2026-11-02 14:19:51 UE 31aa: LCID 1,2,4, goodput DL   13.08 UL    0.05 Mbps
+2026-11-02 14:19:51 
+2026-11-02 14:19:52 [0m[NR_MAC] [SLICE_ENFORCE] frame=600 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:52 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:19:52 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:52 UE 31aa: dlsch_rounds 50903/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:52 UE 31aa: ulsch_rounds 4261/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.4 (+2.4) RSSI -41.9 CCE fail 0
+2026-11-02 14:19:52 UE 31aa: LCID 1,2,4, goodput DL   13.08 UL    0.05 Mbps
+2026-11-02 14:19:52 
+2026-11-02 14:19:52 [0m[NR_MAC] [SLICE_ENFORCE] frame=700 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:52 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:19:52 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:52 UE 31aa: dlsch_rounds 52455/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:52 UE 31aa: ulsch_rounds 4337/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 21.8 (+1.8) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:52 UE 31aa: LCID 1,2,4, goodput DL   13.08 UL    0.05 Mbps
+2026-11-02 14:19:52 
+2026-11-02 14:19:52 [0m[NR_MAC] [SLICE_ENFORCE] frame=800 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:53 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:19:53 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:53 UE 31aa: dlsch_rounds 54007/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:53 UE 31aa: ulsch_rounds 4414/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.0 (+2.0) RSSI -41.9 CCE fail 0
+2026-11-02 14:19:53 UE 31aa: LCID 1,2,4, goodput DL   13.08 UL    0.05 Mbps
+2026-11-02 14:19:53 
+2026-11-02 14:19:53 [0m[NR_MAC] [SLICE_ENFORCE] frame=900 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:53 [0m[NR_MAC] [SLICE_ENFORCE] frame=1000 used=[24000,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:53 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:19:53 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:53 UE 31aa: dlsch_rounds 55559/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 1
+2026-11-02 14:19:53 UE 31aa: ulsch_rounds 4486/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 23.4 (+3.4) RSSI -41.9 CCE fail 0
+2026-11-02 14:19:53 UE 31aa: LCID 1,2,4, goodput DL   13.08 UL    0.05 Mbps
+2026-11-02 14:19:53 
+2026-11-02 14:19:53 [0m[NR_MAC] [SLICE_ENFORCE] frame=0 used=[5760,0,0] cap=[15,106,106] enabled=1
+2026-11-02 14:19:54 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:19:54 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:54 UE 31aa: dlsch_rounds 55661/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 26 (Qm 6) CCE fail 1
+2026-11-02 14:19:54 UE 31aa: ulsch_rounds 4513/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 19 (Qm 6 deltaMCS 0) NPRB 5 SNR 21.8 (+1.8) RSSI -41.7 CCE fail 0
+2026-11-02 14:19:54 UE 31aa: LCID 1,2,4, goodput DL    1.92 UL    0.05 Mbps
+2026-11-02 14:19:54 
+2026-11-02 14:19:54 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:19:54 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:54 UE 31aa: dlsch_rounds 55664/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 23 (Qm 6) CCE fail 1
+2026-11-02 14:19:54 UE 31aa: ulsch_rounds 4530/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 7 (Qm 2 deltaMCS 0) NPRB 5 SNR 23.3 (+3.3) RSSI -41.7 CCE fail 0
+2026-11-02 14:19:54 UE 31aa: LCID 1,2,4, goodput DL    0.26 UL    0.03 Mbps
+2026-11-02 14:19:54 
+2026-11-02 14:19:54 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:19:54 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:54 UE 31aa: dlsch_rounds 55666/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 21 (Qm 6) CCE fail 1
+2026-11-02 14:19:54 UE 31aa: ulsch_rounds 4546/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.0 (+2.0) RSSI -41.8 CCE fail 0
+2026-11-02 14:19:54 UE 31aa: LCID 1,2,4, goodput DL    0.04 UL    0.01 Mbps
+2026-11-02 14:19:54 
+2026-11-02 14:19:55 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:19:55 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:55 UE 31aa: dlsch_rounds 55669/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 18 (Qm 6) CCE fail 1
+2026-11-02 14:19:55 UE 31aa: ulsch_rounds 4561/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.0 (+2.0) RSSI -41.8 CCE fail 0
+2026-11-02 14:19:55 UE 31aa: LCID 1,2,4, goodput DL    0.01 UL    0.01 Mbps
+2026-11-02 14:19:55 
+2026-11-02 14:19:55 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:19:55 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:55 UE 31aa: dlsch_rounds 55671/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 16 (Qm 4) CCE fail 1
+2026-11-02 14:19:55 UE 31aa: ulsch_rounds 4577/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.8 (+1.8) RSSI -41.9 CCE fail 0
+2026-11-02 14:19:55 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:55 
+2026-11-02 14:19:55 [0m[E2 AGENT]: RIC_SUBSCRIPTION_REQUEST rx RAN_FUNC_ID 145 RIC_REQ_ID 1025
+2026-11-02 14:19:55 [E2-AGENT]: RIC_SUBSCRIPTION_REQUEST rx
+2026-11-02 14:19:56 [NR_MAC] Frame.Slot 768.0
+2026-11-02 14:19:56 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:56 UE 31aa: dlsch_rounds 55673/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 14 (Qm 4) CCE fail 1
+2026-11-02 14:19:56 UE 31aa: ulsch_rounds 4593/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.9 (+1.9) RSSI -41.9 CCE fail 0
+2026-11-02 14:19:56 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:56 
+2026-11-02 14:19:56 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:19:56 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:56 UE 31aa: dlsch_rounds 55676/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 11 (Qm 4) CCE fail 1
+2026-11-02 14:19:56 UE 31aa: ulsch_rounds 4610/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.1 (+2.1) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:56 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:56 
+2026-11-02 14:19:56 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:19:56 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:56 UE 31aa: dlsch_rounds 55679/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 8 (Qm 2) CCE fail 1
+2026-11-02 14:19:56 UE 31aa: ulsch_rounds 4626/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.9 (+1.9) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:56 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:56 
+2026-11-02 14:19:57 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:19:57 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:57 UE 31aa: dlsch_rounds 55681/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 6 (Qm 2) CCE fail 1
+2026-11-02 14:19:57 UE 31aa: ulsch_rounds 4641/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.0 (+2.0) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:57 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:57 
+2026-11-02 14:19:57 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:19:57 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:57 UE 31aa: dlsch_rounds 55683/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 4 (Qm 2) CCE fail 1
+2026-11-02 14:19:57 UE 31aa: ulsch_rounds 4657/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.7 (+2.7) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:57 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:57 
+2026-11-02 14:19:57 [0m[NR_MAC] [CLOSEDLOOP-SLICE] SLICE_CTRL_SM_V0_ADD rx: ratios=[s1=1.00, s2=1.00, s3=1.00]
+2026-11-02 14:19:57 [0m[E2-AGENT]: CONTROL ACKNOWLEDGE tx
+2026-11-02 14:19:58 [NR_MAC] Frame.Slot 384.0
+2026-11-02 14:19:58 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:58 UE 31aa: dlsch_rounds 55687/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:58 UE 31aa: ulsch_rounds 4676/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.7 (+2.7) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:58 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:58 
+2026-11-02 14:19:58 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:19:58 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:58 UE 31aa: dlsch_rounds 55689/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:58 UE 31aa: ulsch_rounds 4690/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.9 (+1.9) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:58 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:58 
+2026-11-02 14:19:58 [0m[E2-AGENT]: RIC_SUBSCRIPTION_DELETE_REQUEST rx RAN_FUNC_ID 145  RIC_REQ_ID 1025  
+2026-11-02 14:19:59 [NR_MAC] Frame.Slot 640.0
+2026-11-02 14:19:59 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:59 UE 31aa: dlsch_rounds 55691/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:59 UE 31aa: ulsch_rounds 4707/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.4 (+2.4) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:59 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:59 
+2026-11-02 14:19:59 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:19:59 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:59 UE 31aa: dlsch_rounds 55693/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:59 UE 31aa: ulsch_rounds 4721/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.7 (+2.7) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:59 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:59 
+2026-11-02 14:19:59 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:19:59 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:19:59 UE 31aa: dlsch_rounds 55697/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:19:59 UE 31aa: ulsch_rounds 4739/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.8 (+2.8) RSSI -42.0 CCE fail 0
+2026-11-02 14:19:59 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:19:59 
+2026-11-02 14:20:00 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:20:00 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:00 UE 31aa: dlsch_rounds 55699/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:00 UE 31aa: ulsch_rounds 4756/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.3 (+2.3) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:00 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:00 
+2026-11-02 14:20:00 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:20:00 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:00 UE 31aa: dlsch_rounds 55701/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:00 UE 31aa: ulsch_rounds 4770/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.6 (+2.6) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:00 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:00 
+2026-11-02 14:20:01 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:20:01 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:01 UE 31aa: dlsch_rounds 55704/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:01 UE 31aa: ulsch_rounds 4787/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.1 (+2.1) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:01 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:01 
+2026-11-02 14:20:01 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:20:01 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:01 UE 31aa: dlsch_rounds 55707/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:01 UE 31aa: ulsch_rounds 4805/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 1 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.3 (+2.3) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:01 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:01 
+2026-11-02 14:20:02 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:20:02 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:02 UE 31aa: dlsch_rounds 55709/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:02 UE 31aa: ulsch_rounds 4820/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.3 (+2.3) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:02 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:02 
+2026-11-02 14:20:02 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:20:02 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:02 UE 31aa: dlsch_rounds 55711/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:02 UE 31aa: ulsch_rounds 4836/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.1 (+2.1) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:02 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:02 
+2026-11-02 14:20:03 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:20:03 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:03 UE 31aa: dlsch_rounds 55716/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:03 UE 31aa: ulsch_rounds 4860/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.6 (+2.6) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:03 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:03 
+2026-11-02 14:20:03 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:20:03 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:03 UE 31aa: dlsch_rounds 55719/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:03 UE 31aa: ulsch_rounds 4878/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.8 (+2.8) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:03 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:03 
+2026-11-02 14:20:03 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:20:03 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:03 UE 31aa: dlsch_rounds 55721/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:03 UE 31aa: ulsch_rounds 4894/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.5 (+2.5) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:03 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:03 
+2026-11-02 14:20:04 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:20:04 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:04 UE 31aa: dlsch_rounds 55725/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:04 UE 31aa: ulsch_rounds 4917/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.4 (+2.4) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:04 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:04 
+2026-11-02 14:20:04 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:20:04 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:04 UE 31aa: dlsch_rounds 55728/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:04 UE 31aa: ulsch_rounds 4931/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.7 (+2.7) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:04 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:04 
+2026-11-02 14:20:05 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:20:05 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:05 UE 31aa: dlsch_rounds 55731/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:05 UE 31aa: ulsch_rounds 4950/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.6 (+2.6) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:05 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:05 
+2026-11-02 14:20:05 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:20:05 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:05 UE 31aa: dlsch_rounds 55733/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:05 UE 31aa: ulsch_rounds 4966/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.3 (+2.3) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:05 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:05 
+2026-11-02 14:20:05 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:20:05 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:05 UE 31aa: dlsch_rounds 55736/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:05 UE 31aa: ulsch_rounds 4981/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.4 (+2.4) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:05 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:05 
+2026-11-02 14:20:06 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:20:06 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:06 UE 31aa: dlsch_rounds 55738/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:06 UE 31aa: ulsch_rounds 4997/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.1 (+2.1) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:06 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:06 
+2026-11-02 14:20:06 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:20:06 UE RNTI 31aa CU-UE-ID 1 in-sync PH 56 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:06 UE 31aa: dlsch_rounds 55741/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:06 UE 31aa: ulsch_rounds 5015/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 31 SNR 23.3 (+3.3) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:06 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:06 
+2026-11-02 14:20:07 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:20:07 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:07 UE 31aa: dlsch_rounds 55743/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:07 UE 31aa: ulsch_rounds 5030/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.3 (+2.3) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:07 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:07 
+2026-11-02 14:20:07 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:20:07 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:07 UE 31aa: dlsch_rounds 55746/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:07 UE 31aa: ulsch_rounds 5046/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.0 (+2.0) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:07 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:07 
+2026-11-02 14:20:08 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:20:08 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:08 UE 31aa: dlsch_rounds 55748/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:08 UE 31aa: ulsch_rounds 5061/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.0 (+2.0) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:08 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:08 
+2026-11-02 14:20:08 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:20:08 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:08 UE 31aa: dlsch_rounds 55751/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:08 UE 31aa: ulsch_rounds 5079/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 23.2 (+3.2) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:08 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:08 
+2026-11-02 14:20:08 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:20:08 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:08 UE 31aa: dlsch_rounds 55754/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:08 UE 31aa: ulsch_rounds 5095/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.0 (+2.0) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:08 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:08 
+2026-11-02 14:20:09 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:20:09 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:09 UE 31aa: dlsch_rounds 55756/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:09 UE 31aa: ulsch_rounds 5110/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.0 (+2.0) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:09 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:09 
+2026-11-02 14:20:09 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:20:09 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:09 UE 31aa: dlsch_rounds 55758/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:09 UE 31aa: ulsch_rounds 5126/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.8 (+1.8) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:09 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:09 
+2026-11-02 14:20:10 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:20:10 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:10 UE 31aa: dlsch_rounds 55760/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:10 UE 31aa: ulsch_rounds 5144/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.2 (+2.2) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:10 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:10 
+2026-11-02 14:20:10 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:20:10 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:10 UE 31aa: dlsch_rounds 55764/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:10 UE 31aa: ulsch_rounds 5159/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.0 (+2.0) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:10 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:10 
+2026-11-02 14:20:10 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:20:10 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:10 UE 31aa: dlsch_rounds 55766/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:10 UE 31aa: ulsch_rounds 5175/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.8 (+1.8) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:10 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:10 
+2026-11-02 14:20:11 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:20:11 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:11 UE 31aa: dlsch_rounds 55768/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:11 UE 31aa: ulsch_rounds 5190/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.9 (+1.9) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:11 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:11 
+2026-11-02 14:20:11 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:20:11 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:11 UE 31aa: dlsch_rounds 55771/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:11 UE 31aa: ulsch_rounds 5206/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.6 (+2.6) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:11 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:11 
+2026-11-02 14:20:12 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:20:12 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:12 UE 31aa: dlsch_rounds 55774/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:12 UE 31aa: ulsch_rounds 5225/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.6 (+2.6) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:12 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:12 
+2026-11-02 14:20:12 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:20:12 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:12 UE 31aa: dlsch_rounds 55776/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:12 UE 31aa: ulsch_rounds 5239/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.9 (+1.9) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:12 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:12 
+2026-11-02 14:20:12 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:20:12 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:12 UE 31aa: dlsch_rounds 55779/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:12 UE 31aa: ulsch_rounds 5261/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.9 (+2.9) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:12 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:12 
+2026-11-02 14:20:13 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:20:13 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:13 UE 31aa: dlsch_rounds 55782/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:13 UE 31aa: ulsch_rounds 5277/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.6 (+2.6) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:13 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:13 
+2026-11-02 14:20:13 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:20:13 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:13 UE 31aa: dlsch_rounds 55785/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:13 UE 31aa: ulsch_rounds 5295/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 1 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.8 (+2.8) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:13 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:13 
+2026-11-02 14:20:14 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:20:14 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:14 UE 31aa: dlsch_rounds 55787/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:14 UE 31aa: ulsch_rounds 5310/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.9 (+1.9) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:14 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:14 
+2026-11-02 14:20:14 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:20:14 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:14 UE 31aa: dlsch_rounds 55789/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:14 UE 31aa: ulsch_rounds 5326/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.6 (+2.6) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:14 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:14 
+2026-11-02 14:20:14 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:20:14 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:14 UE 31aa: dlsch_rounds 55792/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:14 UE 31aa: ulsch_rounds 5341/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.6 (+2.6) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:14 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:14 
+2026-11-02 14:20:15 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:20:15 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:15 UE 31aa: dlsch_rounds 55795/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:15 UE 31aa: ulsch_rounds 5359/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.8 (+2.8) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:15 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:15 
+2026-11-02 14:20:15 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:20:15 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:15 UE 31aa: dlsch_rounds 55797/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:15 UE 31aa: ulsch_rounds 5376/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.3 (+2.3) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:15 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:15 
+2026-11-02 14:20:16 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:20:16 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:16 UE 31aa: dlsch_rounds 55800/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:16 UE 31aa: ulsch_rounds 5390/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.5 (+2.5) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:16 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:16 
+2026-11-02 14:20:16 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:20:16 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:16 UE 31aa: dlsch_rounds 55802/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:16 UE 31aa: ulsch_rounds 5407/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.0 (+2.0) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:16 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:16 
+2026-11-02 14:20:16 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:20:16 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:16 UE 31aa: dlsch_rounds 55805/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:16 UE 31aa: ulsch_rounds 5425/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 1 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.2 (+2.2) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:16 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:16 
+2026-11-02 14:20:17 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:20:17 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:17 UE 31aa: dlsch_rounds 55807/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:17 UE 31aa: ulsch_rounds 5439/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.5 (+2.5) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:17 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:17 
+2026-11-02 14:20:17 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:20:17 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:17 UE 31aa: dlsch_rounds 55810/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:17 UE 31aa: ulsch_rounds 5456/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.0 (+2.0) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:17 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:17 
+2026-11-02 14:20:18 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:20:18 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:18 UE 31aa: dlsch_rounds 55812/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:18 UE 31aa: ulsch_rounds 5470/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.3 (+2.3) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:18 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:18 
+2026-11-02 14:20:18 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:20:18 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:18 UE 31aa: dlsch_rounds 55815/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:18 UE 31aa: ulsch_rounds 5489/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.3 (+2.3) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:18 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:18 
+2026-11-02 14:20:19 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:20:19 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:19 UE 31aa: dlsch_rounds 55818/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:19 UE 31aa: ulsch_rounds 5505/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.1 (+2.1) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:19 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:19 
+2026-11-02 14:20:19 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:20:19 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:19 UE 31aa: dlsch_rounds 55820/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:19 UE 31aa: ulsch_rounds 5520/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.1 (+2.1) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:19 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:19 
+2026-11-02 14:20:19 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:20:19 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:19 UE 31aa: dlsch_rounds 55822/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:19 UE 31aa: ulsch_rounds 5536/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.9 (+1.9) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:19 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:19 
+2026-11-02 14:20:20 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:20:20 UE RNTI 31aa CU-UE-ID 1 in-sync PH 56 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:20 UE 31aa: dlsch_rounds 55825/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:20 UE 31aa: ulsch_rounds 5554/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 31 SNR 23.1 (+3.1) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:20 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:20 
+2026-11-02 14:20:20 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:20:20 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:20 UE 31aa: dlsch_rounds 55828/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:20 UE 31aa: ulsch_rounds 5569/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.1 (+2.1) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:20 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:20 
+2026-11-02 14:20:21 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:20:21 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:21 UE 31aa: dlsch_rounds 55830/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:21 UE 31aa: ulsch_rounds 5585/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.9 (+1.9) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:21 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:21 
+2026-11-02 14:20:21 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:20:21 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:21 UE 31aa: dlsch_rounds 55832/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:21 UE 31aa: ulsch_rounds 5600/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.9 (+1.9) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:21 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:21 
+2026-11-02 14:20:22 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:20:22 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:22 UE 31aa: dlsch_rounds 55836/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:22 UE 31aa: ulsch_rounds 5618/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 23.1 (+3.1) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:22 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:22 
+2026-11-02 14:20:22 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:20:22 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:22 UE 31aa: dlsch_rounds 55838/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:22 UE 31aa: ulsch_rounds 5634/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.8 (+2.8) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:22 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:22 
+2026-11-02 14:20:23 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:20:23 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:23 UE 31aa: dlsch_rounds 55840/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:23 UE 31aa: ulsch_rounds 5649/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.8 (+1.8) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:23 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:23 
+2026-11-02 14:20:23 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:20:23 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:23 UE 31aa: dlsch_rounds 55842/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:23 UE 31aa: ulsch_rounds 5665/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.5 (+2.5) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:23 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:23 
+2026-11-02 14:20:23 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:20:23 UE RNTI 31aa CU-UE-ID 1 in-sync PH 56 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:23 UE 31aa: dlsch_rounds 55846/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:23 UE 31aa: ulsch_rounds 5684/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 31 SNR 22.5 (+2.5) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:23 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:23 
+2026-11-02 14:20:24 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:20:24 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:24 UE 31aa: dlsch_rounds 55848/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:24 UE 31aa: ulsch_rounds 5698/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.8 (+2.8) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:24 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:24 
+2026-11-02 14:20:24 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:20:24 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:24 UE 31aa: dlsch_rounds 55850/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:24 UE 31aa: ulsch_rounds 5715/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.3 (+2.3) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:24 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:24 
+2026-11-02 14:20:25 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:20:25 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:25 UE 31aa: dlsch_rounds 55852/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:25 UE 31aa: ulsch_rounds 5729/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.5 (+2.5) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:25 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:25 
+2026-11-02 14:20:25 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:20:25 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:25 UE 31aa: dlsch_rounds 55855/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:25 UE 31aa: ulsch_rounds 5746/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.1 (+2.1) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:25 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:25 
+2026-11-02 14:20:25 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:20:25 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:25 UE 31aa: dlsch_rounds 55858/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:25 UE 31aa: ulsch_rounds 5764/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.3 (+2.3) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:25 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:25 
+2026-11-02 14:20:26 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:20:26 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:26 UE 31aa: dlsch_rounds 55860/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:26 UE 31aa: ulsch_rounds 5778/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.7 (+2.7) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:26 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:26 
+2026-11-02 14:20:26 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:20:26 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:26 UE 31aa: dlsch_rounds 55863/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:26 UE 31aa: ulsch_rounds 5795/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.1 (+2.1) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:26 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:26 
+2026-11-02 14:20:27 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:20:27 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:27 UE 31aa: dlsch_rounds 55865/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:27 UE 31aa: ulsch_rounds 5809/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.4 (+2.4) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:27 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:27 
+2026-11-02 14:20:27 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:20:27 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:27 UE 31aa: dlsch_rounds 55868/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:27 UE 31aa: ulsch_rounds 5828/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.4 (+2.4) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:27 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:27 
+2026-11-02 14:20:27 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:20:27 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:27 UE 31aa: dlsch_rounds 55870/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:27 UE 31aa: ulsch_rounds 5844/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.1 (+2.1) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:27 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:27 
+2026-11-02 14:20:28 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:20:28 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:28 UE 31aa: dlsch_rounds 55873/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:28 UE 31aa: ulsch_rounds 5859/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.2 (+2.2) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:28 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:28 
+2026-11-02 14:20:28 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:20:28 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:28 UE 31aa: dlsch_rounds 55875/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:28 UE 31aa: ulsch_rounds 5875/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.9 (+1.9) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:28 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:28 
+2026-11-02 14:20:28 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:20:28 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:28 UE 31aa: dlsch_rounds 55878/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:28 UE 31aa: ulsch_rounds 5893/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 1 (Qm 2 deltaMCS 0) NPRB 5 SNR 23.1 (+3.1) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:28 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:28 
+2026-11-02 14:20:29 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:20:29 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:29 UE 31aa: dlsch_rounds 55881/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:29 UE 31aa: ulsch_rounds 5908/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.0 (+2.0) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:29 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:29 
+2026-11-02 14:20:29 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:20:29 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:29 UE 31aa: dlsch_rounds 55883/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:29 UE 31aa: ulsch_rounds 5924/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.8 (+1.8) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:29 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:29 
+2026-11-02 14:20:30 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:20:30 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:30 UE 31aa: dlsch_rounds 55885/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:30 UE 31aa: ulsch_rounds 5939/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.8 (+1.8) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:30 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:30 
+2026-11-02 14:20:30 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:20:30 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:30 UE 31aa: dlsch_rounds 55888/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:30 UE 31aa: ulsch_rounds 5957/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 23.0 (+3.0) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:30 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:30 
+2026-11-02 14:20:31 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:20:31 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:31 UE 31aa: dlsch_rounds 55891/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:31 UE 31aa: ulsch_rounds 5973/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.8 (+1.8) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:31 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:31 
+2026-11-02 14:20:31 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:20:31 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:31 UE 31aa: dlsch_rounds 55893/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:31 UE 31aa: ulsch_rounds 5988/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.8 (+1.8) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:31 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:31 
+2026-11-02 14:20:31 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:20:31 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:31 UE 31aa: dlsch_rounds 55895/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:31 UE 31aa: ulsch_rounds 6004/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.6 (+2.6) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:31 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:31 
+2026-11-02 14:20:32 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:20:32 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:32 UE 31aa: dlsch_rounds 55899/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:32 UE 31aa: ulsch_rounds 6023/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 1 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.6 (+2.6) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:32 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:32 
+2026-11-02 14:20:32 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:20:32 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:32 UE 31aa: dlsch_rounds 55901/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:32 UE 31aa: ulsch_rounds 6037/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.9 (+1.9) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:32 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:32 
+2026-11-02 14:20:33 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:20:33 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:33 UE 31aa: dlsch_rounds 55903/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:33 UE 31aa: ulsch_rounds 6054/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.4 (+2.4) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:33 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:33 
+2026-11-02 14:20:33 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:20:33 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:33 UE 31aa: dlsch_rounds 55905/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:33 UE 31aa: ulsch_rounds 6068/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.7 (+2.7) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:33 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:33 
+2026-11-02 14:20:33 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:20:33 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:33 UE 31aa: dlsch_rounds 55909/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:33 UE 31aa: ulsch_rounds 6086/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.9 (+2.9) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:33 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:33 
+2026-11-02 14:20:34 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:20:34 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:34 UE 31aa: dlsch_rounds 55911/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:34 UE 31aa: ulsch_rounds 6103/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.4 (+2.4) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:34 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:34 
+2026-11-02 14:20:34 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:20:34 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:34 UE 31aa: dlsch_rounds 55913/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:34 UE 31aa: ulsch_rounds 6117/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.7 (+2.7) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:34 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:34 
+2026-11-02 14:20:35 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:20:35 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:35 UE 31aa: dlsch_rounds 55915/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:35 UE 31aa: ulsch_rounds 6134/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.1 (+2.1) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:35 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:35 
+2026-11-02 14:20:35 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:20:35 UE RNTI 31aa CU-UE-ID 1 in-sync PH 56 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:35 UE 31aa: dlsch_rounds 55919/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:35 UE 31aa: ulsch_rounds 6152/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 31 SNR 23.3 (+3.3) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:35 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:35 
+2026-11-02 14:20:35 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:20:35 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:35 UE 31aa: dlsch_rounds 55921/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:35 UE 31aa: ulsch_rounds 6167/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.3 (+2.3) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:35 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:35 
+2026-11-02 14:20:36 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:20:36 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:36 UE 31aa: dlsch_rounds 55923/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:36 UE 31aa: ulsch_rounds 6183/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.0 (+2.0) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:36 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:36 
+2026-11-02 14:20:36 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:20:36 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:36 UE 31aa: dlsch_rounds 55926/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:36 UE 31aa: ulsch_rounds 6198/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.1 (+2.1) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:36 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:36 
+2026-11-02 14:20:37 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:20:37 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:37 UE 31aa: dlsch_rounds 55929/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:37 UE 31aa: ulsch_rounds 6216/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 23.3 (+3.3) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:37 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:37 
+2026-11-02 14:20:37 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:20:37 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:37 UE 31aa: dlsch_rounds 55931/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:37 UE 31aa: ulsch_rounds 6232/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.1 (+2.1) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:37 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:37 
+2026-11-02 14:20:37 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:20:37 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:37 UE 31aa: dlsch_rounds 55933/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:37 UE 31aa: ulsch_rounds 6247/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.1 (+2.1) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:37 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:37 
+2026-11-02 14:20:38 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:20:38 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:38 UE 31aa: dlsch_rounds 55936/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:38 UE 31aa: ulsch_rounds 6263/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.9 (+1.9) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:38 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:38 
+2026-11-02 14:20:38 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:20:38 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:38 UE 31aa: dlsch_rounds 55938/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:38 UE 31aa: ulsch_rounds 6279/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.9 (+1.9) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:38 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:38 
+2026-11-02 14:20:39 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:20:39 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:39 UE 31aa: dlsch_rounds 55941/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:39 UE 31aa: ulsch_rounds 6296/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.2 (+2.2) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:39 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:39 
+2026-11-02 14:20:39 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:20:39 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:39 UE 31aa: dlsch_rounds 55944/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:39 UE 31aa: ulsch_rounds 6312/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.9 (+1.9) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:39 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:39 
+2026-11-02 14:20:40 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:20:40 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:40 UE 31aa: dlsch_rounds 55946/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:40 UE 31aa: ulsch_rounds 6327/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.0 (+2.0) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:40 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:40 
+2026-11-02 14:20:40 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:20:40 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:40 UE 31aa: dlsch_rounds 55948/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:40 UE 31aa: ulsch_rounds 6343/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.7 (+2.7) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:40 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:40 
+2026-11-02 14:20:41 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:20:41 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:41 UE 31aa: dlsch_rounds 55951/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:41 UE 31aa: ulsch_rounds 6362/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.7 (+2.7) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:41 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:41 
+2026-11-02 14:20:41 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:20:41 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:41 UE 31aa: dlsch_rounds 55954/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:41 UE 31aa: ulsch_rounds 6376/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.0 (+2.0) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:41 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:41 
+2026-11-02 14:20:41 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:20:41 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:41 UE 31aa: dlsch_rounds 55956/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:41 UE 31aa: ulsch_rounds 6393/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.4 (+2.4) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:41 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:41 
+2026-11-02 14:20:42 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:20:42 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:42 UE 31aa: dlsch_rounds 55958/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:42 UE 31aa: ulsch_rounds 6407/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.7 (+2.7) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:42 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:42 
+2026-11-02 14:20:42 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:20:42 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:42 UE 31aa: dlsch_rounds 55962/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:42 UE 31aa: ulsch_rounds 6425/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.8 (+2.8) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:42 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:42 
+2026-11-02 14:20:43 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:20:43 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:43 UE 31aa: dlsch_rounds 55964/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:43 UE 31aa: ulsch_rounds 6442/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.3 (+2.3) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:43 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:43 
+2026-11-02 14:20:43 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:20:43 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:43 UE 31aa: dlsch_rounds 55966/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:43 UE 31aa: ulsch_rounds 6456/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.6 (+2.6) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:43 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:43 
+2026-11-02 14:20:44 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:20:44 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:44 UE 31aa: dlsch_rounds 55968/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:44 UE 31aa: ulsch_rounds 6473/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.1 (+2.1) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:44 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:44 
+2026-11-02 14:20:44 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:20:44 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:44 UE 31aa: dlsch_rounds 55972/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:44 UE 31aa: ulsch_rounds 6491/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 1 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.3 (+2.3) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:44 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:44 
+2026-11-02 14:20:45 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:20:45 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:45 UE 31aa: dlsch_rounds 55974/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:45 UE 31aa: ulsch_rounds 6506/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.3 (+2.3) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:45 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:45 
+2026-11-02 14:20:45 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:20:45 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:45 UE 31aa: dlsch_rounds 55976/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:45 UE 31aa: ulsch_rounds 6522/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.1 (+2.1) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:45 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:45 
+2026-11-02 14:20:45 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:20:45 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:45 UE 31aa: dlsch_rounds 55978/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:45 UE 31aa: ulsch_rounds 6537/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.2 (+2.2) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:45 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:45 
+2026-11-02 14:20:46 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:20:46 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:46 UE 31aa: dlsch_rounds 55982/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:46 UE 31aa: ulsch_rounds 6555/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.4 (+2.4) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:46 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:46 
+2026-11-02 14:20:46 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:20:46 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:46 UE 31aa: dlsch_rounds 55984/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:46 UE 31aa: ulsch_rounds 6571/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.2 (+2.2) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:46 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:46 
+2026-11-02 14:20:47 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:20:47 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:47 UE 31aa: dlsch_rounds 55986/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:47 UE 31aa: ulsch_rounds 6586/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.2 (+2.2) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:47 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:47 
+2026-11-02 14:20:47 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:20:47 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:47 UE 31aa: dlsch_rounds 55989/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:47 UE 31aa: ulsch_rounds 6602/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.0 (+2.0) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:47 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:47 
+2026-11-02 14:20:48 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:20:48 UE RNTI 31aa CU-UE-ID 1 in-sync PH 56 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:48 UE 31aa: dlsch_rounds 55992/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:48 UE 31aa: ulsch_rounds 6620/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 31 SNR 23.2 (+3.2) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:48 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:48 
+2026-11-02 14:20:48 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:20:48 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:48 UE 31aa: dlsch_rounds 55994/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:48 UE 31aa: ulsch_rounds 6635/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.2 (+2.2) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:48 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:48 
+2026-11-02 14:20:48 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:20:48 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:48 UE 31aa: dlsch_rounds 55996/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:48 UE 31aa: ulsch_rounds 6651/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.9 (+1.9) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:48 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:48 
+2026-11-02 14:20:49 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:20:49 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:49 UE 31aa: dlsch_rounds 55999/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:49 UE 31aa: ulsch_rounds 6666/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.0 (+2.0) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:49 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:49 
+2026-11-02 14:20:49 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:20:49 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:49 UE 31aa: dlsch_rounds 56002/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:49 UE 31aa: ulsch_rounds 6684/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 23.1 (+3.1) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:49 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:49 
+2026-11-02 14:20:50 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:20:50 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:50 UE 31aa: dlsch_rounds 56004/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:50 UE 31aa: ulsch_rounds 6701/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.6 (+2.6) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:50 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:50 
+2026-11-02 14:20:50 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:20:50 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:50 UE 31aa: dlsch_rounds 56007/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:50 UE 31aa: ulsch_rounds 6715/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.9 (+1.9) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:50 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:50 
+2026-11-02 14:20:50 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:20:50 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:50 UE 31aa: dlsch_rounds 56009/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:50 UE 31aa: ulsch_rounds 6732/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.4 (+2.4) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:50 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:50 
+2026-11-02 14:20:51 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:20:51 UE RNTI 31aa CU-UE-ID 1 in-sync PH 56 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:51 UE 31aa: dlsch_rounds 56012/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:51 UE 31aa: ulsch_rounds 6750/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 31 SNR 22.6 (+2.6) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:51 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:51 
+2026-11-02 14:20:51 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:20:51 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:51 UE 31aa: dlsch_rounds 56014/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:51 UE 31aa: ulsch_rounds 6764/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.9 (+2.9) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:51 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:51 
+2026-11-02 14:20:52 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:20:52 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:52 UE 31aa: dlsch_rounds 56017/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:52 UE 31aa: ulsch_rounds 6781/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.4 (+2.4) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:52 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:52 
+2026-11-02 14:20:52 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:20:52 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:52 UE 31aa: dlsch_rounds 56019/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:52 UE 31aa: ulsch_rounds 6795/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.7 (+2.7) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:52 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:52 
+2026-11-02 14:20:53 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:20:53 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:53 UE 31aa: dlsch_rounds 56022/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:53 UE 31aa: ulsch_rounds 6814/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.7 (+2.7) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:53 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:53 
+2026-11-02 14:20:53 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:20:53 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:53 UE 31aa: dlsch_rounds 56025/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:53 UE 31aa: ulsch_rounds 6830/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.5 (+2.5) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:53 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:53 
+2026-11-02 14:20:53 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:20:53 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:53 UE 31aa: dlsch_rounds 56027/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:53 UE 31aa: ulsch_rounds 6845/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.5 (+2.5) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:53 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:53 
+2026-11-02 14:20:54 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:20:54 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:54 UE 31aa: dlsch_rounds 56029/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:54 UE 31aa: ulsch_rounds 6861/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.3 (+2.3) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:54 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:54 
+2026-11-02 14:20:54 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:20:54 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:54 UE 31aa: dlsch_rounds 56031/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:54 UE 31aa: ulsch_rounds 6876/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.3 (+2.3) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:54 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:54 
+2026-11-02 14:20:55 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:20:55 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:55 UE 31aa: dlsch_rounds 56035/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:55 UE 31aa: ulsch_rounds 6894/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.5 (+2.5) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:55 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:55 
+2026-11-02 14:20:55 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:20:55 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:55 UE 31aa: dlsch_rounds 56037/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:55 UE 31aa: ulsch_rounds 6910/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.2 (+2.2) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:55 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:55 
+2026-11-02 14:20:56 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:20:56 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:56 UE 31aa: dlsch_rounds 56039/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:56 UE 31aa: ulsch_rounds 6925/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.2 (+2.2) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:56 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:56 
+2026-11-02 14:20:56 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:20:56 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:56 UE 31aa: dlsch_rounds 56041/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:56 UE 31aa: ulsch_rounds 6941/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.9 (+1.9) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:56 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:56 
+2026-11-02 14:20:56 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:20:56 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:56 UE 31aa: dlsch_rounds 56045/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:56 UE 31aa: ulsch_rounds 6959/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 1 (Qm 2 deltaMCS 0) NPRB 5 SNR 23.1 (+3.1) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:56 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:56 
+2026-11-02 14:20:57 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:20:57 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:57 UE 31aa: dlsch_rounds 56047/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:57 UE 31aa: ulsch_rounds 6974/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.1 (+2.1) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:57 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:57 
+2026-11-02 14:20:57 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:20:57 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:57 UE 31aa: dlsch_rounds 56049/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:57 UE 31aa: ulsch_rounds 6990/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.9 (+1.9) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:57 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:57 
+2026-11-02 14:20:58 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:20:58 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:58 UE 31aa: dlsch_rounds 56052/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:58 UE 31aa: ulsch_rounds 7005/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.9 (+1.9) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:58 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:58 
+2026-11-02 14:20:58 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:20:58 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:58 UE 31aa: dlsch_rounds 56055/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:58 UE 31aa: ulsch_rounds 7023/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 23.1 (+3.1) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:58 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:58 
+2026-11-02 14:20:58 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:20:58 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:58 UE 31aa: dlsch_rounds 56057/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:58 UE 31aa: ulsch_rounds 7040/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.7 (+2.7) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:58 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:58 
+2026-11-02 14:20:59 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:20:59 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:59 UE 31aa: dlsch_rounds 56059/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:59 UE 31aa: ulsch_rounds 7054/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.0 (+2.0) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:59 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:59 
+2026-11-02 14:20:59 [0m[NR_MAC] Frame.Slot 768.0
+2026-11-02 14:20:59 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:20:59 UE 31aa: dlsch_rounds 56062/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:20:59 UE 31aa: ulsch_rounds 7071/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.5 (+2.5) RSSI -42.0 CCE fail 0
+2026-11-02 14:20:59 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:20:59 
+2026-11-02 14:21:00 [0m[NR_MAC] Frame.Slot 896.0
+2026-11-02 14:21:00 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:21:00 UE 31aa: dlsch_rounds 56065/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:21:00 UE 31aa: ulsch_rounds 7089/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 1 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.7 (+2.7) RSSI -42.0 CCE fail 0
+2026-11-02 14:21:00 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:21:00 
+2026-11-02 14:21:00 [0m[NR_MAC] Frame.Slot 0.0
+2026-11-02 14:21:00 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:21:00 UE 31aa: dlsch_rounds 56067/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:21:00 UE 31aa: ulsch_rounds 7103/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.0 (+2.0) RSSI -42.0 CCE fail 0
+2026-11-02 14:21:00 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:21:00 
+2026-11-02 14:21:00 [0m[NR_MAC] Frame.Slot 128.0
+2026-11-02 14:21:00 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:21:00 UE 31aa: dlsch_rounds 56070/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:21:00 UE 31aa: ulsch_rounds 7120/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.5 (+2.5) RSSI -42.0 CCE fail 0
+2026-11-02 14:21:00 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:21:00 
+2026-11-02 14:21:01 [0m[NR_MAC] Frame.Slot 256.0
+2026-11-02 14:21:01 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:21:01 UE 31aa: dlsch_rounds 56072/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:21:01 UE 31aa: ulsch_rounds 7134/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 21.8 (+1.8) RSSI -42.0 CCE fail 0
+2026-11-02 14:21:01 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:21:01 
+2026-11-02 14:21:01 [0m[NR_MAC] Frame.Slot 384.0
+2026-11-02 14:21:01 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:21:01 UE 31aa: dlsch_rounds 56075/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:21:01 UE 31aa: ulsch_rounds 7153/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.7 (+2.7) RSSI -42.0 CCE fail 0
+2026-11-02 14:21:01 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:21:01 
+2026-11-02 14:21:02 [0m[NR_MAC] Frame.Slot 512.0
+2026-11-02 14:21:02 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:21:02 UE 31aa: dlsch_rounds 56077/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:21:02 UE 31aa: ulsch_rounds 7169/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.5 (+2.5) RSSI -42.0 CCE fail 0
+2026-11-02 14:21:02 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:21:02 
+2026-11-02 14:21:02 [0m[NR_MAC] Frame.Slot 640.0
+2026-11-02 14:21:02 UE RNTI 31aa CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (16 meas)
+2026-11-02 14:21:02 UE 31aa: dlsch_rounds 56080/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 21.7+1.7) RSSI -37.3, BLER 0.00000 MCS (0) 0 (Qm 2) CCE fail 1
+2026-11-02 14:21:02 UE 31aa: ulsch_rounds 7184/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 5 SNR 22.5 (+2.5) RSSI -42.0 CCE fail 0
+2026-11-02 14:21:02 UE 31aa: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+2026-11-02 14:21:02 

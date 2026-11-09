@@ -1,0 +1,2 @@
+xapp_kpm_sst: /home/henry/thesis_final_one/flexric/src/xApp/sync_ui.c:65: cond_wait_sync_ui: Assertion `rc != ETIMEDOUT && "Timeout. No response from the E2 Node received, and neither from epoll. Unforeseen path"' failed.
+timeout: the monitored command dumped core

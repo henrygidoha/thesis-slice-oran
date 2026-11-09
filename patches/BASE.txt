@@ -1,0 +1,6 @@
+OAI    : https://github.com/duranta-project/openairinterface5g.git  commit cfee4c20b4 (develop, tag 2026.w43)
+         ap dung: git apply patches/oai_worktree.patch
+FlexRIC: https://github.com/duranta-project/flexric.git  commit 18c33250 (tag v3.0.0)
+         ap dung: git am patches/flexric_commits.patch
+                  git apply patches/flexric_worktree.patch
+                  chep patches/flexric_new_files/* vao cay FlexRIC (xapp_slice_cap.c)

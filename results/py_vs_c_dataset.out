@@ -1,0 +1,14 @@
+hang traffic C: 156 Py: 156 | ghep duoc (dt_ok o ca hai): 150
+dong y du doan theo cua so: 1.000  (0 cua so khac)
+UE1: nhan_that=1 vote_C=1 vote_Py=1 n=50
+UE2: nhan_that=2 vote_C=2 vote_Py=2 n=50
+UE3: nhan_that=3 vote_C=3 vote_Py=3 n=50
+8 cot lech tuong doi (trung vi) lon nhat:
+  txbuf_occ_bytes_mean: 0.792 (100 cua so)
+  dl_curr_tbs_mean: 0.413 (133 cua so)
+  dl_sched_rb_mean: 0.379 (133 cua so)
+  bsr_mean: 0.146 (99 cua so)
+  d_dl_aggr_tbs: 0.000 (150 cua so)
+  d_ul_aggr_tbs: 0.000 (150 cua so)
+  d_dl_aggr_sdus: 0.000 (150 cua so)
+  d_ul_aggr_sdus: 0.000 (150 cua so)

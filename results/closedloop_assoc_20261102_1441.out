@@ -1,0 +1,19 @@
+--- A. baseline
+[  5]   0.00-8.00   sec  48.2 MBytes  50.6 Mbits/sec  0.046 ms  92/42235 (0.22%)  receiver
+[SLICE_ENFORCE] frame=700 used=[0,0,113274] cap=[106,106,106] enabled=1
+--- B. doi chung: cap slice1=15% nhung CHUA ASSOC
+[  5]   0.00-8.00   sec  48.3 MBytes  50.7 Mbits/sec  0.087 ms  113/42360 (0.27%)  receiver
+[SLICE_ENFORCE] frame=1000 used=[0,0,82141] cap=[15,106,106] enabled=1
+--- C. thu DB (20 s, tai kieu eMBB) + phan loai
+cu_ue_id    n  du_doan
+       1    0  chua_du
+       2   21        1
+MAC_UE mapping: khop_RNTI 2731 du_phong_thoi_gian 0 du_phong_cuoi 0
+--- D. nhan=1 cu_ue_id=2 rnti=9212 -> ASSOC + cap slice1=15%
+2026-11-02 14:43:06 [0m[NR_MAC] [CLOSEDLOOP-SLICE] SLICE_CTRL_SM_V0_ADD rx: ratios=[s1=0.15, s2=1.00, s3=1.00]
+2026-11-02 14:43:07 [0m[NR_MAC] [CLOSEDLOOP-SLICE] SLICE_CTRL_SM_V0_UE_SLICE_ASSOC rx: rnti=0x23fc -> slice=1
+[  5]   0.00-8.00   sec  27.8 MBytes  29.1 Mbits/sec  0.334 ms  91/24381 (0.37%)  receiver
+[SLICE_ENFORCE] frame=200 used=[24000,0,0] cap=[15,106,106] enabled=1
+--- E. khoi phuc
+UE song
+du lieu: /tmp/cl_assoc_144145

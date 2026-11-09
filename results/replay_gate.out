@@ -1,0 +1,21 @@
+NGUONG=5.0 kbit/s | 18 run, 54 don vi, 3939 hang
+phase=traffic  hang= 2937 qua_nguong= 2937 (100.0%)  acc_hang_qua_nguong=0.889
+phase=edge     hang= 1002 qua_nguong=  345 (34.4%)  acc_hang_qua_nguong=0.861
+tat ca hang qua nguong: 3282  acc_hang=0.886
+bo phieu theo don vi, chi phase traffic : acc=0.889 (54 don vi, min 54 cua so)
+bo phieu theo don vi, moi cua so qua nguong: acc=0.889 (54 don vi, min 60 cua so)
+
+NGUONG=1.0 kbit/s | 18 run, 54 don vi, 3939 hang
+phase=traffic  hang= 2937 qua_nguong= 2937 (100.0%)  acc_hang_qua_nguong=0.889
+phase=edge     hang= 1002 qua_nguong=  350 (34.9%)  acc_hang_qua_nguong=0.854
+tat ca hang qua nguong: 3287  acc_hang=0.885
+bo phieu theo don vi, chi phase traffic : acc=0.889 (54 don vi, min 54 cua so)
+bo phieu theo don vi, moi cua so qua nguong: acc=0.889 (54 don vi, min 60 cua so)
+
+NGUONG=20.0 kbit/s | 18 run, 54 don vi, 3939 hang
+phase=traffic  hang= 2937 qua_nguong= 2937 (100.0%)  acc_hang_qua_nguong=0.889
+phase=edge     hang= 1002 qua_nguong=  337 (33.6%)  acc_hang_qua_nguong=0.869
+tat ca hang qua nguong: 3274  acc_hang=0.887
+bo phieu theo don vi, chi phase traffic : acc=0.889 (54 don vi, min 54 cua so)
+bo phieu theo don vi, moi cua so qua nguong: acc=0.889 (54 don vi, min 59 cua so)
+

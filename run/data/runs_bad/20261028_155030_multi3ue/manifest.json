@@ -1,0 +1,56 @@
+[
+ {
+  "ns": "ue1",
+  "imsi": "001010000000001",
+  "sst": 1,
+  "profile": "embb",
+  "ue_ip": "10.0.0.2",
+  "ue_start_ts": 1793177424,
+  "capture_start": 1793177431,
+  "capture_stop": 1793177512,
+  "traffic_start": 1793177445,
+  "traffic_stop": 1793177505,
+  "params": {
+   "rate_kbps": 9797,
+   "pkt_len": 1357,
+   "direction": "dl"
+  },
+  "seed": 3
+ },
+ {
+  "ns": "ue2",
+  "imsi": "001010000000003",
+  "sst": 2,
+  "profile": "urllc",
+  "ue_ip": "10.0.0.3",
+  "ue_start_ts": 1793177426,
+  "capture_start": 1793177431,
+  "capture_stop": 1793177512,
+  "traffic_start": 1793177445,
+  "traffic_stop": 1793177505,
+  "params": {
+   "rate_kbps": 609,
+   "pkt_len": 207,
+   "direction": "bidir"
+  },
+  "seed": 3
+ },
+ {
+  "ns": "ue3",
+  "imsi": "001010000000005",
+  "sst": 3,
+  "profile": "mmtc",
+  "ue_ip": "10.0.0.4",
+  "ue_start_ts": 1793177428,
+  "capture_start": 1793177431,
+  "capture_stop": 1793177512,
+  "traffic_start": 1793177445,
+  "traffic_stop": 1793177505,
+  "params": {
+   "rate_kbps": 9,
+   "pkt_len": 111,
+   "direction": "ul"
+  },
+  "seed": 3
+ }
+]

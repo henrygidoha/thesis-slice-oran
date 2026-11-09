@@ -1,0 +1,35 @@
+================================================================================
+BÁO CÁO TỔNG HỢP XỬ LÝ DATASET (build_dataset.py)
+================================================================================
+Số lượng run đã xử lý: 1
+Tổng số hàng (cửa sổ UE): 219
+Kích thước cửa sổ: 1.0 giây
+File CSV xuất ra: /home/henry/thesis_final_one/run/data/runs/20261028_155030_multi3ue/dataset.csv
+File Báo cáo: /home/henry/thesis_final_one/run/data/runs/20261028_155030_multi3ue/report.txt
+
+1. THỐNG KÊ CHI TIẾT THEO TỪNG RUN:
+--------------------------------------------------------------------------------
+Run: 20261028_155030_multi3ue (Profile: embb)
+  - Số cửa sổ: 73 (Tổng hàng UE: 219)
+  - Số cửa sổ theo phase: traffic = 162, edge = 57
+  - Tỉ lệ ghép đủ MAC+RLC+PDCP: 73/73 (100.00%)
+  - Số lần counter reset: 0
+  - label_agree: True = 204, False = 0, None = 15 (Độ khớp: 100.0%)
+  - Số NaN theo cột (top): dl_mean_pkt_size: 96, ul_mean_pkt_size: 90, dl_ul_ratio: 90, amf_ue_ngap_id: 15, label_sst: 15
+
+2. BẢNG TRUNG BÌNH THEO PROFILE (PHASE = TRAFFIC):
+--------------------------------------------------------------------------------
+Profile      dl_bytes_per_s   ul_bytes_per_s    dl_pkt_size    ul_pkt_size     d_dl_prb     d_ul_prb
+----------------------------------------------------------------------------------------------------
+embb             1253495.33             1.93        1389.00          52.00     14598.13       403.61
+urllc              87894.46         87883.11         239.00         238.98      2175.33      7092.63
+mmtc                   0.00          1450.46            nan         142.71        63.24       187.20
+
+3. KIỂM SANITY: TỔNG d_txpdu_bytes_pdcp (TRAFFIC PHASE) SO VỚI traffic.txt:
+--------------------------------------------------------------------------------
+Profile embb (20261028_155030_multi3ue):
+  - Kì vọng trong traffic.txt: 71.6 MBytes (iperf 60s) (~75,078,042 bytes trong 60s)
+  - Tổng d_txpdu_bytes PDCP phase traffic (54s): 72,435,049 bytes (69.08 MB)
+    -> So với kì vọng tỷ lệ 54s (67,570,237 B): lệch +7.20%
+  - Tổng d_txpdu_bytes PDCP toàn bộ run (70s): 80,214,388 bytes (76.50 MB)
+    -> So với kì vọng 60s (75,078,042 B): lệch +6.84%

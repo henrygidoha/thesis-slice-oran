@@ -1,0 +1,33 @@
+TRAIN (30 run hard): so don vi va khoang tham so theo profile
+         rate                        pkt                  
+        count  min   median    max count  min median   max
+profile                                                   
+embb       30  624  12541.5  19964    30  511  975.5  1378
+mmtc       30   30    137.5    287    30   21  109.0   197
+urllc      30   50    546.0   1388    30   75  241.0   368
+
+TEST (18 run perm):
+         rate                        pkt                   
+        count  min   median    max count  min  median   max
+profile                                                    
+embb       18  457  10615.5  18320    18  551  1060.0  1379
+mmtc       18   16    163.5    268    18   22   133.0   200
+urllc      18   76    549.5   1389    18   68   249.5   395
+
+20261031_144543_multi3ue_1: that=embb doan=urllc huong=ul cau_hinh rate=3455 pkt=609 | do_duoc kbps_median=3636
+   5 don vi train gan nhat: {'embb': 5} | khoang cach [0.11, 0.15, 0.15, 0.16, 0.33]
+
+20261031_141359_multi3ue_1: that=urllc doan=embb huong=bidir cau_hinh rate=1389 pkt=68 | do_duoc kbps_median=4084
+   5 don vi train gan nhat: {'urllc': 5} | khoang cach [0.3, 0.35, 0.4, 0.42, 0.46]
+
+20261031_142020_multi3ue_3: that=urllc doan=mmtc huong=bidir cau_hinh rate=274 pkt=106 | do_duoc kbps_median=713
+   5 don vi train gan nhat: {'mmtc': 4, 'urllc': 1} | khoang cach [0.05, 0.06, 0.06, 0.07, 0.09]
+
+20261031_143612_multi3ue_1: that=urllc doan=embb huong=bidir cau_hinh rate=1347 pkt=74 | do_duoc kbps_median=3861
+   5 don vi train gan nhat: {'urllc': 5} | khoang cach [0.27, 0.33, 0.37, 0.39, 0.42]
+
+20261031_142952_multi3ue_2: that=mmtc doan=urllc huong=bidir cau_hinh rate=166 pkt=153 | do_duoc kbps_median=401
+   5 don vi train gan nhat: {'mmtc': 4, 'urllc': 1} | khoang cach [0.07, 0.1, 0.13, 0.14, 0.15]
+
+20261031_144854_multi3ue_2: that=mmtc doan=urllc huong=dl cau_hinh rate=162 pkt=178 | do_duoc kbps_median=192
+   5 don vi train gan nhat: {'mmtc': 4, 'urllc': 1} | khoang cach [0.11, 0.13, 0.16, 0.18, 0.2]
