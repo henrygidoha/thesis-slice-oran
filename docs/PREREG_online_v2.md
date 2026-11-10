@@ -1,82 +1,33 @@
-# Kế Hoạch Đăng Ký Trước Thử Nghiệm Online Độc Lập (Pre-Registration: Online Evaluation v2)
+# PREREG: danh gia online doc lap (viet 2026-11-10, TRUOC khi chay)
 
-**Thời điểm đăng ký:** 2026-11-09T22:28:00+07:00  
-**Tác giả:** Henry (Sinh viên thực hiện) & Hệ thống Phân tích Antigravity  
-**Trạng thái mô hình:** ĐÓNG BĂNG HOÀN TOÀN (Frozen). Tuyệt đối không tái huấn luyện (no retrain), không tinh chỉnh trọng số, không sửa đổi mã nguồn mô hình hay mã tiền xử lý hiện có.
+## Dong bang
+- model: models/slice_clf_v1.joblib sha256=890cfc54f0be35b002173e0acedde509b2744becae0b8e4e4ef7a179f8a250f0
+- build_dataset.py sha256=11db43adcbb2a300b8350751822ef4d1b4d351e8a69665ca78d73baed01596e7
+- classify_db.py sha256=32ff9330d57fdc7ad6be04f06a52fb805601c424961b14c278dad4a7ac745a74
+- classify_db_batch.py sha256=41a40a90e30985d8d95b3acb9ec6be95bf32fea4583e15320ac7c27164393432
+- perm_specs.py sha256=ca1e58035ab6564a701bfc8282852026a9a9e2595c58d1a9acb0f47aa4e392c6
+- capture_multi.sh sha256=ef62f14b94dc54d76f5ff12ec711d8f290aa0fd141ddfdbe753e1fc79fce30cd
+- run_batch.sh sha256=c9360e8a2936417073a9829211b97d445372d03cb57058089ea6f06356717314
+- Khong retrain, khong sua ma, khong dung ket qua de chinh mo hinh.
 
----
+## Thiet ke
+- Lenh: PLANSET=v2 PERM=1 ./run_batch.sh 18 1000 60 (seed 1000-1017, 60 s/run)
+- 18 run x 3 UE = 54 don vi. Hoan vi lop theo seed%6 (perm_specs.py): moi hoan vi dung 3 lan (can bang, khong ngau nhien hoan toan). Toc do, kich thuoc goi, huong truyen ngau nhien theo seed (capture_multi.sh, PLANSET=v2).
+- Seed da dung truoc do, khong dung lai: 100-129, 200-202, 300-316, 400-402, 500-529, 600-601, 700-702, 800-817, 900, 918, 919, 950-952, 960-966; 1100 chi de thu ha tang (khong tinh).
+- Phat lai tren DB that cua run moi qua classify_db.py, KHONG phai closed-loop.
 
-## 1. Băm Toàn Vẹn Mã Nguồn & Mô Hình (Cryptographic Hashes)
+## Quy tac quyet dinh (nhu classify_db.py)
+- cong 5 kbps tren (dl+ul bytes_per_s)*8/1e3, n>=3 cua so, mode cua toi da 10 cua so dau, fillna(0.0). Don vi bi bo qua tinh la SAI, mau so giu 54.
 
-Tất cả các thành phần lõi được cố định và xác thực bằng thuật toán SHA-256 trước khi tiến hành bất kỳ thử nghiệm nào:
+## Chi so
+- Chinh: accuracy don vi + Clopper-Pearson 95% (gia dinh doc lap giua don vi; cac run dung chung bo sinh tai nen CI thuc te rong hon).
+- Phu: theo lop, confusion matrix, theo hoan vi.
+- Moc tham chieu mo ta: perm18 48/54 = 88.9% [77.4%, 95.8%]. KHONG so sanh thong ke voi luat nguong (54 don vi khong du cong suat).
 
-| Tệp Tin | Mục Đích | Băm SHA-256 |
-| :--- | :--- | :--- |
-| `models/slice_clf_v1.joblib` | Mô hình Random Forest 150 cây đã đóng băng | `890cfc54f0be35b002173e0acedde509b2744becae0b8e4e4ef7a179f8a250f0` |
-| `run/tools/build_dataset.py` | Trích xuất đặc trưng offline & replay | `11db43adcbb2a300b8350751822ef4d1b4d351e8a69665ca78d73baed01596e7` |
-| `run/tools/classify_db.py` | Đường suy luận trực tiếp online từ SQLite DB | `32ff9330d57fdc7ad6be04f06a52fb805601c424961b14c278dad4a7ac745a74` |
+## Dieu kien run
+- governor=performance, chrome=0 ghi o dong dau; khong dat thi dung.
+- Chi loai run vi loi ha tang: UE khong attach, gNB/core khong san sang, label_agree False>0 hoac traffic loi (tieu chi cua run_batch.sh). Moi lan thu, ke ca FAIL, giu trong batch_log.tsv. Khong loai theo ket qua. Khong chay lai vi ket qua xau.
+- Run loi thay bang seed 1018, 1019,... (liet ke trong bao cao; can bang hoan vi co the lech).
 
----
-
-## 2. Quy Tắc Quyết Định Phân Loại (Decision Rule)
-
-Tuân thủ nghiêm ngặt và chính xác 100% quy tắc đã mã hóa trong `classify_db.py`:
-1. **Cổng lưu lượng (Traffic Gate):** Cửa sổ thời gian được xét chỉ khi tổng tốc độ cả hai chiều đạt tối thiểu:
-   $$\text{Rate}_{\text{kbps}} = \frac{(\text{dl\_bytes\_per\_s} + \text{ul\_bytes\_per\_s}) \times 8}{1000} \ge 5.0\text{ kbps}$$
-2. **Ngưỡng số cửa sổ tối thiểu:** Một UE chỉ được đưa ra nhãn quyết định phân loại khi tích lũy đủ $n \ge 3$ cửa sổ thỏa mãn cổng lưu lượng. Đơn vị không đạt $n \ge 3$ cửa sổ bị đánh dấu là BỎ QUA (`skipped`), tính là **SAI** (mẫu số giữ nguyên 54).
-3. **Quy tắc bỏ phiếu (Voting Strategy):** Nhãn quyết định cuối cùng của UE là hàm đa số (`mode`) của tối đa **10 cửa sổ đầu tiên** thỏa mãn cổng lưu lượng (được sắp xếp theo thời gian thực `window_start_utc`).
-4. **Xử lý giá trị khuyết (Missing Values):** Điền giá trị 0 cho mọi trường dữ liệu thiếu (`fillna(0.0)`).
-
----
-
-## 3. Thiết Kế Thực Nghiệm & Phân Tầng (Experimental Design & Stratification)
-
-- **Quy mô mẫu:** Tổng cộng 18 run thành công $\times$ 3 UE = **54 đơn vị đánh giá**.
-- **Không gian hoán vị:** Mỗi run sử dụng 3 UE độc lập trong mạng 5G SA (OpenAirInterface Core + rfsim gNB + FlexRIC xApp). Lớp lưu lượng (eMBB, URLLC, mMTC) và hướng truyền (DL, UL, bidir) được hoán vị ngẫu nhiên hoàn toàn theo seed thông qua `perm_specs.py` và thuật toán sinh lưu lượng `iperf3`.
-- **Hạt giống ngẫu nhiên (Seeds):**
-  - Dải seed chính thức: **900 đến 917** (18 seed cho 18 run).
-  - Dải seed dự phòng: **918 đến 920** (chỉ sử dụng thay thế khi có run bị hỏng do lỗi hạ tầng hệ thống).
-  - Đã rà soát tự động toàn bộ codebase: Cả 21 seed từ 900 đến 920 đều **chưa từng được sử dụng** trong lịch sử dự án.
-- **Phân tầng đánh giá (Stratification):**
-  - **Tầng A (12 run — Seed 900 đến 911):** Sử dụng bộ sinh tham số gốc (`PLANSET=v2`) tương đương phân bố của tập kiểm thử gốc `batch_20261031_135310`:
-    + eMBB: Tốc độ $300 - 20,000$ kbps, gói $500 - 1400$ Bytes, hướng DL/UL/Bidir.
-    + URLLC: Tốc độ $50 - 1500$ kbps, gói $64 - 400$ Bytes, hướng DL/UL/Bidir.
-    + mMTC: Tốc độ $2 - 300$ kbps, gói $20 - 200$ Bytes, hướng UL/DL/Bidir.
-  - **Tầng B (6 run — Seed 912 đến 917):** Đánh giá vùng biên tranh chấp thực tế (vùng giao thoa đã phân tích trong A5):
-    + URLLC: Tốc độ $250 - 350$ kbps, gói nhỏ $80 - 150$ Bytes.
-    + mMTC: Tốc độ $200 - 294$ kbps (vùng cận trên của mMTC).
-    + eMBB: Giữ nguyên dải sinh tải thông thường.
-
----
-
-## 4. Chỉ Số Đánh Giá (Evaluation Metrics)
-
-- **Chỉ số chính (Primary Metric):**
-  - Độ chính xác ở mức đơn vị quyết định (Unit Accuracy): $k / 54$, kèm theo khoảng tin cậy 95% Clopper-Pearson $[CI_{low}, CI_{high}]$ (ghi rõ giả định các đơn vị độc lập).
-  - Báo cáo riêng độ chính xác và CI 95% cho từng tầng: Tầng A ($k_A / 36$) và Tầng B ($k_B / 18$).
-- **Chỉ số phụ (Secondary Metrics):**
-  - Độ chính xác theo từng lớp dịch vụ: eMBB, URLLC, mMTC (kèm ma trận nhầm lẫn Confusion Matrix).
-  - Độ chính xác ở mức cửa sổ (Window-level Accuracy).
-- **Mốc đối chiếu tham chiếu (Baselines):**
-  - Mốc mô hình gốc trên tập perm18 cũ: **48/54 (88.89%)** [77.37%, 95.81%].
-  - Mốc bộ luật ngưỡng đơn giản (Rule-based): **42/54 (77.78%)** [64.40%, 88.02%].
-
----
-
-## 5. Quy Tắc Loại Trừ & Tính Khách Quan Khoa Học (Exclusion Criteria & Integrity)
-
-1. **Điều kiện môi trường nghiêm ngặt trước mỗi run:**
-   - Trạng thái CPU: `governor = performance`.
-   - Trạng thái tiến trình: `chrome = 0` (không có tiến trình Google Chrome nền làm nhiễu lịch biểu CPU).
-   - Nếu điều kiện không đạt, hệ thống dừng lại và ghi nhận cảnh báo.
-2. **Quy tắc loại trừ run:**
-   - **CHỈ loại trừ run khi xảy ra sự cố hạ tầng hệ thống khách quan:**
-     + UE không attach được vào mạng lõi 5G (lỗi RRC/NAS).
-     + gNB hoặc RIC tiến trình bị đổ vỡ (crash / abort / core dump).
-     + Hết thời gian chờ cấp quyền quản trị (`sudo timeout`).
-   - Mọi lần thử bị loại trừ phải được ghi lại đầy đủ mã lỗi, thời điểm và nguyên nhân cụ thể trong báo cáo.
-   - **TUYỆT ĐỐI KHÔNG loại trừ run dựa trên kết quả phân loại (không p-hacking).**
-3. **Tính bất biến của mô hình:**
-   - Không chạy lại một run chỉ vì kết quả phân loại không tốt.
-   - Không sử dụng kết quả kiểm thử online để điều chỉnh mô hình hoặc thay đổi ngưỡng.
-   - Báo cáo trung thực số liệu đo được, chỉ mô tả khách quan và không suy diễn vượt quá dữ liệu thực nghiệm.
+## Lan thu truoc (ha tang)
+- batch_20261109_224346_online_v2 (2026-11-09 toi): seed 900, 918, 919 deu FAIL_INFRA "UE khong len (proc=0)", 920 co core log; khong co du lieu hay du doan. Khong dung lai cac seed nay.
