@@ -1,0 +1,35 @@
+TONG 49/54 = 0.907  CP95 [0.797,0.969]
+lop 1: 16/18 CP95 [0.653,0.986]
+lop 2: 18/18 CP95 [0.815,1.000]
+lop 3: 15/18 CP95 [0.586,0.964]
+confusion (hang=that, cot=doan):
+pred   1   2   3
+true            
+1     16   2   0
+2      0  18   0
+3      0   3  15
+theo hoan vi (seed%6):
+      sum  count
+seed            
+0       8      9
+1       7      9
+2       8      9
+3       9      9
+4       9      9
+5       8      9
+run co loi:
+      sum  count
+seed            
+1001    2      3
+1002    2      3
+1009    2      3
+1010    2      3
+1015    2      3
+bootstrap theo run (10000): [0.833,0.963]
+sai:
+    seed              run  cu  true pred     ok
+3   1001  20261110_140942   1     3    2  False
+8   1002  20261110_141252   3     3    2  False
+28  1009  20261110_143504   2     3    2  False
+31  1010  20261110_143815   2     1    2  False
+45  1015  20261110_145406   1     1    2  False
