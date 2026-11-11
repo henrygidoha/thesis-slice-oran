@@ -1,0 +1,99 @@
+================================================================================
+PHASE B REPLAY: KIEM CHUNG ONLINE VS OFFLINE TREN BATCH_20261031_135310
+================================================================================
+
+--- B1. TRICH XUAT HAM DAC TRUNG ONLINE BANG AST & XAC THUC SHA256 ---
+build_dataset.py full sha256: 11db43adcbb2a300b8350751822ef4d1b4d351e8a69665ca78d73baed01596e7
+classify_db.py   full sha256: 32ff9330d57fdc7ad6be04f06a52fb805601c424961b14c278dad4a7ac745a74
+process_run (build_dataset.py dòng 256 - 687):
+  sha256 (AST get_source_segment): 752677a22a3d8a9c13910b096b1a8c8f9b087d55671ad901d5d2fe818c772687
+  sha256 (Raw line slice)        : b6812ff0f64cbec43131b64b36f8b9508ddbc6f04547c6209ebcbb0fb572ae85
+  AST segment == Raw slice (strip): True
+classify_db.py manifest synth (dòng 56 - 83):
+  sha256                         : 4a6841f172e1bc764d6e7c81efc9439998330664fc952550d3eeb2bd5ecb280e
+
+--- B1. REPLAY GMRP.DB QUA HAM DAC TRUNG ONLINE (18 RUNS) ---
+Tong so run hop le: 18
+Run 20261031_135457_multi3ue: off_traffic=162, matched=162, mismatched_cols=2
+Run 20261031_135807_multi3ue: off_traffic=162, matched=162, mismatched_cols=3
+Run 20261031_140118_multi3ue: off_traffic=165, matched=165, mismatched_cols=3
+Run 20261031_140428_multi3ue: off_traffic=162, matched=162, mismatched_cols=3
+Run 20261031_140739_multi3ue: off_traffic=165, matched=165, mismatched_cols=3
+Run 20261031_141049_multi3ue: off_traffic=162, matched=162, mismatched_cols=3
+Run 20261031_141359_multi3ue: off_traffic=162, matched=162, mismatched_cols=2
+Run 20261031_141710_multi3ue: off_traffic=162, matched=162, mismatched_cols=4
+Run 20261031_142020_multi3ue: off_traffic=162, matched=162, mismatched_cols=2
+Run 20261031_142331_multi3ue: off_traffic=165, matched=165, mismatched_cols=3
+Run 20261031_142641_multi3ue: off_traffic=162, matched=162, mismatched_cols=3
+Run 20261031_142952_multi3ue: off_traffic=165, matched=165, mismatched_cols=2
+Run 20261031_143302_multi3ue: off_traffic=165, matched=165, mismatched_cols=3
+Run 20261031_143612_multi3ue: off_traffic=162, matched=162, mismatched_cols=3
+Run 20261031_143923_multi3ue: off_traffic=165, matched=165, mismatched_cols=3
+Run 20261031_144233_multi3ue: off_traffic=162, matched=162, mismatched_cols=3
+Run 20261031_144543_multi3ue: off_traffic=162, matched=162, mismatched_cols=2
+Run 20261031_144854_multi3ue: off_traffic=165, matched=165, mismatched_cols=2
+
+=== TONG KET B1 ===
+Tong so hang traffic offline: 2937
+Tong so hang khop online:   2937
+So hang khop: 2937/2937 (100.0%)
+Do lech tuyet doi lon nhat (max |diff|): 5.0
+So cot lech: 4
+  Cot lech bsr_mean: max |diff| = 0.049999999999272404
+  Cot lech ul_mean_pkt_size: max |diff| = 0.0049374130737760424
+  Cot lech ul_bytes_per_s: max |diff| = 5.0
+  Cot lech dl_bytes_per_s: max |diff| = 5.0
+
+--- B2. DANH GIA MO HINH TREN DAC TRUNG ONLINE VS OFFLINE ---
+
+--- KET QUA: ONLINE PIPELINE (synthetic manifest, gate 5k, head 10 mode) ---
+Tong so don vi (run, UE): 54 (18 runs x 3 UEs)
+So don vi bi cong bo qua (n < 3): 0
+Do chinh xac don vi (Unit Accuracy): 0.8889 (48/54)
+Accuracy trung binh theo run: 0.8889
+Confusion Matrix (hang = true [1,2,3], cot = pred [1,2,3]):
+         pred_1  pred_2  pred_3
+true_1       17       1       0
+true_2        2      15       1
+true_3        0       2      16
+
+--- KET QUA: OFFLINE PIPELINE (full dataset, gate 5k, head 10 mode) ---
+Tong so don vi (run, UE): 54 (18 runs x 3 UEs)
+So don vi bi cong bo qua (n < 3): 0
+Do chinh xac don vi (Unit Accuracy): 0.8889 (48/54)
+Accuracy trung binh theo run: 0.8889
+Confusion Matrix (hang = true [1,2,3], cot = pred [1,2,3]):
+         pred_1  pred_2  pred_3
+true_1       17       1       0
+true_2        2      15       1
+true_3        0       2      16
+
+--- SO SANH OFFLINE CHUAN (phase=traffic, dt_ok, tat ca cua so mode) ---
+Offline standard acc: 0.8889 (48/54)
+
+Do dong y du doan giua Online va Offline theo don vi: 54/54 (100.0%)
+
+--- B3. CLOPPER-PEARSON 95% CI & PHAN TICH NGUYEN NHAN ---
+Truong hop                                         k/n     Rate   CI 95% Low  CI 95% High
+-----------------------------------------------------------------------------------------
+Online cl10 lan 1 (154744)                      7/10     0.700       0.3475       0.9333
+Online cl10 lan 2 (175038, rep1)               10/10     1.000       0.6915       1.0000
+Online cl10 lan 3 (175903, rep2)                8/10     0.800       0.4439       0.9748
+Tong 3 lan cl10 N=10 (1547, rep1, rep2)        25/30     0.833       0.6528       0.9436
+Tong 4 lan cl10 N=6 (4/6 moi lan)              16/24     0.667       0.4468       0.8437
+Replay 18 run perm (batch_20261031_135310)     48/54     0.889       0.7737       0.9581
+
+Khoang tin cay CI 95% cua 7/10:  [0.3475, 0.9333]
+Khoang tin cay CI 95% cua 10/10: [0.6915, 1.0000]
+Do chong lap CI giua 7/10 va 10/10: [0.6915, 0.9333]
+Fisher's Exact Test p-value giua 7/10 va 10/10: 0.2105 (p = 0.2105 > 0.05 => khong co y nghia thong ke o alpha=0.05)
+
+--- B4. KIEM TRA TINH DOC LAP CUA 10 CA TRONG LAN 10/10 ---
+Danh sach cac lan chay cl10 N=10 tai STATE_LOG.md (ngay 2026-11-03):
+  Lan 1 (15:47): results/cl10_n10_20261103_1547.out      (7/10)
+  Lan 2 (17:50): results/cl10_n10_rep1_20261103_1750.out (10/10)
+  Lan 3 (17:59): results/cl10_n10_rep2_20261103_1759.out (8/10)
+Ca 3 lan chay deu su dung chung script cl10.sh voi cung 10 cau hinh UE:
+  ue1=embb, ue2=urllc, ue3=mmtc, ue4=embb, ue5=urllc, ue6=mmtc, ue7=embb, ue8=urllc, ue9=mmtc, ue10=embb
+  Traffic URLLC co dinh: iperf3 -b 300K -l 100 --bidir
+Ket luan ve tinh doc lap: KHONG DOC LAP (10 ca cua lan 10/10 la lap lai tren cung 1 kich ban, cung tham so traffic voi lan 7/10).

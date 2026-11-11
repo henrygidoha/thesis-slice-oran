@@ -1,0 +1,4 @@
+run_idx	seed	stratum	status	run_dir	duration_s	detail
+1	900	A	FAIL_INFRA	none	0	UE khong len (proc=0)
+1	918	A	FAIL_INFRA	none	0	UE khong len (proc=0)
+1	919	A	FAIL_INFRA	none	0	UE khong len (proc=0)

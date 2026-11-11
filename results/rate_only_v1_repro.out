@@ -1,0 +1,29 @@
+TAI LAP CON SO 97.8% (RATE-ONLY TREN BATCH V1)
+Dataset: run/data/dataset_all.csv (batch_20261028_160554, 30 run v1, muc cua so traffic)
+Tong so cua so: 4884 (eMBB: 1628, URLLC: 1628, mMTC: 1628)
+Mo hinh: RandomForestClassifier(n_estimators=100, random_state=0)
+Dac trung: 1 dac trung duy nhat = tong toc do (dl_bytes_per_s + ul_bytes_per_s)
+Phuong phap danh gia: GroupKFold(n_splits=5) theo run_dir
+
+Ket qua tung fold:
+  Fold 1: 1.000000
+  Fold 2: 1.000000
+  Fold 3: 1.000000
+  Fold 4: 0.944615
+  Fold 5: 0.944615
+
+Do chinh xac trung binh: 0.977846 (97.78%) ~ 97.8%
+Do lech chuan: 0.027133
+Macro F1 trung binh: 0.977692
+
+Ma tran nham lan tong hop (muc cua so):
+[[1574   54    0]
+ [  54 1574    0]
+ [   0    0 1628]]
+
+Ket luan:
+Con so 97.8% (chinh xac la 97.78%) duoc tai lap hoan toan tu dataset_all.csv (batch v1 160554).
+Ly do dat 97.78% tren batch v1 nhung chi dat 85.19% tren batch v2 (perm18):
+(i) Bo v1 co dai toc do 3 lop tach biet hoan toan khong chong lap (eMBB 2-20Mbps, URLLC 100-1000kbps, mMTC 2-40kbps).
+    Nguoc lai, bo v2 co dai toc do chong lap manh (eMBB 300-20000k, URLLC 50-1500k, mMTC 2-300k).
+(ii) Danh gia 97.78% la o muc CUA SO (window-level) tren 4884 cua so, trong khi 85.19% la danh gia o muc DON VI UE (unit-level, 46/54 don vi) sau khi bo phieu 10 cua so.
