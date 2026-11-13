@@ -31,3 +31,7 @@
 
 ## Lan thu truoc (ha tang)
 - batch_20261109_224346_online_v2 (2026-11-09 toi): seed 900, 918, 919 deu FAIL_INFRA "UE khong len (proc=0)", 920 co core log; khong co du lieu hay du doan. Khong dung lai cac seed nay.
+
+## ERRATUM (2026-11-11, sau khi chay)
+- Dieu kien "governor=performance, chrome=0 ghi o dong dau" KHONG duoc run_batch.sh / capture_multi.sh thuc hien: hai script khong ghi governor hay chrome, va khong tim thay ghi chu nao trong results/online_v2*. Dieu kien khong kiem chung duoc cho 18 run; day la sai lech so voi dang ky.
+- Bootstrap theo run (83.3-96.3%) la phan tich bo sung, khong nam trong dang ky.
