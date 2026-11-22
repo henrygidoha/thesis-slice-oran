@@ -1,0 +1,5 @@
+mode=capacity reps=4
+start=2026-11-15T02:22:29+07:00
+governor=performance chrome=0
+ue_namespaces=ue10 (id: 19) ue9 (id: 18) ue8 (id: 17) ue7 (id: 16) ue5 (id: 15) ue4 (id: 14) ue6 (id: 12) ue3 (id: 13) ue2 (id: 11) ue1 (id: 10) 
+thu tu: W0(U1,bo) U1c,U1,U2,U1c,U2,U2,U1c,U1,U1,U2,U1,U1c

@@ -1,0 +1,125 @@
+analysis
+bad_vs_train.py
+build_dataset.py
+build_dataset.py.bak
+build_dataset.py.step17
+build_dataset.py.step18
+build_dataset.py.step20
+capture_multi.sh
+capture_multi.sh.bak
+capture.sh
+cl10_live2.sh
+cl10_live.sh
+cl10_perm.sh
+cl10.sh
+cl3_repeat.sh
+cl3x_live_no_kill.sh
+cl3x_live.sh
+classify_db_batch.py
+classify_db.py
+closed_loop_3ue.sh
+closed_loop_3ue.sh.bak
+closed_loop_3ue.sh.bak2
+closed_loop_assoc.sh
+closed_loop_auto.sh
+closed_loop_cap.sh
+core_ready.sh
+diag.py
+don_vi_sai.py
+eval_online_v2.py
+fig512.py
+fig513_v3.py
+fig_en_run.py
+fig_importance_frozen.py
+fig_online_v2.py
+fig_s4_rtt.py
+final_eval.py
+live_loop.py
+live_once.py
+live_probe.py
+live_py_loop.py
+log.txt
+mkdash.py
+perm_eval.py
+perm_specs.py
+perm_specs.py.bak
+plot_cl10.py
+plot_cl3b.py
+plot_cl3b.py.bak
+plot_cl3.py
+plot_cl3.py.bak
+plot_overlap.py
+py_probe.py
+py_vs_c_dataset.py
+replay_cut.py
+replay_gate.py
+replay_k.py
+replay_nomani.py
+restart_core.sh
+restart_core.sh.bak
+run_batch.sh
+run_batch.sh.bak2
+run_batch.sh.bak3
+run_extra.sh
+run_extra.sh.old
+run_s4_complete.sh
+sandbox_nolive.sh
+sandbox.sh
+sb.sh
+start_ue_ns.sh
+start_ue_ns.sh.bak3
+stop_ue_all.sh
+summarize_extra.py
+summarize_extra.py.old
+train_coverage.py
+train_eval2.py
+train_eval.py
+train_save.py
+ue_scale_test.sh
+---
+run/tools/build_dataset.py
+run/tools/build_dataset.py.bak
+run/tools/build_dataset.py.step18
+run/tools/build_dataset.py.step20
+run/tools/capture_multi.sh
+run/tools/capture_multi.sh.bak
+run/tools/capture.sh
+run/tools/cl10_live2.sh
+run/tools/cl10_live.sh
+run/tools/cl10_perm.sh
+run/tools/cl10.sh
+run/tools/cl3x_live_no_kill.sh
+run/tools/cl3x_live.sh
+run/tools/closed_loop_3ue.sh
+run/tools/closed_loop_3ue.sh.bak
+run/tools/closed_loop_3ue.sh.bak2
+run/tools/sb.sh
+run/tools/train_eval2.py
+---
+3:build_dataset.py — Build labelled time-windowed dataset from real FlexRIC + OAI runs.
+9:  - Windowing by configurable duration (--window-s, default 1.0 s)
+18:  python3 build_dataset.py --run-dir DIR [--run-dir DIR2 ...] --out out.csv --report report.txt [--window-s 1.0]
+64:    "run_dir", "window_start_utc", "cu_ue_id", "rnti_dec", "amf_ue_ngap_id",
+256:def process_run(run_dir: str, window_s: float = 1.0) -> tuple[list[dict], dict]:
+257:    """Process a single run directory and return (window_rows, run_stats)."""
+332:    windows = []
+334:        windows.append((w_start, w_start + window_s))
+335:        w_start += window_s
+348:    full_triple_windows = 0
+355:    # Process windows
+356:    for ws, we in windows:
+362:            full_triple_windows += 1
+539:            dl_bps = d_tx_b / window_s if not math.isnan(d_tx_b) else float("nan")
+540:            ul_bps = d_rx_b / window_s if not math.isnan(d_rx_b) else float("nan")
+541:            dl_pps = d_tx_p / window_s if not math.isnan(d_tx_p) else float("nan")
+542:            ul_pps = d_rx_p / window_s if not math.isnan(d_rx_p) else float("nan")
+643:                "window_start_utc": int(ws),
+677:        "total_windows": len(windows),
+681:        "full_triple_windows": full_triple_windows,
+682:        "triple_ratio": (full_triple_windows / len(windows) * 100) if windows else 0.0,
+692:        description="Build labelled time-windowed dataset from FlexRIC + OAI runs."
+702:    parser.add_argument("--window-s", type=float, default=1.0, help="Window length in seconds (default: 1.0)")
+716:        rows, stats = process_run(rdir, window_s=args.window_s)
+744:    report_lines.append(f"Kích thước cửa sổ: {args.window_s} giây")
+755:        report_lines.append(f"  - Số cửa sổ: {st['total_windows']} (Tổng hàng UE: {st['total_rows']})")
+757:        report_lines.append(f"  - Tỉ lệ ghép đủ MAC+RLC+PDCP: {st['full_triple_windows']}/{st['total_windows']} ({st['triple_ratio']:.2f}%)")

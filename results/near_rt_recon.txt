@@ -1,0 +1,29 @@
+NEAR-RT RECON (chi doc) — 2026-11-18 07:41 +07
+[1] STATE.md: OAI develop cfee4c2 + FlexRIC dev 2063526, Fedora 43, gcc 15. Build OAI(E2 agent)+FlexRIC xong (b6-b9).
+    CN5G 3 slice (b10-13); cau dinh danh UE trong E2 (b15). 2 xApp bien the + build_dataset.py (b17-18).
+    Da UE + manifest (b19); dac trung burstiness 10 ms (b20).
+[2] run/tools/py_vs_c_dataset.py:
+  - "C" = R/dataset.csv: do run/tools/run_batch.sh:39 sinh (build_dataset.py tren kpm_sst*.db + gmrp db cua xApp C + gnb.log).
+  - "Py" = /tmp/pyrun_*/dataset_py.csv: build_dataset.py chay lai tren R/py_db/xapp_db_* (DB cua xApp Python).
+  - pc = model.predict(Xc) (cot _c tu dataset.csv), pp = model.predict(Xp) (cot _p); model = models/slice_clf_v1.joblib.
+  - label_manifest_c = cot label_manifest cua dataset.csv; build_dataset.py:367 lay tu manifest.json (mani_elem["sst"]).
+  - Merge theo (cu_ue_id, window_start_utc), chi phase=traffic & b_dt_ok=True.
+[3] Grep forest|tree|predict|classif|feature|window|vote trong .c/.h (run/tools + flexric/examples/xApp/c):
+  chi 7 file tc/*.c: "Classifier" = bo phan loai goi TC (xapp_tc_all.c:235,249; codel:103; ecn:98; osi_codel:107;
+  partition:101), time_window_ms (segregate.c:41), shaper 4 dong. KHONG lien quan ML.
+[4] xApp C & service model:
+  ctrl/mac_ctrl.c: MAC ctrl (142) | helloworld/hw.c: khong SM | keysight/xapp_keysight_kpm_rc.c: KPM + RC (sub+ctrl)
+  kpm_rc/xapp_kpm_rc.c: KPM report + RC ctrl | monitor/xapp_kpm_moni.c, xapp_kpm_sst.c: KPM | monitor/xapp_rc_moni.c: RC
+  monitor/xapp_gtp_mac_rlc_pdcp_moni.c, xapp_gmrp_rate.c: MAC+RLC+PDCP+GTP | orange/rf_reconfiguration_xapp.c, test_ccc.c: CCC
+  orange/xapp_es_with_cell_util.c: RC | orange/xapp_kpm_rc_Enhanced.c: KPM + RC ctrl | rc_handover/xapp_rc_handover.c: RC
+  slice/xapp_slice_moni_ctrl.c, xapp_slice_cap.c: SLICE (145) report+ctrl | tc/xapp_tc_all.c: MAC+RLC+SLICE+TC
+  tc/xapp_tc_{codel,ecn,osi_codel,partition,segregate,shaper}.c: TC ctrl
+[TRA LOI]
+(a) Code C dung feature/du doan: KHONG TIM THAY. Feature: run/tools/build_dataset.py (Python); du doan: Python (joblib, py_vs_c_dataset.py:20-23).
+(b) Ghep C-RNTI <-> CU UE id: run/tools/build_dataset.py:133-190 — parse gnb.log regex "Create UE context: CU UE ID .. (rnti: ..)"
+    / "removed UE CU UE ID ../RNTI .." thanh khoang thoi gian; map_rnti_to_cu_ue_id(rnti,tstamp) (dong 180, co fallback 185-190).
+    closed_loop_3ue.sh:28-34 lay rnti_dec theo cu_ue_id tu dataset_cls.csv -> rnti.txt. Trong C: KHONG TIM THAY
+    (xapp_kpm_sst.c:92-105 chi in gnb_cu_ue_f1ap/amf_ue_ngap_id/ran_ue_id).
+(c) xApp dieu khien: flexric/examples/xApp/c/slice/xapp_slice_cap.c (SLICE SM). Khoi dong boi run/tools/closed_loop_3ue.sh:5,35:
+    cd <build>/slice && env CAP1=$FLOOR CAP2=100 CAP3=100 ASSOC_RNTI=<rnti> ASSOC_SLICE=<nhan> ./xapp_slice_cap
+    (moi lan goi = 1 lenh ctrl; RNTI lay tu env ASSOC_RNTI, xapp_slice_cap.c:186,258). Monitor song song: ./xapp_gmrp_rate -d D/ -n gmrp.db.

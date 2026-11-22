@@ -1,0 +1,10 @@
+results/
+openairinterface5g/
+flexric/build/
+archive/
+venv/
+.venv/
+*.out
+*.csv
+*.log
+*.pcap

@@ -1,0 +1,8 @@
+===== RUN 1/24 seed=4000 08:17:55 =====
+1	4000	OK	/home/henry/thesis_final_one/run/data/runs/20261118_081935_multi3ue	true=204 false=0
+===== RUN 2/24 seed=4001 08:21:04 =====
+VI PHAM DIEU KIEN (END, seed=4001): MemAvailable=4146908kB<4194304kB; 
+2	4001	OK	/home/henry/thesis_final_one/run/data/runs/20261118_082245_multi3ue	true=204 false=0
+===== RUN 3/24 seed=4002 08:24:17 =====
+VI PHAM DIEU KIEN (START, seed=4002): MemAvailable=4125264kB<4194304kB; 
+DUNG BATCH vi vi pham dieu kien o run 3 (seed=4002)

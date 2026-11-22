@@ -1,0 +1,6 @@
+cu_ue_id    n  du_doan
+       1    7        3
+       2    4        3
+       3    4        3
+       4    6        1
+MAC_UE mapping: khop_RNTI 3988 du_phong_thoi_gian 0 du_phong_cuoi 0

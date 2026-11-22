@@ -1,0 +1,26 @@
+id   cond  n   loss%  mean  med   p95   p99   ue1   ue2   sum(Mbit/s, s5-30)
+W0   B    100   0.00  28.35  26.40  51.30  61.00  22.87  22.68  45.55
+R01  B    100   0.00  29.14  25.80  50.90  55.80  23.15  23.27  46.42
+R02  C    100   0.00  28.64  25.60  52.10  62.00   4.60   4.59   9.19
+R03  A    100   0.00  27.86  26.65  47.30  51.70    -      -      -  
+
+PRB/s cua slice 1 trong cua so on dinh (t0+5..t0+33 s), moi dong log = 1 s:
+id   cond  median     max   >30000  n
+W0   B      163092  163368     16   16
+R01  B      163138  163428     16   16
+R02  C       24000   24000      0   18
+R03  A          10      20      0   18
+
+Theo dieu kien (bo W0), don vi = 1 luot:
+  A    median   n=1 mean=26.65 sd=0.00 min=26.65 max=26.65
+  A    p95      n=1 mean=47.30 sd=0.00 min=47.30 max=47.30
+  B    median   n=1 mean=25.80 sd=0.00 min=25.80 max=25.80
+  B    p95      n=1 mean=50.90 sd=0.00 min=50.90 max=50.90
+  B    emb_sum  n=1 mean=46.42 sd=0.00 min=46.42 max=46.42
+  B    ue1      n=1 mean=23.15 sd=0.00 min=23.15 max=23.15
+  C    median   n=1 mean=25.60 sd=0.00 min=25.60 max=25.60
+  C    p95      n=1 mean=52.10 sd=0.00 min=52.10 max=52.10
+  C    emb_sum  n=1 mean=9.19 sd=0.00 min=9.19 max=9.19
+  C    ue1      n=1 mean=4.60 sd=0.00 min=4.60 max=4.60
+
+Mann-Whitney (hai phia, tren gia tri moi luot):

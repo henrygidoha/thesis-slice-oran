@@ -1,0 +1,2 @@
+xapp_gmrp_rate: /home/henry/thesis_final_one/flexric/src/xApp/db/sqlite3/sqlite3_wrapper.c:321: insert_db: Assertion `rc == SQLITE_OK && "Error while inserting into the DB. Check the err_msg string for further info"' failed.
+timeout: the monitored command dumped core

@@ -1,0 +1,26 @@
+===== LAN 1/1 09:46:11
+UE1 attach OK ip=10.0.0.2 log=/home/henry/thesis_final_one/run/logs/ue1_20261119_094748.log
+UE2 attach OK ip=10.0.0.3 log=/home/henry/thesis_final_one/run/logs/ue2_20261119_094750.log
+UE3 attach OK ip=10.0.0.4 log=/home/henry/thesis_final_one/run/logs/ue3_20261119_094752.log
+--- A. baseline (khong cap)
+  ue1: [  5]   0.00-8.00   sec  28.5 MBytes  29.9 Mbits/sec  0.215 ms  89/30001 (0.3%)  receiver 
+  ue2: [  5][TX-C]   0.00-8.01   sec   293 KBytes   300 Kbits/sec  3.661 ms  0/3001 (0%)  receiver [  7][RX-C]   0.00-8.01   sec   293 KBytes   300 Kbits/sec  0.526 ms  0/3001 (0%)  receiver 
+  ue3: [  5]   0.00-8.05   sec  29.4 KBytes  29.9 Kbits/sec  9.953 ms  0/376 (0%)  receiver 
+--- B. doi chung: cap slice1=15% CHUA ASSOC
+  ue1: [  5]   0.00-8.00   sec  28.6 MBytes  30.0 Mbits/sec  0.197 ms  0/30019 (0%)  receiver 
+  ue2: [  5][TX-C]   0.00-8.01   sec   293 KBytes   300 Kbits/sec  3.589 ms  0/3001 (0%)  receiver [  7][RX-C]   0.00-8.01   sec   293 KBytes   300 Kbits/sec  0.762 ms  0/3001 (0%)  receiver 
+  ue3: [  5]   0.00-8.03   sec  29.4 KBytes  30.0 Kbits/sec  9.386 ms  0/376 (0%)  receiver 
+--- C. thu DB (20 s) + phan loai 3 UE
+cu_ue_id    n  du_doan
+       1   22        1
+       2   22        3
+       3   22        3
+--- D. ASSOC theo nhan + cap slice1=15%
+  ue1: [  5]   0.00-8.00   sec  7.97 MBytes  8.35 Mbits/sec  0.747 ms  89/8444 (1.1%)  receiver 
+  ue2: [  5][TX-C]   0.00-8.03   sec   293 KBytes   299 Kbits/sec  3.673 ms  0/3001 (0%)  receiver [  7][RX-C]   0.00-8.03   sec   293 KBytes   299 Kbits/sec  0.563 ms  0/3001 (0%)  receiver 
+  ue3: [  5]   0.00-8.06   sec  29.4 KBytes  29.8 Kbits/sec  13.594 ms  0/376 (0%)  receiver 
+--- E. khoi phuc
+ue1 song
+ue2 song
+ue3 song
+===== XONG

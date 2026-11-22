@@ -1,0 +1,7 @@
+=== RAW PER-PHASE TABLE ===
+pid  seed state cap1 rep n_pg  loss% rtt_med rtt_p95   ue1     ue2     ue3     ue4   embb_sum embb_min  used1   used2   used3 sla
+P01  7000 S2      15   1  100   0.00   15.20   27.81    8.44    0.03    0.30    8.39    16.83     8.39   24000    2110     175   1
+
+=== AGGREGATED TABLE BY (state, CAP1): mean +/- sd ===
+state  cap1  n   rtt_med_ms (mean+/-sd)   rtt_p95_ms (mean+/-sd)   loss_max%  embb_sum_mbps (mean+/-sd)  embb_min_mbps (mean+/-sd)  used1_med   sla_pass
+S2       15  1     15.20 +/-   0.00         27.81 +/-   0.00           0.00%    16.83 +/-   0.00            8.39 +/-   0.00             24000   1/1

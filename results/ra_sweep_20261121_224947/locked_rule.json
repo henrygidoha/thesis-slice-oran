@@ -1,0 +1,31 @@
+{
+  "sweep_dir": "/home/henry/thesis_final_one/results/ra_sweep_20261121_224947",
+  "locked_at": "2026-11-21T23:40:36.990781+07:00",
+  "sla": {
+    "urllc_p95_rtt_ms_max": 35.0,
+    "urllc_loss_pct_max": 0.0,
+    "embb_per_ue_mbps_min": 5.0
+  },
+  "candidate_caps_when_n2_gt_0": [
+    15,
+    35,
+    60
+  ],
+  "cap_when_n2_eq_0": 100,
+  "rule_by_n1_hat": {
+    "1": 15,
+    "2": 15,
+    "3": 15
+  },
+  "oracle_cap1_by_state": {
+    "S1": 15,
+    "S2": 15,
+    "S3": 15,
+    "S4": 100
+  },
+  "notes": [
+    "N1=1 (S1): KHONG CO muc nao trong {15,35,60} thoa dong thoi SLA (ghi nhan nguyen van, khong sua SLA; fallback CAP1=15%).",
+    "N1=2 (S2): KHONG CO muc nao trong {15,35,60} thoa dong thoi SLA (ghi nhan nguyen van, khong sua SLA; fallback CAP1=15%).",
+    "N1=3 (S3): KHONG CO muc nao trong {15,35,60} thoa dong thoi SLA (ghi nhan nguyen van, khong sua SLA; fallback CAP1=15%)."
+  ]
+}

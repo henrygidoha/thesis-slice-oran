@@ -1,0 +1,146 @@
+## capture_multi 8-34
+[ "$(pgrep -c -x nr-uesoftmodem)" -eq $((2*${#SPECS[@]})) ] || { echo "so tien trinh UE khong khop: can $((2*${#SPECS[@]})), dang co $(pgrep -c -x nr-uesoftmodem)"; exit 1; }
+RUN=$ROOT/run/data/runs/$(date +%Y%m%d_%H%M%S)_multi${#SPECS[@]}ue; mkdir -p "$RUN"
+$ROOT/run/preflight.sh > "$RUN/preflight.txt" 2>&1
+grep -q -E "^(AMF|SMF|UPF): 0" "$RUN/preflight.txt" && { echo "NRF thieu NF"; cat "$RUN/preflight.txt"; exit 1; }
+python3 - "$SEED" "${SPECS[@]}" > "$RUN/plan.tsv" <<'PY'
+import sys,random,os
+seed=int(sys.argv[1])
+for i,s in enumerate(sys.argv[2:]):
+    n,sst,imsi,prof=s.split(":"); r=random.Random(seed+1000*i)
+    if os.environ.get("PLANSET")=="v2":
+        if prof=="embb": rate,l,d=int(r.uniform(300,20000)),r.randint(500,1400),r.choice(["dl","dl","dl","ul","bidir"])
+        elif prof=="urllc": rate,l,d=int(r.uniform(50,1500)),r.randint(64,400),r.choice(["dl","ul","bidir"])
+        elif prof=="mmtc": rate,l,d=int(r.uniform(2,300)),r.randint(20,200),r.choice(["ul","ul","ul","dl","bidir"])
+        else: sys.exit("profile sai: "+prof)
+    else:
+        if prof=="embb": rate,l,d=r.randint(2000,20000),r.randint(800,1400),"dl"
+        elif prof=="urllc": rate,l,d=r.randint(100,1000),r.randint(64,300),"bidir"
+        elif prof=="mmtc": rate,l,d=r.randint(2,40),r.randint(20,120),"ul"
+        else: sys.exit("profile sai: "+prof)
+    print(n,sst,imsi,prof,rate,l,d)
+PY
+[ -s "$RUN/plan.tsv" ] || { echo "plan loi"; exit 1; }
+: > "$RUN/ue_ready.txt"
+while read -r n sst imsi prof rate len dir; do
+  ip=$(sudo ip netns exec ue$n ip -4 -o addr show dev oaitun_ue1 </dev/null | awk '{print $4}' | cut -d/ -f1)
+  [ -n "$ip" ] || { echo "ue$n chua co IP"; exit 1; }
+  echo "$n $ip $(cat $ROOT/run/logs/ue$n.start 2>/dev/null || echo 0)" >> "$RUN/ue_ready.txt"
+## eval_online_v2 1-18
+import os,sys,subprocess,re,random,pandas as pd,numpy as np
+from scipy.stats import beta
+T=os.path.expanduser("~/thesis_final_one/run/tools"); tsv=sys.argv[1]
+rows=[]
+for l in list(open(tsv))[1:]:
+    r=l.rstrip("\n").split("\t")
+    if len(r)<4 or r[2]!="OK": continue
+    d=r[3]; seed=int(r[1])
+    truth=pd.read_csv(d+"/dataset.csv").groupby("cu_ue_id").label_manifest.first().to_dict()
+    p=subprocess.run([sys.executable,T+"/classify_db.py",d+"/gmrp.db",d+"/gnb.log"],capture_output=True,text=True)
+    pred={}
+    for ln in p.stdout.splitlines():
+        m=re.match(r"\s*(\d+)\s+(\d+)\s+(\S+)$",ln)
+        if m: pred[int(m.group(1))]=m.group(3)
+    for cid,y in truth.items():
+        pr=pred.get(int(cid),"-"); rows.append((seed,os.path.basename(d)[:15],int(cid),int(y),pr))
+df=pd.DataFrame(rows,columns=["seed","run","cu","true","pred"])
+df["ok"]=(df.pred.astype(str)==df.true.astype(str))
+## classify_db head
+#!/usr/bin/env python3
+"""Classify UEs directly from xApp SQLite DB and gnb.log without plan/manifest/kpm.
+
+Usage: classify_db.py DB_XAPP GNB_LOG
+Only writes to /tmp/cls_<db_name>/.
+"""
+import json, os, shutil, sqlite3, subprocess, sys
+import pandas as pd, joblib
+
+TOOLS = os.path.expanduser("~/thesis_final_one/run/tools")
+sys.path.insert(0, TOOLS)
+import build_dataset as bd  # noqa: E402
+
+GATE_KBPS = 5.0
+MODEL_PATH = "/home/henry/thesis_final_one/models/slice_clf_v1.joblib"
+
+if len(sys.argv) < 3:
+    print("Usage: classify_db.py DB_XAPP GNB_LOG")
+    sys.exit(1)
+
+db_xapp = os.path.abspath(sys.argv[1])
+gnb_log = os.path.abspath(sys.argv[2])
+db_name = os.path.basename(db_xapp)
+tmp = f"/tmp/cls_{db_name}"
+
+# 1. fresh tmp dir
+os.makedirs(tmp, exist_ok=True)
+for f in os.listdir(tmp):
+    p = os.path.join(tmp, f)
+    if os.path.isdir(p) and not os.path.islink(p):
+        shutil.rmtree(p)
+    else:
+        os.remove(p)
+
+# Copy -wal / -shm if present before opening ?mode=ro
+db_dir = os.path.dirname(db_xapp)
+for ext in ("-wal", "-shm"):
+    side_file = os.path.join(db_dir, db_name + ext)
+    if os.path.exists(side_file):
+        shutil.copy2(side_file, os.path.join(tmp, f"gmrp.db{ext}"))
+
+# gmrp.db = sqlite3 .backup from DB_XAPP (?mode=ro, uri=True)
+dst_db_path = os.path.join(tmp, "gmrp.db")
+src = sqlite3.connect(f"file:{db_xapp}?mode=ro", uri=True)
+dst = sqlite3.connect(dst_db_path)
+src.backup(dst)
+src.close()
+
+# query MAC_UE samples for mapping check
+mac = dst.execute("SELECT tstamp/1e6, rnti FROM MAC_UE").fetchall()
+dst.close()
+
+# Copy GNB_LOG to gnb.log
+shutil.copyfile(gnb_log, os.path.join(tmp, "gnb.log"))
+
+# 2. Synthetic manifest ONLY from gnb.log
+iv = bd.parse_gnb_log(os.path.join(tmp, "gnb.log"))
+# Unique cu_ue_id in order of increasing t_start
+cu_ue_first = {}
+for item in sorted(iv, key=lambda x: x["t_start"]):
+## replay_cut
+#!/usr/bin/env python3
+"""Cut a run at the end of traffic window K, rebuild the dataset, and compare model features.
+
+Usage: replay_cut.py RUN_DIR K
+Only writes to /tmp/cut_<run>_K<K>/.
+"""
+import json, os, re, sqlite3, subprocess, sys
+from datetime import datetime
+from zoneinfo import ZoneInfo
+import numpy as np, pandas as pd, joblib
+
+run = os.path.abspath(sys.argv[1])
+K = int(sys.argv[2])
+name = os.path.basename(run.rstrip('/'))
+
+## dirs
+kpm_sst1_filter_ue003.db
+kpm_sst1_filter_ue003.db-shm
+kpm_sst1_filter_ue003.db-wal
+kpm_sst1_late_ue001.db
+kpm_sst1_late_ue001.db-shm
+kpm_sst1_late_ue001.db-wal
+kpm_sst1_ue001.db
+kpm_sst1_ue001.db-shm
+kpm_sst1_ue001.db-wal
+run_report_v0.txt
+runs
+runs_bad
+smoke_5qi8_teidupf2.db
+smoke_5qi8_teidupf2.db-shm
+smoke_5qi8_teidupf2.db-wal
+online_debug
+online_v2
+online_v2_eval.out
+online_v2_predictions.csv
+online_v2_run.out
+s4_v2_032543

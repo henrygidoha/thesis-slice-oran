@@ -1,0 +1,82 @@
+Connecting to host 192.168.70.135, port 5203
+[  5] local 10.0.0.4 port 46631 connected to 192.168.70.135 port 5203
+[  7] local 10.0.0.4 port 54327 connected to 192.168.70.135 port 5203
+[ ID][Role] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5][TX-C]   0.00-1.00   sec  36.6 KBytes   300 Kbits/sec            375  
+[  7][RX-C]   0.00-1.00   sec  36.7 KBytes   300 Kbits/sec  0.966 ms  0/376 (0%)  
+[  5][TX-C]   1.00-2.00   sec  36.7 KBytes   301 Kbits/sec            376  
+[  7][RX-C]   1.00-2.00   sec  36.4 KBytes   299 Kbits/sec  1.226 ms  1/374 (0.27%)  
+[  5][TX-C]   2.00-3.00   sec  36.6 KBytes   300 Kbits/sec            375  
+[  7][RX-C]   2.00-3.00   sec  36.7 KBytes   301 Kbits/sec  0.866 ms  0/376 (0%)  
+[  5][TX-C]   3.00-4.00   sec  36.6 KBytes   300 Kbits/sec            375  
+[  7][RX-C]   3.00-4.00   sec  36.5 KBytes   299 Kbits/sec  1.115 ms  0/374 (0%)  
+[  5][TX-C]   4.00-5.00   sec  36.5 KBytes   299 Kbits/sec            375  
+[  7][RX-C]   4.00-5.00   sec  36.7 KBytes   301 Kbits/sec  1.013 ms  0/376 (0%)  
+[  5][TX-C]   5.00-6.00   sec  36.7 KBytes   301 Kbits/sec            375  
+[  7][RX-C]   5.00-6.00   sec  36.6 KBytes   300 Kbits/sec  0.836 ms  0/375 (0%)  
+[  5][TX-C]   6.00-7.00   sec  36.6 KBytes   300 Kbits/sec            375  
+[  7][RX-C]   6.00-7.00   sec  36.6 KBytes   300 Kbits/sec  1.212 ms  0/375 (0%)  
+[  5][TX-C]   7.00-8.00   sec  36.6 KBytes   300 Kbits/sec            375  
+[  7][RX-C]   7.00-8.00   sec  36.6 KBytes   300 Kbits/sec  1.227 ms  0/375 (0%)  
+[  5][TX-C]   8.00-9.00   sec  36.5 KBytes   299 Kbits/sec            374  
+[  7][RX-C]   8.00-9.00   sec  36.6 KBytes   300 Kbits/sec  1.208 ms  0/375 (0%)  
+[  5][TX-C]   9.00-10.00  sec  36.7 KBytes   301 Kbits/sec            376  
+[  7][RX-C]   9.00-10.00  sec  36.5 KBytes   299 Kbits/sec  1.350 ms  0/374 (0%)  
+[  5][TX-C]  10.00-11.00  sec  36.6 KBytes   300 Kbits/sec            375  
+[  7][RX-C]  10.00-11.00  sec  36.7 KBytes   301 Kbits/sec  1.008 ms  0/376 (0%)  
+[  5][TX-C]  11.00-12.00  sec  36.6 KBytes   300 Kbits/sec            375  
+[  7][RX-C]  11.00-12.00  sec  36.6 KBytes   300 Kbits/sec  0.857 ms  0/375 (0%)  
+[  5][TX-C]  12.00-13.00  sec  36.6 KBytes   300 Kbits/sec            375  
+[  7][RX-C]  12.00-13.00  sec  36.6 KBytes   300 Kbits/sec  0.988 ms  0/375 (0%)  
+[  5][TX-C]  13.00-14.00  sec  36.6 KBytes   300 Kbits/sec            375  
+[  7][RX-C]  13.00-14.00  sec  36.5 KBytes   299 Kbits/sec  1.087 ms  0/374 (0%)  
+[  5][TX-C]  14.00-15.00  sec  36.6 KBytes   300 Kbits/sec            375  
+[  7][RX-C]  14.00-15.00  sec  36.7 KBytes   301 Kbits/sec  1.157 ms  0/376 (0%)  
+[  5][TX-C]  15.00-16.00  sec  36.6 KBytes   300 Kbits/sec            375  
+[  7][RX-C]  15.00-16.00  sec  36.6 KBytes   300 Kbits/sec  1.217 ms  0/375 (0%)  
+[  5][TX-C]  16.00-17.00  sec  36.6 KBytes   300 Kbits/sec            375  
+[  7][RX-C]  16.00-17.00  sec  36.4 KBytes   298 Kbits/sec  1.462 ms  0/373 (0%)  
+[  5][TX-C]  17.00-18.00  sec  36.6 KBytes   300 Kbits/sec            375  
+[  7][RX-C]  17.00-18.00  sec  36.7 KBytes   301 Kbits/sec  0.901 ms  0/376 (0%)  
+[  5][TX-C]  18.00-19.00  sec  36.6 KBytes   300 Kbits/sec            375  
+[  7][RX-C]  18.00-19.00  sec  36.7 KBytes   301 Kbits/sec  0.904 ms  0/376 (0%)  
+[  5][TX-C]  19.00-20.00  sec  36.6 KBytes   300 Kbits/sec            375  
+[  7][RX-C]  19.00-20.00  sec  36.6 KBytes   300 Kbits/sec  1.024 ms  0/375 (0%)  
+[  5][TX-C]  20.00-21.00  sec  36.6 KBytes   300 Kbits/sec            375  
+[  7][RX-C]  20.00-21.00  sec  36.5 KBytes   299 Kbits/sec  0.991 ms  0/374 (0%)  
+[  5][TX-C]  21.00-22.00  sec  36.6 KBytes   300 Kbits/sec            375  
+[  7][RX-C]  21.00-22.00  sec  36.7 KBytes   301 Kbits/sec  1.202 ms  0/376 (0%)  
+[  5][TX-C]  22.00-23.00  sec  36.6 KBytes   300 Kbits/sec            375  
+[  7][RX-C]  22.00-23.00  sec  36.6 KBytes   300 Kbits/sec  0.989 ms  0/375 (0%)  
+[  5][TX-C]  23.00-24.00  sec  36.6 KBytes   300 Kbits/sec            375  
+[  7][RX-C]  23.00-24.00  sec  36.6 KBytes   300 Kbits/sec  1.022 ms  0/375 (0%)  
+[  5][TX-C]  24.00-25.00  sec  36.6 KBytes   300 Kbits/sec            375  
+[  7][RX-C]  24.00-25.00  sec  36.5 KBytes   299 Kbits/sec  1.294 ms  1/375 (0.27%)  
+[  5][TX-C]  25.00-26.00  sec  36.6 KBytes   300 Kbits/sec            375  
+[  7][RX-C]  25.00-26.00  sec  36.6 KBytes   300 Kbits/sec  0.984 ms  0/375 (0%)  
+[  5][TX-C]  26.00-27.00  sec  36.6 KBytes   300 Kbits/sec            375  
+[  7][RX-C]  26.00-27.00  sec  36.4 KBytes   298 Kbits/sec  1.231 ms  1/374 (0.27%)  
+[  5][TX-C]  27.00-28.00  sec  36.6 KBytes   300 Kbits/sec            375  
+[  7][RX-C]  27.00-28.00  sec  36.7 KBytes   301 Kbits/sec  1.178 ms  0/376 (0%)  
+[  5][TX-C]  28.00-29.00  sec  36.6 KBytes   300 Kbits/sec            375  
+[  7][RX-C]  28.00-29.00  sec  36.4 KBytes   299 Kbits/sec  0.886 ms  0/373 (0%)  
+[  5][TX-C]  29.00-30.00  sec  36.6 KBytes   300 Kbits/sec            375  
+[  7][RX-C]  29.00-30.00  sec  36.6 KBytes   300 Kbits/sec  0.894 ms  0/375 (0%)  
+[  5][TX-C]  30.00-31.00  sec  36.6 KBytes   300 Kbits/sec            375  
+[  7][RX-C]  30.00-31.00  sec  36.8 KBytes   302 Kbits/sec  0.786 ms  0/377 (0%)  
+[  5][TX-C]  31.00-32.00  sec  36.6 KBytes   300 Kbits/sec            375  
+[  7][RX-C]  31.00-32.00  sec  36.5 KBytes   299 Kbits/sec  0.885 ms  0/374 (0%)  
+[  5][TX-C]  32.00-33.00  sec  36.6 KBytes   300 Kbits/sec            375  
+[  7][RX-C]  32.00-33.00  sec  36.6 KBytes   300 Kbits/sec  0.865 ms  0/375 (0%)  
+[  5][TX-C]  33.00-34.00  sec  36.6 KBytes   300 Kbits/sec            375  
+[  7][RX-C]  33.00-34.00  sec  36.7 KBytes   301 Kbits/sec  0.858 ms  0/376 (0%)  
+[  5][TX-C]  34.00-35.00  sec  36.6 KBytes   299 Kbits/sec            375  
+[  7][RX-C]  34.00-35.00  sec  36.7 KBytes   300 Kbits/sec  0.808 ms  0/376 (0%)  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID][Role] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5][TX-C]   0.00-35.00  sec  1.25 MBytes   300 Kbits/sec  0.000 ms  0/13126 (0%)  sender
+[  5][TX-C]   0.00-35.05  sec  1.25 MBytes   300 Kbits/sec  5.274 ms  0/13126 (0%)  receiver
+[  7][RX-C]   0.00-35.00  sec  1.25 MBytes   300 Kbits/sec  0.000 ms  0/0 (0%)  sender
+[  7][RX-C]   0.00-35.05  sec  1.25 MBytes   300 Kbits/sec  0.808 ms  3/13127 (0.023%)  receiver
+
+iperf Done.

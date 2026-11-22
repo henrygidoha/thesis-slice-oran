@@ -1,0 +1,115 @@
+## ls
+A_1_
+A_1_res.txt
+A_1_rtt.txt
+B_1_
+B_1_res.txt
+B_1_rtt.txt
+B_2_
+B_2_res.txt
+B_2_rtt.txt
+B_3_
+B_3_res.txt
+B_3_rtt.txt
+C_1_
+C_1_res.txt
+C_1_rtt.txt
+C_2_
+C_2_res.txt
+C_2_rtt.txt
+C_3_
+C_3_res.txt
+C_3_rtt.txt
+C_3_sb_ue1.txt
+C_3_sb_ue2.txt
+C_3_sb_ue3.txt
+C_3_sb_ue4.txt
+cond.txt
+slice_enforce.log
+== results/s4_v2_032543/B_*_sb_ue[12].txt
+tail: cannot open 'results/s4_v2_032543/B_*_sb_ue[12].txt' for reading: No such file or directory
+== results/s4_v2_032543/C_3_sb_ue1.txt
+[  5]   0.00-35.95  sec   214 MBytes  50.0 Mbits/sec  0.000 ms  0/0 (0%)  sender
+[  5]   0.00-35.00  sec  30.9 MBytes  7.42 Mbits/sec  1.363 ms  76/27120 (0.28%)  receiver
+
+iperf Done.
+== results/s4_v2_032543/C_3_sb_ue2.txt
+[  5]   0.00-36.29  sec   216 MBytes  50.0 Mbits/sec  0.000 ms  0/0 (0%)  sender
+[  5]   0.00-35.00  sec  31.0 MBytes  7.42 Mbits/sec  1.123 ms  123/27184 (0.45%)  receiver
+
+iperf Done.
+## ue3/ue4
+results/s4_v2_032543/C_3_sb_ue3.txt:[  5][TX-C]   0.00-35.02  sec  1.25 MBytes   300 Kbits/sec  3.925 ms  0/13126 (0%)  receiver
+results/s4_v2_032543/C_3_sb_ue3.txt:[  7][RX-C]   0.00-35.02  sec  1.25 MBytes   300 Kbits/sec  0.482 ms  0/13126 (0%)  receiver
+results/s4_v2_032543/C_3_sb_ue4.txt:[  5]   0.00-35.04  sec   128 KBytes  30.0 Kbits/sec  13.093 ms  0/1641 (0%)  receiver
+## PRB
+cap=[0,0,0] 12 
+cap=[15,106,106] 184 145907
+cap=[106,106,106] 142 167053
+## train
+#!/usr/bin/env python3
+import os, sys, hashlib, warnings, numpy as np, pandas as pd, joblib, sklearn
+from sklearn.ensemble import RandomForestClassifier
+warnings.filterwarnings("ignore")
+ROOT=os.path.expanduser("~/thesis_final_one"); D=f"{ROOT}/run/data"
+HARD=f"{D}/batch_20261029_223406/batch_log.tsv"; PERM=f"{D}/batch_20261031_135310/batch_log.tsv"
+def load(tsv,design):
+    out=[]
+    for l in list(open(tsv))[1:]:
+        r=l.rstrip("\n").split("\t")
+        if len(r)<4 or r[2]!="OK": continue
+        f=os.path.join(r[3],"dataset_v2.csv")
+        if not os.path.exists(f): f=os.path.join(r[3],"dataset.csv")
+        d=pd.read_csv(f); d["design"]=design; out.append(d)
+    return pd.concat(out,ignore_index=True)
+raw=pd.concat([load(HARD,"hard"),load(PERM,"perm")],ignore_index=True)
+df=raw[(raw.phase=="traffic")&(raw.label_agree.astype(str)!="False")&(raw.b_dt_ok.astype(str)=="True")].reset_index(drop=True)
+df["y"]=df.label_manifest.astype(int); df["unit"]=df.run_dir.astype(str)+"_"+df.cu_ue_id.astype(str)
+ex={"run_dir","window_start_utc","cu_ue_id","rnti_dec","amf_ue_ngap_id","profile","phase","dl_ul_ratio","design","y","unit"}
+base=[c for c in df.columns if c not in ex and not c.startswith(("label_","meta_","n_samples","b_")) and pd.api.types.is_numeric_dtype(df[c])]
+H=df[df.design=="hard"].reset_index(drop=True); P=df[df.design=="perm"].reset_index(drop=True)
+print("train",H.run_dir.nunique(),"run |",len(H),"hang | test",P.run_dir.nunique(),"run,",P.unit.nunique(),"don vi | so dac trung",len(base))
+rf=RandomForestClassifier(n_estimators=150,random_state=0,n_jobs=-1).fit(H[base].fillna(0.0),H.y)
+p=rf.predict(P[base].fillna(0.0))
+acc=pd.DataFrame({"run":P.run_dir.values,"u":P.unit.values,"ok":p==P.y.values}).groupby(["run","u"]).ok.mean().mean()
+train 30 run | 4749 hang | test 18 run, 54 don vi | so dac trung 33
+acc don vi (train hard -> test perm18) = 0.8889  (ky vong 0.889)
+OK, da luu /home/henry/thesis_final_one/models/slice_clf_v1.joblib
+== cl10_20261103_1506
+governor=performance chrome=8
+RAM kha_dung=2412 MB, load=3.58
+--- A baseline
+--- B cap slice1=15% chua ASSOC
+--- C thu DB 20 s + phan loai
+/home/henry/thesis_final_one/run/tools/cl10.sh: line 33: 972786 Aborted                    timeout -s INT $((DUR+12)) ./xapp_gmrp_rate -d "$D/" -n gmr
+classify rc=1
+Traceback (most recent call last):
+  File "/home/henry/thesis_final_one/run/tools/build_dataset.py", line 845, in <module>
+    main()
+    ~~~~^^
+  File "/home/henry/thesis_final_one/run/tools/build_dataset.py", line 735, in main
+== cl10_live2_n10_20261107_1358
+== cl10_wrong_ues
+== cl10_n6_20261103_1514.out
+  UE2 urllc that=2 doan=3 A=0.299
+  UE5 urllc that=2 doan=3 A=0.299
+== cl10_n6_rep1_20261103_1715.out
+  UE2 urllc that=2 doan=3 A=0.300
+  UE5 urllc that=2 doan=3 A=0.299
+== cl10_n6_rep1_20261103_1735.out
+  UE2 urllc that=2 doan=3 A=0.300
+  UE5 urllc that=2 doan=3 A=0.300
+== cl10_n6_rep2_20261103_1721.out
+== cl10_n6_rep2_20261103_1741.out
+  UE2 urllc that=2 doan=3 A=0.299
+## oai git
+99c1de5fef nrLDPC_coding_cuda: make the LDPC input packing kernel lifting-size agnostic
+3cbcce0682 RegistrationAccept.c: bound optional IEs before decoding them
+f02c84fcfc CI: enable PCF-based dual-DNN multi-QoS in 25PRB RFSim
+800b238492 Merge remote-tracking branch 'origin/fix-ueconf-nssaisd' into integration_2026_w09 (!3949)
+ac9232d6fc fix: updated the nssai_sd paramter in the ue.conf file
+cc57bcc3a0 Log served GUAMIs, PLMNs and slices in NG Setup handler
+94e82200e3 Merge remote-tracking branch 'origin/nas-reg-accept-lib' into integration_2025_w16 (!3254)
+73b89726ad Remove harcoded Slice Differentiator (SD) in NAS decode_nssai_ie and update the processing logic
+c6271a23e4 Add number of slices to decoding of NSSAI
+2ee056bf45 Add definition for maximum number of slices according to 3GPP specs

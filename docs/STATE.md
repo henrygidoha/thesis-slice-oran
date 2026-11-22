@@ -400,3 +400,34 @@ python3 run/tools/build_dataset.py \
 
 
 
+
+## Near-RT (2026-11-18 07:42 +07, chi doc)
+- Chua co code C dung feature/du doan (KHONG TIM THAY); feature+predict deu o Python (build_dataset.py, slice_clf_v1.joblib).
+- Map C-RNTI<->CU UE id: run/tools/build_dataset.py:133-190 (parse gnb.log).
+- xApp ctrl: flexric/examples/xApp/c/slice/xapp_slice_cap.c, goi tu run/tools/closed_loop_3ue.sh (env ASSOC_RNTI/ASSOC_SLICE/CAPx).
+- Chi tiet: results/near_rt_recon.txt
+- RF sang C (2026-11-18 07:46): run/tools/export_rf_c.py sinh run/tools/rf_c/rf_model.h + rf_predict.{c,h}
+  (int rf_predict(const float x[33], float prob[3]), C thuan, khong phu thuoc). Kiem tra tuong duong
+  (run/tools/test_equiv.py + rf_c/test_equiv.c): 3939 hang, 0 lech nhan, max|dprob|=2.9e-8, ~661 ns/lan -> PASS.
+  Luu y: batch_20261031_135310 khong co dataset_v2.csv, dung dataset.csv (fallback tie_count.py). Chi tiet: results/c_rf_equiv.txt
+
+## Near-RT/PREREG_v3 (2026-11-18 07:50 +07, nhap, CHUA CHAY)
+- docs/PREREG_v3.md: train bo sung seed 4000-4023 (perm_specs_B + capture_multi_B nhanh v1: URLLC 300 kbps, 100/200/300 B x bidir/dl, 4 run/cell);
+  test moi 5000-5017 PLANSET=v2 PERM=1; v2 = RF150 rs=0, GroupKFold(5) theo run; bootstrap run 2000 RandomState(0).
+- Mo: run_batch.sh khong goi ban _B; chua co co che ghi governor/Chrome/MemAvailable; payload 80 B khong duoc bo sinh tao.
+- Cap nhat (2026-11-18 08:02 +07): Buoc A xong — docs/PREREG_v3.md (v1 la ket qua chinh, v2 la post-hoc remediation; train 4000-4023 10 cell, test 5000-5023 8 cell gom 120/250 B noi suy); seed check -> results/v3_seed_check.out (khong trung).
+- Buoc B (2026-11-18 08:04 +07): Da tao `run/tools/perm_specs_v3.py`, `run/tools/capture_multi_v3.sh`, `run/tools/run_batch_v3.sh` (khong sua ban goc/_B); kiem `--plan` (results/v3_plan_train.out, results/v3_plan_test.out), cu phap OK, ghi hash (results/v3_hashes.out + phu luc PREREG_v3.md).
+- Run thu seed 9000: DUNG truoc khi chay RAN do `governor=powersave!=performance` (chrome=0, MemAvailable=7202100 kB, loadavg=1.58/1.20/1.31); kiem vi pham gia lap `MIN_MEM_KB=999999999` thoat ma !=0 dung quy tac (`results/v3_smoke.out`). Chua chay batch 4000-4023 / 5000-5023.
+- Train v2 (2026-11-18 13:44 +07): TAM DUNG. Da co results/v3_train_inspect.out, results/v3_train_runs.out (30 run 500-529 dataset_v2.csv + 24 run 4000-4023 dataset.csv). Cho nguoi dung chon bo loc dong: v1 that su train bang bo loc train_save.py (phase==traffic & label_agree!=False & b_dt_ok==True, da kiem tai tao trung 150 cay), PREREG muc 4 ghi bo loc tie_count.py (khong tai tao v1). Buoc 3-5 chua lam.
+- Train v2 XONG (2026-11-18 13:46 +07): run/tools/train_v2.py -> models/slice_clf_v2.joblib sha256 4d25b7521cd2719f0cd3ff511741e469e22bce4805a160ce4b01268c147ffb45
+  (pickle model d3fb8045...468d, chay lai trung). Bo loc train = train_save.py (8646 hang: cu 4749 + moi 3897; doi chieu tie_count 11826).
+  GroupKFold(5) chi bao cao: cua so 0.9163, don vi 149/162. PREREG_v3 da sua (lenh test `PERM=1 ./run_batch_v3.sh 24 5000 60`, PLANSET=v1; ERRATUM bo loc). v1 sha256 khong doi. CHUA chay test 5000-5023.
+- Dong bang eval_v3.py (2026-11-18 13:57 +07): Da tao `run/tools/eval_v3.py` sha256 `d271d4baf7bc896a61384212ac23cea4504e7231929e3e23adaf080ae39c30f6`.
+  Kiem chung tren du lieu cu (results/v3_eval_selftest.out): batch_20261031_135310 ra dung 48/54 (0.8889), batch_20261110_140447 ra dung 49/54 (0.9074), smoke seed 9000 ra 3/3.
+  Cap nhat PREREG_v3 muc 5 (bo loc dong danh gia va quy tac classify_db.py) va muc 7 (dong bang eval_v3.py).
+  sha256 v1 (`890cfc54...a250f0`) va v2 (`4d25b752...ffb45`) giu nguyen. CHUA chay seed test 5000-5023.
+- Cap nhat batch test PREREG_v3 (2026-11-18 15:22 +07): Da cap nhat `docs/PREREG_v3.md` muc 8 ghi nhan batch test seed 5000-5023 (`batch_20261118_135913`, PLANSET=v1, PERM=1) hoan tat 24/24 run OK, khong loai run nao (`results/v3_excluded.txt`: "không có"); run 5017 true=201 (>=150); dieu kien may ca 24 run dat START OK (governor performance, chrome=0, MemAvailable >= 4 GiB) va END OK. `results/v3_batch_test_console.out` va `results/v3_eval_test.out` deu ton tai tren dia. Models v1, v2 sha256 giu nguyen.
+- Cap nhat ket qua test PREREG_v3 va ERRATUM eval_v3.py (2026-11-18 15:25 +07):
+  + eval_v3.py: sua loi hien thi chuoi "chua_du" tai dong 309, 312 (`results/eval_v3_frozen_d271d4ba.py.bak` luu ban goc; sha256 sau erratum `531fd93a0236bb1b3daf9817ddfb271333ba851f1fc4ab3c65a5f3ac57911c6f` da ghi vao `results/v3_hashes.out`).
+  + Ket qua test 5000-5023 (results/v3_eval_test.out, v3_eval_test_detail.csv): v1 dat 59/72 (81.94%), v2 dat 65/72 (90.28%), 2x2 = 59/0/6/7. 6 don vi doi chieu deu thuoc cell 100 B. Cell 120 B ca hai model deu doan nham mMTC (0/6). Don vi "chua_du" duy nhat la seed 5019 mMTC (tinh la SAI).
+  + Models v1 (`890cfc54...a250f0`) va v2 (`4d25b752...ffb45`) sha256 giu nguyen tuyet doi.

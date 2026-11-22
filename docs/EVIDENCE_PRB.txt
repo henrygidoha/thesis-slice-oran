@@ -1,0 +1,7 @@
+2026-11-14 03:22:59 [0m[NR_MAC] [SLICE_ENFORCE] frame=600 used=[0,0,0] cap=[0,0,0] enabled=0
+2026-11-14 03:23:53 [0m[NR_MAC] [SLICE_ENFORCE] frame=0 used=[0,0,0] cap=[0,0,0] enabled=0
+2026-11-14 03:23:54 [0m[NR_MAC] [SLICE_ENFORCE] frame=100 used=[0,0,0] cap=[0,0,0] enabled=0
+---
+u>30000: 2  1000-30000: 182  <=1000: 0
+2026-11-14 03:27:48 [0m[NR_MAC] [SLICE_ENFORCE] frame=400 used=[145907,170,0] cap=[15,106,106] enabled=1
+2026-11-14 03:30:07 [0m[NR_MAC] [SLICE_ENFORCE] frame=1000 used=[143061,180,0] cap=[15,106,106] enabled=1

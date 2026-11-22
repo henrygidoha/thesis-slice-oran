@@ -1,0 +1,6 @@
+===== RUN 1/1 seed=3000 02:33:25 =====
+1	3000	OK	/home/henry/thesis_final_one/run/data/runs/20261118_023509_multi3ue	true=204 false=0
+===== XONG =====
+run  seed  status  run_dir                                                              detail
+1    3000  OK      /home/henry/thesis_final_one/run/data/runs/20261118_023509_multi3ue  true=204 false=0
+LOG=/home/henry/thesis_final_one/run/data/batch_20261118_023325/batch_log.tsv

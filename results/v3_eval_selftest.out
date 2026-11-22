@@ -1,0 +1,247 @@
+=== V3 EVAL SELF-TEST (2026-11-18) ===
+Muc dich: Kiem tra script eval_v3.py tren cac tap du lieu cu, khong dung lam ket qua.
+Ghi chu quan trong ve so lieu:
+ - Tap offline 18 run hoan vi batch_20261031_135310 (seed 800-817): Model v1 dat 48/54 (0.8889).
+ - Tap online v2 18 run batch_20261110_140447 (seed 1000-1017): Model v1 dat 49/54 (0.9074).
+ - Run smoke seed 9000: Model v1 va v2 deu dat 3/3 (chi de kiem tra ham chay khong loi; khong co y nghia thong ke).
+
+--- [TEST 1] Chay tren batch_20261031_135310 (Offline Perm18, 54 don vi) ---
+================================================================================
+EVALUATION REPORT: KIEM_SCRIPT_OFFLINE_PERM18
+================================================================================
+Script sha256 : d271d4baf7bc896a61384212ac23cea4504e7231929e3e23adaf080ae39c30f6
+Model v1 sha  : 890cfc54f0be35b002173e0acedde509b2744becae0b8e4e4ef7a179f8a250f0
+Model v2 sha  : 4d25b7521cd2719f0cd3ff511741e469e22bce4805a160ce4b01268c147ffb45
+So run danh gia: 18 | So don vi (3 x run): 54
+Danh sach seed : [np.int64(800), np.int64(801), np.int64(802), np.int64(803), np.int64(804), np.int64(805), np.int64(806), np.int64(807), np.int64(808), np.int64(809), np.int64(810), np.int64(811), np.int64(812), np.int64(813), np.int64(814), np.int64(815), np.int64(816), np.int64(817)]
+--------------------------------------------------------------------------------
+1. KET QUA TONG THE (Accuracy don vi & Bootstrap theo run 2000 lan, RS(0)):
+   Model v1: 48/54 = 88.89% | 95% CI: [81.48%, 96.30%]
+   Model v2: 49/54 = 90.74% | 95% CI: [83.33%, 98.15%]
+   Chenh lech (v2 - v1): +1 don vi (+1.85% )
+   95% CI chenh lech ghep cap: [-3.70%, +7.41%]
+--------------------------------------------------------------------------------
+2. BANG PHAN BO DUNG THEO RUN (so run dat x/3 don vi dung):
+   Dung/run | v1 (so run) | v2 (so run)
+      3/3   |     12      |     13
+      2/3   |      6      |      5
+      1/3   |      0      |      0
+      0/3   |      0      |      0
+--------------------------------------------------------------------------------
+3. RECALL THEO LOP:
+   Lop          | Mau |  v1 Dung  (Recall) |  v2 Dung  (Recall)
+   eMBB (1)     |  18 |   17/18  ( 94.4%) |   17/18  ( 94.4%)
+   URLLC (2)    |  18 |   15/18  ( 83.3%) |   14/18  ( 77.8%)
+   mMTC (3)     |  18 |   16/18  ( 88.9%) |   18/18  (100.0%)
+--------------------------------------------------------------------------------
+4. RECALL THEO BIN PAYLOAD (Small<=150, Medium 151-350, Large>350):
+   Bin payload   | Mau |  v1 Dung  (Recall) |  v2 Dung  (Recall)
+   Small<=150    |  14 |   11/14  ( 78.6%) |   11/14  ( 78.6%)
+   Medium151-350 |  15 |   13/15  ( 86.7%) |   15/15  (100.0%)
+   Large>350     |  25 |   24/25  ( 96.0%) |   23/25  ( 92.0%)
+--------------------------------------------------------------------------------
+5. RECALL URLLC (Lop 2) THEO CELL (Payload x Huong):
+   Payload | Huong | Mau | v1 Dung (Recall) | v2 Dung (Recall)
+       68B | bidir |   1 |    0/ 1 (  0.0%) |    0/ 1 (  0.0%)
+       74B | bidir |   1 |    0/ 1 (  0.0%) |    0/ 1 (  0.0%)
+      106B | bidir |   1 |    0/ 1 (  0.0%) |    0/ 1 (  0.0%)
+      115B | dl    |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+      178B | dl    |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+      214B | bidir |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+      217B | bidir |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+      221B | ul    |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+      245B | dl    |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+      254B | bidir |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+      295B | ul    |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+      353B | bidir |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+      353B | ul    |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+      356B | dl    |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+      366B | dl    |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+      378B | bidir |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+      385B | dl    |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+      395B | dl    |   1 |    1/ 1 (100.0%) |    0/ 1 (  0.0%)
+--------------------------------------------------------------------------------
+6. BANG 2x2 SO SANH GHEP CAP (v1 vs v2):
+                | v2 Dung | v2 Sai | Tong
+      v1 Dung   |    47   |     1  |   48
+      v1 Sai    |     2   |     4  |    6
+      Tong      |    49   |     5  |   54
+--------------------------------------------------------------------------------
+7. MA TRAN NHAM LAN:
+   Model v1 (Hang = That, Cot = Doan):
+Pred   1   2   3
+True            
+1     17   1   0
+2      2  15   1
+3      0   2  16
+
+   Model v2 (Hang = That, Cot = Doan):
+Pred   1   2   3
+True            
+1     17   1   0
+2      2  14   2
+3      0   0  18
+--------------------------------------------------------------------------------
+8. CHI TIET DON VI CO LOI (it nhat 1 model sai):
+ seed                 run_base  cu_ue_id  y_true  pred_v1  ok_v1  pred_v2  ok_v2  payload direction
+  806 20261031_141359_multi3ue         1       2        1  False        1  False       68     bidir
+  808 20261031_142020_multi3ue         3       2        3  False        3  False      106     bidir
+  810 20261031_142641_multi3ue         2       2        2   True        3  False      395        dl
+  811 20261031_142952_multi3ue         2       3        2  False        3   True      153     bidir
+  813 20261031_143612_multi3ue         1       2        1  False        1  False       74     bidir
+  816 20261031_144543_multi3ue         1       1        2  False        2  False      609        ul
+  817 20261031_144854_multi3ue         2       3        2  False        3   True      178        dl
+================================================================================
+
+
+--- [TEST 2] Chay tren batch_20261110_140447 (Online v2, 54 don vi) ---
+================================================================================
+EVALUATION REPORT: KIEM_SCRIPT_ONLINE_V2_49_54
+================================================================================
+Script sha256 : d271d4baf7bc896a61384212ac23cea4504e7231929e3e23adaf080ae39c30f6
+Model v1 sha  : 890cfc54f0be35b002173e0acedde509b2744becae0b8e4e4ef7a179f8a250f0
+Model v2 sha  : 4d25b7521cd2719f0cd3ff511741e469e22bce4805a160ce4b01268c147ffb45
+So run danh gia: 18 | So don vi (3 x run): 54
+Danh sach seed : [np.int64(1000), np.int64(1001), np.int64(1002), np.int64(1003), np.int64(1004), np.int64(1005), np.int64(1006), np.int64(1007), np.int64(1008), np.int64(1009), np.int64(1010), np.int64(1011), np.int64(1012), np.int64(1013), np.int64(1014), np.int64(1015), np.int64(1016), np.int64(1017)]
+--------------------------------------------------------------------------------
+1. KET QUA TONG THE (Accuracy don vi & Bootstrap theo run 2000 lan, RS(0)):
+   Model v1: 49/54 = 90.74% | 95% CI: [83.33%, 96.30%]
+   Model v2: 50/54 = 92.59% | 95% CI: [87.04%, 98.15%]
+   Chenh lech (v2 - v1): +1 don vi (+1.85% )
+   95% CI chenh lech ghep cap: [+0.00%, +5.56%]
+--------------------------------------------------------------------------------
+2. BANG PHAN BO DUNG THEO RUN (so run dat x/3 don vi dung):
+   Dung/run | v1 (so run) | v2 (so run)
+      3/3   |     13      |     14
+      2/3   |      5      |      4
+      1/3   |      0      |      0
+      0/3   |      0      |      0
+--------------------------------------------------------------------------------
+3. RECALL THEO LOP:
+   Lop          | Mau |  v1 Dung  (Recall) |  v2 Dung  (Recall)
+   eMBB (1)     |  18 |   16/18  ( 88.9%) |   16/18  ( 88.9%)
+   URLLC (2)    |  18 |   18/18  (100.0%) |   18/18  (100.0%)
+   mMTC (3)     |  18 |   15/18  ( 83.3%) |   16/18  ( 88.9%)
+--------------------------------------------------------------------------------
+4. RECALL THEO BIN PAYLOAD (Small<=150, Medium 151-350, Large>350):
+   Bin payload   | Mau |  v1 Dung  (Recall) |  v2 Dung  (Recall)
+   Small<=150    |  12 |   11/12  ( 91.7%) |   11/12  ( 91.7%)
+   Medium151-350 |  21 |   19/21  ( 90.5%) |   20/21  ( 95.2%)
+   Large>350     |  21 |   19/21  ( 90.5%) |   19/21  ( 90.5%)
+--------------------------------------------------------------------------------
+5. RECALL URLLC (Lop 2) THEO CELL (Payload x Huong):
+   Payload | Huong | Mau | v1 Dung (Recall) | v2 Dung (Recall)
+       79B | ul    |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+       90B | ul    |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+       99B | ul    |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+      190B | bidir |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+      191B | bidir |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+      223B | dl    |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+      238B | bidir |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+      249B | dl    |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+      263B | bidir |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+      268B | bidir |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+      268B | dl    |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+      319B | dl    |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+      320B | ul    |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+      329B | dl    |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+      342B | ul    |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+      371B | ul    |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+      377B | bidir |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+      389B | ul    |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+--------------------------------------------------------------------------------
+6. BANG 2x2 SO SANH GHEP CAP (v1 vs v2):
+                | v2 Dung | v2 Sai | Tong
+      v1 Dung   |    49   |     0  |   49
+      v1 Sai    |     1   |     4  |    5
+      Tong      |    50   |     4  |   54
+--------------------------------------------------------------------------------
+7. MA TRAN NHAM LAN:
+   Model v1 (Hang = That, Cot = Doan):
+Pred   1   2   3
+True            
+1     16   2   0
+2      0  18   0
+3      0   3  15
+
+   Model v2 (Hang = That, Cot = Doan):
+Pred   1   2   3
+True            
+1     16   2   0
+2      0  18   0
+3      0   2  16
+--------------------------------------------------------------------------------
+8. CHI TIET DON VI CO LOI (it nhat 1 model sai):
+ seed                 run_base  cu_ue_id  y_true  pred_v1  ok_v1  pred_v2  ok_v2  payload direction
+ 1001 20261110_140942_multi3ue         1       3        2  False        2  False       35        ul
+ 1002 20261110_141252_multi3ue         3       3        2  False        3   True      182        dl
+ 1009 20261110_143504_multi3ue         2       3        2  False        2  False      188     bidir
+ 1010 20261110_143815_multi3ue         2       1        2  False        2  False      998        ul
+ 1015 20261110_145406_multi3ue         1       1        2  False        2  False      808        ul
+================================================================================
+
+
+--- [TEST 3] Chay tren smoke seed 9000 (1 run, 3 don vi) ---
+================================================================================
+EVALUATION REPORT: KIEM_SCRIPT_SMOKE_SEED9000
+================================================================================
+Script sha256 : d271d4baf7bc896a61384212ac23cea4504e7231929e3e23adaf080ae39c30f6
+Model v1 sha  : 890cfc54f0be35b002173e0acedde509b2744becae0b8e4e4ef7a179f8a250f0
+Model v2 sha  : 4d25b7521cd2719f0cd3ff511741e469e22bce4805a160ce4b01268c147ffb45
+So run danh gia: 1 | So don vi (3 x run): 3
+Danh sach seed : [np.int64(9000)]
+--------------------------------------------------------------------------------
+1. KET QUA TONG THE (Accuracy don vi & Bootstrap theo run 2000 lan, RS(0)):
+   Model v1: 3/3 = 100.00% | 95% CI: [100.00%, 100.00%]
+   Model v2: 3/3 = 100.00% | 95% CI: [100.00%, 100.00%]
+   Chenh lech (v2 - v1): +0 don vi (+0.00% )
+   95% CI chenh lech ghep cap: [+0.00%, +0.00%]
+--------------------------------------------------------------------------------
+2. BANG PHAN BO DUNG THEO RUN (so run dat x/3 don vi dung):
+   Dung/run | v1 (so run) | v2 (so run)
+      3/3   |      1      |      1
+      2/3   |      0      |      0
+      1/3   |      0      |      0
+      0/3   |      0      |      0
+--------------------------------------------------------------------------------
+3. RECALL THEO LOP:
+   Lop          | Mau |  v1 Dung  (Recall) |  v2 Dung  (Recall)
+   eMBB (1)     |   1 |    1/ 1  (100.0%) |    1/ 1  (100.0%)
+   URLLC (2)    |   1 |    1/ 1  (100.0%) |    1/ 1  (100.0%)
+   mMTC (3)     |   1 |    1/ 1  (100.0%) |    1/ 1  (100.0%)
+--------------------------------------------------------------------------------
+4. RECALL THEO BIN PAYLOAD (Small<=150, Medium 151-350, Large>350):
+   Bin payload   | Mau |  v1 Dung  (Recall) |  v2 Dung  (Recall)
+   Small<=150    |   1 |    1/ 1  (100.0%) |    1/ 1  (100.0%)
+   Medium151-350 |   1 |    1/ 1  (100.0%) |    1/ 1  (100.0%)
+   Large>350     |   1 |    1/ 1  (100.0%) |    1/ 1  (100.0%)
+--------------------------------------------------------------------------------
+5. RECALL URLLC (Lop 2) THEO CELL (Payload x Huong):
+   Payload | Huong | Mau | v1 Dung (Recall) | v2 Dung (Recall)
+      216B | dl    |   1 |    1/ 1 (100.0%) |    1/ 1 (100.0%)
+--------------------------------------------------------------------------------
+6. BANG 2x2 SO SANH GHEP CAP (v1 vs v2):
+                | v2 Dung | v2 Sai | Tong
+      v1 Dung   |     3   |     0  |    3
+      v1 Sai    |     0   |     0  |    0
+      Tong      |     3   |     0  |    3
+--------------------------------------------------------------------------------
+7. MA TRAN NHAM LAN:
+   Model v1 (Hang = That, Cot = Doan):
+Pred  1  2  3
+True         
+1     1  0  0
+2     0  1  0
+3     0  0  1
+
+   Model v2 (Hang = That, Cot = Doan):
+Pred  1  2  3
+True         
+1     1  0  0
+2     0  1  0
+3     0  0  1
+--------------------------------------------------------------------------------
+8. KHONG CO DON VI SAI.
+================================================================================
+
+

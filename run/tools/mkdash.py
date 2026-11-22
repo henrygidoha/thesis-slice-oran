@@ -29,10 +29,10 @@ def panel(i,title,q,unit,x,y,log=False):
     return {"id":i,"type":"timeseries","title":title,"datasource":DS,"gridPos":{"x":x,"y":y,"w":12,"h":9},
       "fieldConfig":{"defaults":{"unit":unit,"custom":custom},"overrides":[]},
       "targets":[{"refId":chr(65+k),"datasource":DS,"queryText":q(r),"rawQueryText":q(r),"queryType":"time series","timeColumns":["time"]} for k,r in enumerate(rn)]}
-P=[panel(1,"DL throughput theo UE (Mbps, tu TBS)",lambda r:rate(r,"dl_aggr_tbs","8/1e6"),"Mbits",0,0),
-   panel(2,"DL throughput (truc log)",lambda r:rate(r,"dl_aggr_tbs","8/1e6"),"Mbits",12,0,True),
-   panel(3,"DL PRB moi giay",lambda r:rate(r,"dl_aggr_prb","1"),"short",0,9),
-   panel(4,"DL MCS (dl_mcs1)",lambda r:avg(r,"dl_mcs1"),"short",12,9)]
+P=[panel(1,"DL throughput per UE (Mbps, from TBS)",lambda r:rate(r,"dl_aggr_tbs","8/1e6"),"Mbits",0,0),
+   panel(2,"DL throughput (log scale)",lambda r:rate(r,"dl_aggr_tbs","8/1e6"),"Mbits",12,0,True),
+   panel(3,"DL PRBs per second",lambda r:rate(r,"dl_aggr_prb","1"),"short",0,9),
+   panel(4,"DL MCS",lambda r:avg(r,"dl_mcs1"),"short",12,9)]
 dash={"uid":"flexric-live","title":"FlexRIC live (MAC)","refresh":"1s","time":{"from":FROM,"to":"now"},"panels":P}
 req=urllib.request.Request("http://localhost:3000/api/dashboards/db",data=json.dumps({"dashboard":dash,"overwrite":True}).encode(),
   headers={"Content-Type":"application/json","Authorization":"Basic "+base64.b64encode(b"admin:admin").decode()})

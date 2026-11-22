@@ -1,0 +1,70 @@
+== cl10_20261103_1506.out (1887 bytes)
+governor=performance chrome=8
+phan loai dung 0/10
+== cl10_live2_n10_20261107_1358.out (0 bytes)
+== cl10_live2_n3_20261106_1316.out (697 bytes)
+governor=performance chrome=6
+== cl10_live2_n3_20261107_1342.out (737 bytes)
+governor=powersave chrome=4
+== cl10_live_n3_20261106_1300.out (1493 bytes)
+governor=powersave chrome=6
+== cl10_n10_20261103_1547.out (1323 bytes)
+governor=performance chrome=4
+phan loai dung 7/10
+== cl10_n10_after_down_20261106_0031.out (1321 bytes)
+governor=powersave chrome=9
+phan loai dung 7/10
+== cl10_n10_rep1_20261103_1750.out (1324 bytes)
+governor=performance chrome=0
+phan loai dung 10/10
+== cl10_n10_rep2_20261103_1759.out (1323 bytes)
+governor=performance chrome=0
+phan loai dung 8/10
+== cl10_n6_20261103_1514.out (965 bytes)
+governor=performance chrome=0
+phan loai dung 4/6
+== cl10_n6_rep1_20261103_1715.out (965 bytes)
+governor=performance chrome=5
+phan loai dung 4/6
+== cl10_n6_rep1_20261103_1735.out (965 bytes)
+governor=performance chrome=0
+phan loai dung 4/6
+== cl10_n6_rep2_20261103_1721.out (62 bytes)
+sudo: timed out reading password
+== cl10_n6_rep2_20261103_1741.out (965 bytes)
+governor=performance chrome=0
+phan loai dung 4/6
+== cl10_perm_2000.out (1389 bytes)
+seed=2000 cls=urllc mmtc embb urllc embb embb urllc mmtc embb mmtc
+phan loai dung 7/10
+== cl10_perm_2001.out (62 bytes)
+sudo: timed out reading password
+== cl10_perm_2002.out (62 bytes)
+sudo: timed out reading password
+== cl10_perm_2003.out (1389 bytes)
+seed=2003 cls=mmtc urllc urllc embb mmtc urllc embb embb mmtc embb
+phan loai dung 7/10
+== cl10_perm_2004.out (1390 bytes)
+seed=2004 cls=urllc urllc mmtc embb urllc mmtc embb embb embb mmtc
+phan loai dung 7/10
+== cl10_perm_2005.out (1390 bytes)
+seed=2005 cls=urllc embb mmtc urllc urllc mmtc embb embb embb mmtc
+phan loai dung 7/10
+== cl10_perm_2006.out (1390 bytes)
+seed=2006 cls=mmtc embb urllc mmtc embb embb urllc embb urllc mmtc
+phan loai dung 9/10
+== cl10_wrong_ues.out (707 bytes)
+== cl10_n6_20261103_1514.out
+  UE2 urllc that=2 doan=3 A=0.299
+  UE5 urllc that=2 doan=3 A=0.299
+  UE2 urllc that=2 doan=3 A=0.300
+  UE5 urllc that=2 doan=3 A=0.299
+  UE2 urllc that=2 doan=3 A=0.300
+  UE5 urllc that=2 doan=3 A=0.300
+  UE2 urllc that=2 doan=3 A=0.299
+  UE5 urllc that=2 doan=3 A=0.299
+  UE2 urllc that=2 doan=3 A=0.299
+  UE5 urllc that=2 doan=3 A=0.299
+  UE8 urllc that=2 doan=3 A=0.299
+  UE2 urllc that=2 doan=3 A=0.299
+  UE8 urllc that=2 doan=3 A=0.299

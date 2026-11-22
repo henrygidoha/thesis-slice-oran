@@ -1,0 +1,16 @@
+Connecting to host 192.168.70.135, port 5201
+Reverse mode, remote host 192.168.70.135 is sending
+[  5] local 10.0.0.18 port 53298 connected to 192.168.70.135 port 5201
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-1.00   sec  1.38 MBytes  11.6 Mbits/sec  0.526 ms  134/1339 (10%)  
+[  5]   1.00-2.00   sec  2.51 MBytes  21.1 Mbits/sec  0.369 ms  0/2193 (0%)  
+[  5]   2.00-3.00   sec  4.29 MBytes  36.0 Mbits/sec  0.412 ms  0/3746 (0%)  
+[  5]   3.00-4.00   sec  4.61 MBytes  38.7 Mbits/sec  0.336 ms  0/4026 (0%)  
+[  5]   4.00-5.00   sec  4.71 MBytes  39.5 Mbits/sec  0.445 ms  0/4118 (0%)  
+[  5]   5.00-6.00   sec  4.62 MBytes  38.8 Mbits/sec  0.346 ms  0/4038 (0%)  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-6.58   sec  39.2 MBytes  50.0 Mbits/sec  0.000 ms  0/0 (0%)  sender
+[  5]   0.00-6.00   sec  22.1 MBytes  30.9 Mbits/sec  0.346 ms  134/19460 (0.69%)  receiver
+
+iperf Done.

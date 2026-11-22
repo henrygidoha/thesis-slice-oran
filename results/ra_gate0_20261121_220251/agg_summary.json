@@ -1,0 +1,18 @@
+[
+  {
+    "state": "S2",
+    "cap1": 15,
+    "n": 1,
+    "rtt_med_mean": 15.2,
+    "rtt_med_sd": 0.0,
+    "rtt_p95_mean": 27.81,
+    "rtt_p95_sd": 0.0,
+    "loss_max": 0.0,
+    "embb_sum_mean": 16.83,
+    "embb_sum_sd": 0.0,
+    "embb_min_mean": 8.391,
+    "embb_min_sd": 0.0,
+    "used1_mean": 24000,
+    "sla_pass": 1
+  }
+]

@@ -1,0 +1,55 @@
+=== v3_train_inspect (2026-11-18T13:41:58+07:00) ===
+sha256 v1 TRUOC: 890cfc54f0be35b002173e0acedde509b2744becae0b8e4e4ef7a179f8a250f0  models/slice_clf_v1.joblib
+sklearn runtime: 1.9.0 | pack['sklearn']: 1.9.0
+pack keys: ['model', 'cols', 'fill', 'train', 'sklearn']
+  fill = 0.0
+  train = 'batch_20261029_223406 (30 run hard)'
+  sklearn = '1.9.0'
+model: RandomForestClassifier classes_ [np.int64(1), np.int64(2), np.int64(3)] n_estimators 150 n_features_in_ 33
+params: {'bootstrap': True, 'ccp_alpha': 0.0, 'class_weight': None, 'criterion': 'gini', 'max_depth': None, 'max_features': 'sqrt', 'max_leaf_nodes': None, 'max_samples': None, 'min_impurity_decrease': 0.0, 'min_samples_leaf': 1, 'min_samples_split': 2, 'min_weight_fraction_leaf': 0.0, 'monotonic_cst': None, 'n_estimators': 150, 'n_jobs': -1, 'oob_score': False, 'random_state': 0, 'verbose': 0, 'warm_start': False}
+cols (33):
+   0 d_dl_aggr_tbs
+   1 d_ul_aggr_tbs
+   2 d_dl_aggr_sdus
+   3 d_ul_aggr_sdus
+   4 d_dl_aggr_prb
+   5 d_ul_aggr_prb
+   6 d_dl_harq_round0
+   7 d_ul_harq_round0
+   8 phr_mean
+   9 bsr_mean
+  10 bsr_max
+  11 dl_curr_tbs_mean
+  12 dl_curr_tbs_max
+  13 dl_sched_rb_mean
+  14 d_txsdu_bytes
+  15 d_rxsdu_bytes
+  16 d_txsdu_pkts
+  17 d_rxsdu_pkts
+  18 d_txpdu_bytes_rlc
+  19 d_rxpdu_bytes_rlc
+  20 d_txpdu_retx_pkts
+  21 txbuf_occ_bytes_mean
+  22 txbuf_occ_bytes_max
+  23 d_txpdu_bytes_pdcp
+  24 d_rxpdu_bytes_pdcp
+  25 d_txpdu_pkts_pdcp
+  26 d_rxpdu_pkts_pdcp
+  27 dl_bytes_per_s
+  28 ul_bytes_per_s
+  29 dl_pkt_per_s
+  30 ul_pkt_per_s
+  31 dl_mean_pkt_size
+  32 ul_mean_pkt_size
+--- Quy tac tu file (chi doc) ---
+classify_db.py: GATE_KBPS=5.0 tren (dl_bytes_per_s+ul_bytes_per_s).fillna(0)*8/1e3 > 5; du doan model.predict(g[cols].fillna(0.0));
+  moi cu_ue_id: sap theo window_start_utc, n>=3 -> mode(head(10)).iloc[0] (hoa -> nhan nho nhat, pandas mode sap tang), n<3 -> "chua_du".
+tie_count.py: batch_log status==OK; dataset_v2.csv neu co, khong thi dataset.csv; label_agree != False; fillna(0.0); cong 5 kbps; head(10).
+build_dataset.py: sinh dataset.csv (cot phase, b_dt_ok, label_agree, label_manifest...) tu DB xApp + gnb.log + manifest.json.
+train_save.py (sinh v1): bo loc phase=="traffic" & label_agree!=False & b_dt_ok==True; RF(n_estimators=150, random_state=0, n_jobs=-1).
+--- Kiem chung bo loc train cua v1 (2026-11-18 13:42) ---
+Huan luyen lai RF(150, rs=0, n_jobs=-1) tren 30 run cu (dataset_v2.csv):
+  bo loc train_save.py (phase==traffic & label_agree!=False & b_dt_ok==True): 4749 hang -> 150 cay TRUNG KHOP v1 (threshold+feature)
+  bo loc tie_count.py (chi label_agree!=False):                               6570 hang -> KHONG trung v1
+=> PREREG_v3 muc 4 ("bo loc dong nhu tie_count.py") MAU THUAN voi "GIONG HET v1".
+Train v2 (54 run): bo loc v1 -> old 4749 + new 3897 = 8646 hang; bo loc tie_count -> 6570 + 5256 = 11826 hang.

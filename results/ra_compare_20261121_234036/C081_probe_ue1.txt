@@ -1,0 +1,15 @@
+Connecting to host 192.168.70.135, port 5201
+Reverse mode, remote host 192.168.70.135 is sending
+[  5] local 10.0.0.18 port 52375 connected to 192.168.70.135 port 5201
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-1.00   sec   975 KBytes  7.98 Mbits/sec  1.293 ms  123/955 (13%)  
+[  5]   1.00-2.00   sec   864 KBytes  7.08 Mbits/sec  1.063 ms  0/737 (0%)  
+[  5]   2.00-3.00   sec   832 KBytes  6.82 Mbits/sec  1.504 ms  0/710 (0%)  
+[  5]   3.00-4.00   sec   837 KBytes  6.85 Mbits/sec  1.301 ms  0/714 (0%)  
+[  5]   4.00-5.00   sec   743 KBytes  6.09 Mbits/sec  1.957 ms  0/634 (0%)  
+[  5]   6.00-15.31  sec  0.00 Bytes  0.00 bits/sec  1.225 ms  0/0 (0%)  
+iperf3: interrupt - the client has terminated by signal Interrupt(2)
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-15.31  sec  0.00 Bytes  0.00 bits/sec  0.000 ms  0/0 (0%)  sender
+[  5]   0.00-15.31  sec  4.93 MBytes  2.70 Mbits/sec  1.225 ms  123/4430 (2.8%)  receiver

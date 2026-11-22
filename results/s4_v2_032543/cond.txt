@@ -1,0 +1,3 @@
+governor=performance chrome=1
+governor_end=performance chrome_end=0
+gnb_log=/home/henry/thesis_final_one/run/logs/gnb_20261114_032250.log

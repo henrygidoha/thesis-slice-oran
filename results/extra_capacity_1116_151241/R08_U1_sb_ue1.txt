@@ -1,0 +1,45 @@
+Connecting to host 192.168.70.135, port 5201
+Reverse mode, remote host 192.168.70.135 is sending
+[  5] local 10.0.0.2 port 55334 connected to 192.168.70.135 port 5201
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-1.00   sec  3.56 MBytes  29.8 Mbits/sec  0.277 ms  553/3661 (15%)  
+[  5]   1.00-2.00   sec  7.32 MBytes  61.4 Mbits/sec  0.117 ms  0/6399 (0%)  
+[  5]   2.00-3.00   sec  9.95 MBytes  83.4 Mbits/sec  0.131 ms  0/8691 (0%)  
+[  5]   3.00-4.00   sec  9.54 MBytes  80.0 Mbits/sec  0.203 ms  0/8332 (0%)  
+[  5]   4.00-5.00   sec  9.81 MBytes  82.3 Mbits/sec  0.096 ms  0/8576 (0%)  
+[  5]   5.00-6.00   sec  9.60 MBytes  80.5 Mbits/sec  0.129 ms  0/8387 (0%)  
+[  5]   6.00-7.00   sec  9.74 MBytes  81.7 Mbits/sec  0.140 ms  0/8512 (0%)  
+[  5]   7.00-8.00   sec  9.82 MBytes  82.4 Mbits/sec  0.112 ms  0/8581 (0%)  
+[  5]   8.00-9.00   sec  7.88 MBytes  66.1 Mbits/sec  0.052 ms  2147/9031 (24%)  
+[  5]   9.00-10.00  sec  9.95 MBytes  83.5 Mbits/sec  0.109 ms  8030/16724 (48%)  
+[  5]  10.00-11.00  sec  9.04 MBytes  75.8 Mbits/sec  0.077 ms  7011/14911 (47%)  
+[  5]  11.00-12.00  sec  9.56 MBytes  80.2 Mbits/sec  0.063 ms  8044/16396 (49%)  
+[  5]  12.00-13.00  sec  8.79 MBytes  73.7 Mbits/sec  0.048 ms  7245/14924 (49%)  
+[  5]  13.00-14.00  sec  8.65 MBytes  72.6 Mbits/sec  0.092 ms  7321/14880 (49%)  
+[  5]  14.00-15.00  sec  9.29 MBytes  78.0 Mbits/sec  0.084 ms  7710/15830 (49%)  
+[  5]  15.00-16.00  sec  8.43 MBytes  70.7 Mbits/sec  0.079 ms  8164/15526 (53%)  
+[  5]  16.00-17.00  sec  10.0 MBytes  84.0 Mbits/sec  0.058 ms  7876/16621 (47%)  
+[  5]  17.00-18.00  sec  7.82 MBytes  65.6 Mbits/sec  0.063 ms  8217/15047 (55%)  
+[  5]  18.00-19.00  sec  8.37 MBytes  70.2 Mbits/sec  0.093 ms  9412/16726 (56%)  
+[  5]  19.00-20.00  sec  8.39 MBytes  70.4 Mbits/sec  0.047 ms  7278/14609 (50%)  
+[  5]  20.00-21.00  sec  8.25 MBytes  69.2 Mbits/sec  0.085 ms  7792/15002 (52%)  
+[  5]  21.00-22.00  sec  9.07 MBytes  76.1 Mbits/sec  0.096 ms  7975/15903 (50%)  
+[  5]  22.00-23.00  sec  9.37 MBytes  78.6 Mbits/sec  0.033 ms  7195/15385 (47%)  
+[  5]  23.00-24.00  sec  8.85 MBytes  74.2 Mbits/sec  0.081 ms  7120/14853 (48%)  
+[  5]  24.00-25.00  sec  7.45 MBytes  62.5 Mbits/sec  0.079 ms  6743/13251 (51%)  
+[  5]  25.00-26.00  sec  8.57 MBytes  71.9 Mbits/sec  0.097 ms  7694/15186 (51%)  
+[  5]  26.00-27.00  sec  7.78 MBytes  65.3 Mbits/sec  0.126 ms  7392/14192 (52%)  
+[  5]  27.00-28.00  sec  7.68 MBytes  64.4 Mbits/sec  0.091 ms  5922/12635 (47%)  
+[  5]  28.00-29.00  sec  8.56 MBytes  71.8 Mbits/sec  0.089 ms  7782/15266 (51%)  
+[  5]  29.00-30.00  sec  7.55 MBytes  63.3 Mbits/sec  0.066 ms  8176/14773 (55%)  
+[  5]  30.00-31.00  sec  7.58 MBytes  63.6 Mbits/sec  0.041 ms  8149/14775 (55%)  
+[  5]  31.00-32.00  sec  7.31 MBytes  61.3 Mbits/sec  0.093 ms  8999/15389 (58%)  
+[  5]  32.00-33.00  sec  7.37 MBytes  61.8 Mbits/sec  0.051 ms  8450/14890 (57%)  
+[  5]  33.00-34.00  sec  7.91 MBytes  66.4 Mbits/sec  0.072 ms  9722/16635 (58%)  
+[  5]  34.00-35.00  sec  7.56 MBytes  63.4 Mbits/sec  0.063 ms  8988/15591 (58%)  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-35.43  sec   634 MBytes   150 Mbits/sec  0.000 ms  0/0 (0%)  sender
+[  5]   0.00-35.00  sec   296 MBytes  71.0 Mbits/sec  0.063 ms  207107/466090 (44%)  receiver
+
+iperf Done.

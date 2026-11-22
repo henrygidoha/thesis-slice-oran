@@ -1,0 +1,19 @@
+=== v3_smoke (2026-11-18 08:03 +07) ===
+TRANG THAI: DUNG TRUOC KHI CHAY RAN (khong chay seed 9000)
+Ly do dung: governor=powersave != performance (vi pham dieu kien may muc 6 PREREG_v3; khong tu doi governor theo rang buoc).
+Luu y them: trong sandbox mac dinh, sudo bao 'no new privileges' (rc=1); neu chay smoke can BypassSandbox hoac chay ngoai sandbox.
+
+--- Kiem tra dieu kien (--check-only, seed=9000) ---
+=== START (2026-11-18T08:03:38+07:00) seed=9000 ===
+governor=powersave
+chrome=0 (chrome=0, chromium=0)
+MemAvailable_kB=7202100 (min=4194304)
+loadavg=1.58/1.20/1.31
+status=VI_PHAM (governor=powersave!=performance; )
+--- batch_conditions.tsv (check-only) ---
+seed	thoi_diem	governor	chrome	memavail_kB	loadavg_1_5_15	ket_qua
+9000	2026-11-18T08:03:38+07:00	powersave	0	7202100	1.58/1.20/1.31	VI_PHAM (governor=powersave!=performance; )
+
+--- Kiem tra vi pham gia lap (MIN_MEM_KB=999999999) ---
+seed	thoi_diem	governor	chrome	memavail_kB	loadavg_1_5_15	ket_qua
+9000	2026-11-18T08:03:38+07:00	powersave	0	7201716	1.58/1.20/1.31	VI_PHAM (governor=powersave!=performance; MemAvailable=7201716kB<999999999kB; )

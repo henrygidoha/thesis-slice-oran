@@ -1,0 +1,3 @@
+phase_id,seed,block,state,branch,cap1_applied,y1_true,y2_true,y3_true,y4_true,y1_hat,y2_hat,y3_hat,y4_hat,n1_true,n2_true,n3_true,n1_hat,n2_hat,n3_hat,nhat_correct,n_ping,loss_pct,rtt_mean_ms,rtt_med_ms,rtt_p95_ms,ue1_mbps,ue2_mbps,ue3_mbps,ue4_mbps,embb_sum_mbps,embb_min_mbps,embb_per_ue_mbps,used1_med,used2_med,used3_med,sla_violated,t0,t1
+C001,7100,1,S4,B2,15,1,1,3,3,1,1,3,3,2,0,2,2,0,2,1,0,,,,,8.4948,8.508,0.03,0.03,17.003,8.495,8.501,24000,0,340,0,23:42:15,23:42:59
+C002,7101,1,S3,B1,15,1,1,2,1,-,-,-,-,3,1,0,-,-,-,-,100,0.0,25.322,23.85,42.74,5.5712,5.572,0.3,14.268,25.411,5.571,8.47,24000,43840,0,1,23:43:15,23:44:24

@@ -1,0 +1,10 @@
+=== RNTI MAP (ue_idx cu_ue_id rnti_dec rnti_hex) ===
+1 1 51049 0xc769
+2 2 1093 0x0445
+3 3 21316 0x5344
+4 4 19550 0x4c5e
+out_dir=/home/henry/thesis_final_one/results/ra_gate0_20261121_220251
+smoke=1 dur=35
+start=2026-11-21T22:03:42+07:00
+gnb_log=/home/henry/thesis_final_one/run/logs/gnb_20261121_220304.log
+end=2026-11-21T22:05:47+07:00

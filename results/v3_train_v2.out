@@ -1,0 +1,74 @@
+=== train_v2.py  2026-11-18T13:45:22+07:00 ===
+sklearn 1.9.0 | v1 sha256 890cfc54f0be35b002173e0acedde509b2744becae0b8e4e4ef7a179f8a250f0 (kiem OK) | out /home/henry/thesis_final_one/models/slice_clf_v2.joblib
+run: 54 (30 cu seed 500-529, 24 moi seed 4000-4023) | sha256 danh sach run_dir = f58ec70383a6fde03385a51223c8fdae621d3445778378a16a2eacc5cccf7e99
+file dung: {('new', 'dataset.csv'): 24, ('old', 'dataset_v2.csv'): 30}
+
+--- So hang ---
+tat ca dong: tong 11826 | cu 6570 | moi 5256
+bo loc TRAIN (train_save.py): tong 8646 | cu 4749 | moi 3897
+[doi chieu, KHONG train] bo loc tie_count.py: tong 11826 | cu 6570 | moi 5256
+
+--- Kiem tai tao v1 (30 run cu, bo loc train, float32) --- 150 cay trung v1: True
+
+--- Tap train v2: cua so (sau bo loc train) theo lop x nguon ---
+src   new   old   All
+y                    
+1    1299  1583  2882
+2    1299  1583  2882
+3    1299  1583  2882
+All  3897  4749  8646
+
+--- Don vi (run x UE) theo lop x nguon ---
+src  new  old  All
+y                 
+1     24   30   54
+2     24   30   54
+3     24   30   54
+All   72   90  162
+
+--- URLLC run moi (300 kbps) theo cell payload x huong: so don vi / so cua so train ---
+           don_vi  cua_so   rate
+pl  dr                          
+80  bidir       3     162  [300]
+    dl          3     163  [300]
+100 bidir       3     161  [300]
+    dl          3     164  [300]
+150 bidir       2     108  [300]
+    dl          2     109  [300]
+200 bidir       2     107  [300]
+    dl          2     108  [300]
+300 bidir       2     109  [300]
+    dl          2     108  [300]
+
+--- URLLC run cu (PLANSET=v2, ngau nhien) theo bin payload x huong: so don vi / so cua so train ---
+                     don_vi  cua_so
+bin           dr                   
+Small<=150    bidir       1      52
+              dl          2     108
+              ul          2     104
+Medium151-350 bidir      10     525
+              dl          7     377
+              ul          5     256
+Large>350     dl          2     107
+              ul          1      54
+URLLC run cu payload <=150 B: [(223, 104, 'bidir'), (625, 75, 'ul'), (722, 130, 'dl'), (736, 142, 'dl'), (1327, 137, 'ul')]
+
+--- GroupKFold(5) theo run_dir (CHI bao cao do on dinh, khong dung de chon) ---
+fold	run(cu/moi)	cua_so_test	acc_cua_so	don_vi_dung/tong
+0	11(7/4)	1761	0.9426	31/33
+1	11(7/4)	1761	0.9006	30/33
+2	11(5/6)	1749	0.9114	30/33
+3	10(4/6)	1614	0.9603	29/30
+4	11(7/4)	1761	0.8700	29/33
+tong	54	8646	0.9163	149/162
+
+--- Model v2 ---
+luu /home/henry/thesis_final_one/models/slice_clf_v2.joblib
+sha256 file = 4d25b7521cd2719f0cd3ff511741e469e22bce4805a160ce4b01268c147ffb45
+sha256 pickle model (khong gom meta/thoi diem) = d3fb80455da50110a2e805cdf9ce7d85bcde330b9b6a1c297dec7a9d4ff8468d
+pack keys = ['model', 'cols', 'fill', 'train', 'sklearn', 'meta'] | v1 sha256 sau = 890cfc54f0be35b002173e0acedde509b2744becae0b8e4e4ef7a179f8a250f0
+
+--- Kiem tai lap (lan 2, --out /tmp/slice_clf_v2_rerun.joblib, 2026-11-18 13:45) ---
+sha256 pickle model lan 2 = d3fb80455da50110a2e805cdf9ce7d85bcde330b9b6a1c297dec7a9d4ff8468d (TRUNG lan 1); 150 cay trung (threshold/feature/value)
+sha256 file lan 2 = f7bc66640ff47aef4e6116fd63bfcbcb4248ce835b565b7c79623f624b81bed5 (KHAC lan 1) -- chi do meta["created"] (thoi diem) trong pack
+Toan bo output con lai giong het. File chinh thuc: models/slice_clf_v2.joblib cua lan 1.

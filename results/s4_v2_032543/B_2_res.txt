@@ -1,0 +1,9 @@
+== /tmp/sb_ue1.txt
+[  5]   0.00-35.00  sec   114 MBytes  27.4 Mbits/sec  3.324 ms  7197/107016 (6.7%)  receiver
+== /tmp/sb_ue2.txt
+[  5]   0.00-35.00  sec   113 MBytes  27.2 Mbits/sec  0.337 ms  8358/107455 (7.8%)  receiver
+== /tmp/sb_ue3.txt
+[  5][TX-C]   0.00-35.05  sec  1.25 MBytes   300 Kbits/sec  5.249 ms  0/13126 (0%)  receiver
+[  7][RX-C]   0.00-35.05  sec  1.25 MBytes   300 Kbits/sec  0.895 ms  0/13125 (0%)  receiver
+== /tmp/sb_ue4.txt
+[  5]   0.00-35.03  sec   128 KBytes  30.0 Kbits/sec  8.470 ms  0/1641 (0%)  receiver

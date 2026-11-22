@@ -1,0 +1,702 @@
+[
+  {
+    "phase_id": "C001",
+    "seed": 7100,
+    "block": 1,
+    "state": "S4",
+    "branch": "B2"
+  },
+  {
+    "phase_id": "C002",
+    "seed": 7101,
+    "block": 1,
+    "state": "S3",
+    "branch": "B1"
+  },
+  {
+    "phase_id": "C003",
+    "seed": 7102,
+    "block": 1,
+    "state": "S4",
+    "branch": "B3"
+  },
+  {
+    "phase_id": "C004",
+    "seed": 7103,
+    "block": 1,
+    "state": "S1",
+    "branch": "B4"
+  },
+  {
+    "phase_id": "C005",
+    "seed": 7104,
+    "block": 1,
+    "state": "S1",
+    "branch": "B2"
+  },
+  {
+    "phase_id": "C006",
+    "seed": 7105,
+    "block": 1,
+    "state": "S2",
+    "branch": "B0"
+  },
+  {
+    "phase_id": "C007",
+    "seed": 7106,
+    "block": 1,
+    "state": "S1",
+    "branch": "B3"
+  },
+  {
+    "phase_id": "C008",
+    "seed": 7107,
+    "block": 1,
+    "state": "S3",
+    "branch": "B3"
+  },
+  {
+    "phase_id": "C009",
+    "seed": 7108,
+    "block": 1,
+    "state": "S2",
+    "branch": "B3"
+  },
+  {
+    "phase_id": "C010",
+    "seed": 7109,
+    "block": 1,
+    "state": "S2",
+    "branch": "B1"
+  },
+  {
+    "phase_id": "C011",
+    "seed": 7110,
+    "block": 1,
+    "state": "S2",
+    "branch": "B2"
+  },
+  {
+    "phase_id": "C012",
+    "seed": 7111,
+    "block": 1,
+    "state": "S3",
+    "branch": "B4"
+  },
+  {
+    "phase_id": "C013",
+    "seed": 7112,
+    "block": 1,
+    "state": "S4",
+    "branch": "B4"
+  },
+  {
+    "phase_id": "C014",
+    "seed": 7113,
+    "block": 1,
+    "state": "S3",
+    "branch": "B2"
+  },
+  {
+    "phase_id": "C015",
+    "seed": 7114,
+    "block": 1,
+    "state": "S4",
+    "branch": "B1"
+  },
+  {
+    "phase_id": "C016",
+    "seed": 7115,
+    "block": 1,
+    "state": "S1",
+    "branch": "B1"
+  },
+  {
+    "phase_id": "C017",
+    "seed": 7116,
+    "block": 1,
+    "state": "S3",
+    "branch": "B0"
+  },
+  {
+    "phase_id": "C018",
+    "seed": 7117,
+    "block": 1,
+    "state": "S4",
+    "branch": "B0"
+  },
+  {
+    "phase_id": "C019",
+    "seed": 7118,
+    "block": 1,
+    "state": "S1",
+    "branch": "B0"
+  },
+  {
+    "phase_id": "C020",
+    "seed": 7119,
+    "block": 1,
+    "state": "S2",
+    "branch": "B4"
+  },
+  {
+    "phase_id": "C021",
+    "seed": 7120,
+    "block": 2,
+    "state": "S1",
+    "branch": "B1"
+  },
+  {
+    "phase_id": "C022",
+    "seed": 7121,
+    "block": 2,
+    "state": "S4",
+    "branch": "B2"
+  },
+  {
+    "phase_id": "C023",
+    "seed": 7122,
+    "block": 2,
+    "state": "S3",
+    "branch": "B2"
+  },
+  {
+    "phase_id": "C024",
+    "seed": 7123,
+    "block": 2,
+    "state": "S2",
+    "branch": "B2"
+  },
+  {
+    "phase_id": "C025",
+    "seed": 7124,
+    "block": 2,
+    "state": "S4",
+    "branch": "B3"
+  },
+  {
+    "phase_id": "C026",
+    "seed": 7125,
+    "block": 2,
+    "state": "S4",
+    "branch": "B4"
+  },
+  {
+    "phase_id": "C027",
+    "seed": 7126,
+    "block": 2,
+    "state": "S2",
+    "branch": "B0"
+  },
+  {
+    "phase_id": "C028",
+    "seed": 7127,
+    "block": 2,
+    "state": "S2",
+    "branch": "B3"
+  },
+  {
+    "phase_id": "C029",
+    "seed": 7128,
+    "block": 2,
+    "state": "S1",
+    "branch": "B2"
+  },
+  {
+    "phase_id": "C030",
+    "seed": 7129,
+    "block": 2,
+    "state": "S1",
+    "branch": "B0"
+  },
+  {
+    "phase_id": "C031",
+    "seed": 7130,
+    "block": 2,
+    "state": "S4",
+    "branch": "B1"
+  },
+  {
+    "phase_id": "C032",
+    "seed": 7131,
+    "block": 2,
+    "state": "S2",
+    "branch": "B4"
+  },
+  {
+    "phase_id": "C033",
+    "seed": 7132,
+    "block": 2,
+    "state": "S3",
+    "branch": "B3"
+  },
+  {
+    "phase_id": "C034",
+    "seed": 7133,
+    "block": 2,
+    "state": "S1",
+    "branch": "B3"
+  },
+  {
+    "phase_id": "C035",
+    "seed": 7134,
+    "block": 2,
+    "state": "S3",
+    "branch": "B4"
+  },
+  {
+    "phase_id": "C036",
+    "seed": 7135,
+    "block": 2,
+    "state": "S3",
+    "branch": "B1"
+  },
+  {
+    "phase_id": "C037",
+    "seed": 7136,
+    "block": 2,
+    "state": "S1",
+    "branch": "B4"
+  },
+  {
+    "phase_id": "C038",
+    "seed": 7137,
+    "block": 2,
+    "state": "S3",
+    "branch": "B0"
+  },
+  {
+    "phase_id": "C039",
+    "seed": 7138,
+    "block": 2,
+    "state": "S4",
+    "branch": "B0"
+  },
+  {
+    "phase_id": "C040",
+    "seed": 7139,
+    "block": 2,
+    "state": "S2",
+    "branch": "B1"
+  },
+  {
+    "phase_id": "C041",
+    "seed": 7140,
+    "block": 3,
+    "state": "S1",
+    "branch": "B0"
+  },
+  {
+    "phase_id": "C042",
+    "seed": 7141,
+    "block": 3,
+    "state": "S3",
+    "branch": "B2"
+  },
+  {
+    "phase_id": "C043",
+    "seed": 7142,
+    "block": 3,
+    "state": "S2",
+    "branch": "B3"
+  },
+  {
+    "phase_id": "C044",
+    "seed": 7143,
+    "block": 3,
+    "state": "S1",
+    "branch": "B1"
+  },
+  {
+    "phase_id": "C045",
+    "seed": 7144,
+    "block": 3,
+    "state": "S4",
+    "branch": "B4"
+  },
+  {
+    "phase_id": "C046",
+    "seed": 7145,
+    "block": 3,
+    "state": "S1",
+    "branch": "B3"
+  },
+  {
+    "phase_id": "C047",
+    "seed": 7146,
+    "block": 3,
+    "state": "S4",
+    "branch": "B1"
+  },
+  {
+    "phase_id": "C048",
+    "seed": 7147,
+    "block": 3,
+    "state": "S1",
+    "branch": "B2"
+  },
+  {
+    "phase_id": "C049",
+    "seed": 7148,
+    "block": 3,
+    "state": "S3",
+    "branch": "B0"
+  },
+  {
+    "phase_id": "C050",
+    "seed": 7149,
+    "block": 3,
+    "state": "S4",
+    "branch": "B2"
+  },
+  {
+    "phase_id": "C051",
+    "seed": 7150,
+    "block": 3,
+    "state": "S2",
+    "branch": "B2"
+  },
+  {
+    "phase_id": "C052",
+    "seed": 7151,
+    "block": 3,
+    "state": "S4",
+    "branch": "B0"
+  },
+  {
+    "phase_id": "C053",
+    "seed": 7152,
+    "block": 3,
+    "state": "S2",
+    "branch": "B1"
+  },
+  {
+    "phase_id": "C054",
+    "seed": 7153,
+    "block": 3,
+    "state": "S1",
+    "branch": "B4"
+  },
+  {
+    "phase_id": "C055",
+    "seed": 7154,
+    "block": 3,
+    "state": "S2",
+    "branch": "B0"
+  },
+  {
+    "phase_id": "C056",
+    "seed": 7155,
+    "block": 3,
+    "state": "S3",
+    "branch": "B3"
+  },
+  {
+    "phase_id": "C057",
+    "seed": 7156,
+    "block": 3,
+    "state": "S3",
+    "branch": "B4"
+  },
+  {
+    "phase_id": "C058",
+    "seed": 7157,
+    "block": 3,
+    "state": "S3",
+    "branch": "B1"
+  },
+  {
+    "phase_id": "C059",
+    "seed": 7158,
+    "block": 3,
+    "state": "S4",
+    "branch": "B3"
+  },
+  {
+    "phase_id": "C060",
+    "seed": 7159,
+    "block": 3,
+    "state": "S2",
+    "branch": "B4"
+  },
+  {
+    "phase_id": "C061",
+    "seed": 7160,
+    "block": 4,
+    "state": "S3",
+    "branch": "B2"
+  },
+  {
+    "phase_id": "C062",
+    "seed": 7161,
+    "block": 4,
+    "state": "S2",
+    "branch": "B4"
+  },
+  {
+    "phase_id": "C063",
+    "seed": 7162,
+    "block": 4,
+    "state": "S1",
+    "branch": "B1"
+  },
+  {
+    "phase_id": "C064",
+    "seed": 7163,
+    "block": 4,
+    "state": "S1",
+    "branch": "B2"
+  },
+  {
+    "phase_id": "C065",
+    "seed": 7164,
+    "block": 4,
+    "state": "S2",
+    "branch": "B3"
+  },
+  {
+    "phase_id": "C066",
+    "seed": 7165,
+    "block": 4,
+    "state": "S4",
+    "branch": "B3"
+  },
+  {
+    "phase_id": "C067",
+    "seed": 7166,
+    "block": 4,
+    "state": "S4",
+    "branch": "B2"
+  },
+  {
+    "phase_id": "C068",
+    "seed": 7167,
+    "block": 4,
+    "state": "S2",
+    "branch": "B2"
+  },
+  {
+    "phase_id": "C069",
+    "seed": 7168,
+    "block": 4,
+    "state": "S4",
+    "branch": "B1"
+  },
+  {
+    "phase_id": "C070",
+    "seed": 7169,
+    "block": 4,
+    "state": "S1",
+    "branch": "B0"
+  },
+  {
+    "phase_id": "C071",
+    "seed": 7170,
+    "block": 4,
+    "state": "S3",
+    "branch": "B4"
+  },
+  {
+    "phase_id": "C072",
+    "seed": 7171,
+    "block": 4,
+    "state": "S1",
+    "branch": "B3"
+  },
+  {
+    "phase_id": "C073",
+    "seed": 7172,
+    "block": 4,
+    "state": "S3",
+    "branch": "B1"
+  },
+  {
+    "phase_id": "C074",
+    "seed": 7173,
+    "block": 4,
+    "state": "S4",
+    "branch": "B4"
+  },
+  {
+    "phase_id": "C075",
+    "seed": 7174,
+    "block": 4,
+    "state": "S2",
+    "branch": "B1"
+  },
+  {
+    "phase_id": "C076",
+    "seed": 7175,
+    "block": 4,
+    "state": "S4",
+    "branch": "B0"
+  },
+  {
+    "phase_id": "C077",
+    "seed": 7176,
+    "block": 4,
+    "state": "S2",
+    "branch": "B0"
+  },
+  {
+    "phase_id": "C078",
+    "seed": 7177,
+    "block": 4,
+    "state": "S3",
+    "branch": "B0"
+  },
+  {
+    "phase_id": "C079",
+    "seed": 7178,
+    "block": 4,
+    "state": "S1",
+    "branch": "B4"
+  },
+  {
+    "phase_id": "C080",
+    "seed": 7179,
+    "block": 4,
+    "state": "S3",
+    "branch": "B3"
+  },
+  {
+    "phase_id": "C081",
+    "seed": 7180,
+    "block": 5,
+    "state": "S4",
+    "branch": "B2"
+  },
+  {
+    "phase_id": "C082",
+    "seed": 7181,
+    "block": 5,
+    "state": "S2",
+    "branch": "B1"
+  },
+  {
+    "phase_id": "C083",
+    "seed": 7182,
+    "block": 5,
+    "state": "S1",
+    "branch": "B3"
+  },
+  {
+    "phase_id": "C084",
+    "seed": 7183,
+    "block": 5,
+    "state": "S4",
+    "branch": "B0"
+  },
+  {
+    "phase_id": "C085",
+    "seed": 7184,
+    "block": 5,
+    "state": "S2",
+    "branch": "B4"
+  },
+  {
+    "phase_id": "C086",
+    "seed": 7185,
+    "block": 5,
+    "state": "S2",
+    "branch": "B0"
+  },
+  {
+    "phase_id": "C087",
+    "seed": 7186,
+    "block": 5,
+    "state": "S3",
+    "branch": "B0"
+  },
+  {
+    "phase_id": "C088",
+    "seed": 7187,
+    "block": 5,
+    "state": "S1",
+    "branch": "B0"
+  },
+  {
+    "phase_id": "C089",
+    "seed": 7188,
+    "block": 5,
+    "state": "S4",
+    "branch": "B3"
+  },
+  {
+    "phase_id": "C090",
+    "seed": 7189,
+    "block": 5,
+    "state": "S1",
+    "branch": "B1"
+  },
+  {
+    "phase_id": "C091",
+    "seed": 7190,
+    "block": 5,
+    "state": "S3",
+    "branch": "B3"
+  },
+  {
+    "phase_id": "C092",
+    "seed": 7191,
+    "block": 5,
+    "state": "S1",
+    "branch": "B2"
+  },
+  {
+    "phase_id": "C093",
+    "seed": 7192,
+    "block": 5,
+    "state": "S2",
+    "branch": "B2"
+  },
+  {
+    "phase_id": "C094",
+    "seed": 7193,
+    "block": 5,
+    "state": "S3",
+    "branch": "B2"
+  },
+  {
+    "phase_id": "C095",
+    "seed": 7194,
+    "block": 5,
+    "state": "S3",
+    "branch": "B1"
+  },
+  {
+    "phase_id": "C096",
+    "seed": 7195,
+    "block": 5,
+    "state": "S2",
+    "branch": "B3"
+  },
+  {
+    "phase_id": "C097",
+    "seed": 7196,
+    "block": 5,
+    "state": "S1",
+    "branch": "B4"
+  },
+  {
+    "phase_id": "C098",
+    "seed": 7197,
+    "block": 5,
+    "state": "S3",
+    "branch": "B4"
+  },
+  {
+    "phase_id": "C099",
+    "seed": 7198,
+    "block": 5,
+    "state": "S4",
+    "branch": "B4"
+  },
+  {
+    "phase_id": "C100",
+    "seed": 7199,
+    "block": 5,
+    "state": "S4",
+    "branch": "B1"
+  }
+]

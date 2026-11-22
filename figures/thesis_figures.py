@@ -6,7 +6,7 @@ warnings.filterwarnings("ignore"); rng=np.random.RandomState(0)
 ROOT=os.path.expanduser("~/thesis_final_one"); D=f"{ROOT}/run/data"; FIG=f"{ROOT}/figures"; RES=f"{ROOT}/results"
 HARD=f"{D}/batch_20261029_223406/batch_log.tsv"      # 30 run gan cung (train)
 PERM=f"{D}/batch_20261031_135310/batch_log.tsv"      # 18 run hoan vi deu (test)
-NAME={1:"eMBB (SST 1)",2:"URLLC (SST 2)",3:"mMTC (SST 3)"}
+NAME={1:"eMBB",2:"URLLC",3:"mMTC"}
 def load(tsv,design):
     out=[]
     for l in list(open(tsv))[1:]:
@@ -30,7 +30,7 @@ m=(tp>0)&(tb>0)
 fig,ax=plt.subplots(figsize=(6,4.5))
 for k in (1,2,3):
     s=(m&(df.y==k)).values; ax.scatter((tb/tp)[s],(tb*8/1e3)[s],s=6,alpha=.35,label=NAME[k])
-ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlabel("Kích thước gói trung bình (byte)"); ax.set_ylabel("Tốc độ tổng (kbit/s)"); ax.legend(markerscale=3)
+ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlabel("Mean packet size (bytes)"); ax.set_ylabel("Total rate (kbit/s)"); ax.legend(markerscale=3)
 save("hinh_4_1_phan_bo_traffic")
 
 # %% Hinh 2: mot run mau theo thoi gian
@@ -39,7 +39,7 @@ fig,ax=plt.subplots(figsize=(7,3.5))
 for k in (1,2,3):
     s=d0[d0.label_manifest==k]; t=s.window_start_utc-d0.window_start_utc.min()
     ax.plot(t,(s.dl_bytes_per_s.fillna(0)+s.ul_bytes_per_s.fillna(0))*8/1e3,label=NAME[k])
-ax.set_yscale("symlog"); ax.set_xlabel("Thời gian (s)"); ax.set_ylabel("Tốc độ (kbit/s)"); ax.legend()
+ax.set_yscale("symlog"); ax.set_xlabel("Time (s)"); ax.set_ylabel("Rate (kbit/s)"); ax.legend()
 save("hinh_4_2_run_mau")
 
 # %% dac trung va ham danh gia (train gan cung -> test hoan vi)
@@ -57,7 +57,7 @@ def ci(u,B=2000):
     runs=u.run.unique(); g={r:u.ok[u.run==r].values for r in runs}
     s=[np.concatenate([g[r] for r in rng.choice(runs,len(runs))]).mean() for _ in range(B)]
     return u.ok.mean(),np.percentile(s,2.5),np.percentile(s,97.5)
-sets={"Toàn bộ (base)":base,"base + burst":base+bur,"Chỉ tốc độ":rate,"Chỉ kích thước gói":size,"Chỉ MAC":mac}
+sets={"All features (base)":base,"base + burst":base+bur,"Rate only":rate,"Packet size only":size,"MAC only":mac}
 res={}; preds={}
 for k,v in sets.items():
     p=fit_pred(H,P,v); preds[k]=p; res[k]=ci(units(P,p))
@@ -70,15 +70,15 @@ print("doi chieu: base phai = 0.889 [0.815,0.963] theo results/final_eval_perm18
 ks=list(res); a=np.array([res[k][0] for k in ks]); lo=np.array([res[k][1] for k in ks]); hi=np.array([res[k][2] for k in ks])
 fig,ax=plt.subplots(figsize=(7,3.8))
 ax.bar(ks,a,yerr=[a-lo,hi-a],capsize=4,color="#4C72B0")
-ax.axhline(1/3,ls="--",c="gray"); ax.set_ylabel("Độ chính xác (train gắn cứng → test hoán vị)"); ax.set_ylim(0,1); plt.xticks(rotation=20,ha="right")
+ax.axhline(1/3,ls="--",c="gray"); ax.set_ylabel("Unit accuracy"); ax.set_ylim(0,1); plt.xticks(rotation=20,ha="right")
 save("hinh_4_3_do_chinh_xac")
 
 # %% Hinh 4: ma tran nham lan (train gan cung -> test hoan vi)
-p=preds["Toàn bộ (base)"]; L=["eMBB","URLLC","mMTC"]
+p=preds["All features (base)"]; L=["eMBB","URLLC","mMTC"]
 fig,axs=plt.subplots(1,2,figsize=(9,3.8))
-for ax,(t,mk) in zip(axs,(("Tất cả",np.ones(len(P),bool)),("Chỉ hướng UL",(P.meta_direction=="ul").values))):
+for ax,(t,mk) in zip(axs,(("All test windows",np.ones(len(P),bool)),("Windows of UL-direction units only",(P.meta_direction=="ul").values))):
     cm=confusion_matrix(P.y.values[mk],p[mk],labels=[1,2,3]); sns.heatmap(cm/cm.sum(1,keepdims=True),annot=cm,fmt="d",cmap="Blues",ax=ax,xticklabels=L,yticklabels=L,cbar=False,vmin=0,vmax=1)
-    ax.set_title(t); ax.set_xlabel("Dự đoán"); ax.set_ylabel("Thật")
+    ax.set_title(t); ax.set_xlabel("Predicted"); ax.set_ylabel("True")
 save("hinh_4_4_nham_lan")
 print("doi chieu: o 'Tat ca' phai la [[917,54,0],[108,809,54],[0,110,861]]")
 
@@ -88,12 +88,12 @@ for d in dirs:
     mk=(P.meta_direction==d).values; cnt.append(int(mk.sum()))
     acc.append(float((P.y.values[mk]==p[mk]).mean()) if mk.sum() else np.nan)
 pd.DataFrame({"huong":dirs,"so_hang":cnt,"acc_hang":np.round(acc,3)}).to_csv(f"{RES}/hinh_4_5_du_lieu.csv",index=False)
-fig,ax=plt.subplots(figsize=(4.5,3.5)); ax.bar(["DL","UL","Hai chiều"],np.nan_to_num(acc),color="#55A868"); ax.set_ylim(0,1); ax.set_ylabel("Độ chính xác (theo hàng)")
+fig,ax=plt.subplots(figsize=(4.5,3.5)); ax.bar(["DL","UL","Bidirectional"],np.nan_to_num(acc),color="#55A868"); ax.set_ylim(0,1); ax.set_ylabel("Accuracy per direction")
 for i,v in enumerate(acc): ax.text(i,(0 if np.isnan(v) else v)+.01,"n/a" if np.isnan(v) else f"{v:.2f}",ha="center")
 save("hinh_4_5_theo_huong")
 
 # %% Hinh 6: do quan trong dac trung (RF train tren tap gan cung)
 cols=base+bur; imp=RF().fit(H[cols].fillna(0),H.y).feature_importances_; ix=np.argsort(imp)[::-1][:10]
 pd.DataFrame({"dac_trung":[cols[i] for i in ix],"do_quan_trong":imp[ix].round(4)}).to_csv(f"{RES}/hinh_4_6_du_lieu.csv",index=False)
-fig,ax=plt.subplots(figsize=(6,3.8)); ax.barh([cols[i] for i in ix][::-1],imp[ix][::-1],color="#C44E52"); ax.set_xlabel("Độ quan trọng (RF)")
+fig,ax=plt.subplots(figsize=(6,3.8)); ax.barh([cols[i] for i in ix][::-1],imp[ix][::-1],color="#C44E52"); ax.set_xlabel("Feature importance (RF)")
 save("hinh_4_6_quan_trong")

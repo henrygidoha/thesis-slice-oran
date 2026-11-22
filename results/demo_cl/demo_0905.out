@@ -1,0 +1,18 @@
+===== LAN 1/1 09:05:03
+UE1 khong len IP sau 60s, xem /home/henry/thesis_final_one/run/logs/ue1_20261119_090559.log
+    DL harq: 50/0 avg code rate 0.0, avg bit/symbol 0.0, avg per TB: (nb RBs 0.0, nb symbols 0.0)
+    UL harq: 431/0 avg code rate 0.1, avg bit/symbol 2.1, avg per TB: (nb RBs 6.9, nb symbols 12.4)
+[0m[NR_MAC] UE 0 RNTI b9ee stats sfn: 640.8, cumulated bad DCI 0
+    DL Chan: SSB 0 SINR 46.3 dB RSRP -42 dBm, RI 1 CQI: N/A
+    DL harq: 51/0 avg code rate 0.0, avg bit/symbol 0.0, avg per TB: (nb RBs 0.0, nb symbols 0.0)
+    UL harq: 443/0 avg code rate 0.1, avg bit/symbol 2.1, avg per TB: (nb RBs 6.8, nb symbols 12.5)
+[0m[NR_MAC] UE 0 RNTI b9ee stats sfn: 768.8, cumulated bad DCI 0
+    DL Chan: SSB 0 SINR 46.3 dB RSRP -42 dBm, RI 1 CQI: N/A
+    DL harq: 53/0 avg code rate 0.0, avg bit/symbol 0.0, avg per TB: (nb RBs 0.0, nb symbols 0.0)
+    UL harq: 456/0 avg code rate 0.1, avg bit/symbol 2.1, avg per TB: (nb RBs 6.8, nb symbols 12.5)
+[0m[NR_MAC] UE 0 RNTI b9ee stats sfn: 896.8, cumulated bad DCI 0
+    DL Chan: SSB 0 SINR 48.1 dB RSRP -42 dBm, RI 1 CQI: N/A
+    DL harq: 54/0 avg code rate 0.0, avg bit/symbol 0.0, avg per TB: (nb RBs 0.0, nb symbols 0.0)
+    UL harq: 469/0 avg code rate 0.1, avg bit/symbol 2.1, avg per TB: (nb RBs 6.7, nb symbols 12.5)
+[0mUE khong len
+===== XONG

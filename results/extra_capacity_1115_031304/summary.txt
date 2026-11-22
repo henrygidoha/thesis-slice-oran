@@ -1,0 +1,22 @@
+id   cond  n   loss%  mean   med    p95    p99    ue1    ue2    sum(Mbit/s, s5-30)
+W0   U1     0     -       -       -       -       -    46.25     -    46.25
+R01  U2     0     -       -       -       -       -    24.44  24.52  48.96
+R02  U2     0     -       -       -       -       -    23.24  22.82  46.07
+R03  U1     0     -       -       -       -       -    53.62     -    53.62
+R04  U1     0     -       -       -       -       -    52.45     -    52.45
+R05  U2     0     -       -       -       -       -    22.63  22.48  45.12
+R06  U1c    0     -       -       -       -       -       -       -       -  
+R07  U1c    0     -       -       -       -       -       -       -       -  
+R08  U1c    0     -       -       -       -       -       -       -       -  
+R09  U1     0     -       -       -       -       -    52.05     -    52.05
+R10  U1c    0     -       -       -       -       -       -       -       -  
+R11  U2     0     -       -       -       -       -    23.97  23.70  47.67
+R12  U1     0     -       -       -       -       -    52.60     -    52.60
+
+Theo dieu kien (bo W0), don vi = 1 luot:
+  U1   emb_sum  n=4 mean=52.68 sd=0.67 min=52.05 max=53.62
+  U1   ue1      n=4 mean=52.68 sd=0.67 min=52.05 max=53.62
+  U2   emb_sum  n=4 mean=46.95 sd=1.70 min=45.12 max=48.96
+  U2   ue1      n=4 mean=23.57 sd=0.80 min=22.63 max=24.44
+
+Mann-Whitney (hai phia, tren gia tri moi luot):

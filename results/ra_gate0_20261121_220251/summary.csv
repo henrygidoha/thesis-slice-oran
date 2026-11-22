@@ -1,0 +1,2 @@
+phase_id,seed,state,cap1,rep,t0,t1,n_ping,loss_pct,rtt_mean_ms,rtt_med_ms,rtt_p95_ms,ue1_mbps,ue2_mbps,ue3_mbps,ue4_mbps,embb_sum_mbps,embb_min_mbps,embb_per_ue_mbps,used1_med,used2_med,used3_med,cap1_prb,n_prb_sec,sla_ok
+P01,7000,S2,15,1,22:04:12,22:05:41,100,0.0,16.009,15.2,27.81,8.4392,0.03,0.3,8.3908,16.83,8.391,8.415,24000,2110,175,15,25,1

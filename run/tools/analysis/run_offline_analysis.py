@@ -199,9 +199,9 @@ ax.set(xticks=np.arange(cm.shape[1]),
        yticks=np.arange(cm.shape[0]),
        xticklabels=["eMBB", "URLLC", "mMTC"],
        yticklabels=["eMBB", "URLLC", "mMTC"],
-       title="Ma trận nhầm lẫn (18 run perm, 54 đơn vị)",
-       ylabel="Nhãn thực tế",
-       xlabel="Nhãn dự đoán")
+       title="Confusion matrix (18 permuted test runs, 54 units)",
+       ylabel="True label",
+       xlabel="Predicted label")
 thresh = cm.max() / 2.
 for i in range(cm.shape[0]):
     for j in range(cm.shape[1]):
@@ -216,14 +216,14 @@ plt.close(fig)
 fig, ax = plt.subplots(figsize=(10, 4.5))
 x_idx = np.arange(len(per_run))
 y_err = [per_run["accuracy"] - per_run["ci_low"], per_run["ci_high"] - per_run["accuracy"]]
-ax.errorbar(x_idx, per_run["accuracy"], yerr=y_err, fmt='o', color='#1f77b4', ecolor='#aec7e8', elinewidth=2, capsize=4, label="Độ chính xác từng run (CI 95%)")
-ax.axhline(k_tot / n_tot, color='r', linestyle='--', label=f"Trung bình gộp: {k_tot/n_tot:.3f} (48/54)")
+ax.errorbar(x_idx, per_run["accuracy"], yerr=y_err, fmt='o', color='#1f77b4', ecolor='#aec7e8', elinewidth=2, capsize=4, label="Per-run accuracy (95% CI)")
+ax.axhline(k_tot / n_tot, color='r', linestyle='--', label=f"Pooled accuracy: {k_tot/n_tot:.3f} (48/54)")
 ax.set_xticks(x_idx)
 ax.set_xticklabels([f"R{i+1}" for i in range(len(per_run))], rotation=0)
-ax.set_ylabel("Độ chính xác (3 UE/run)")
-ax.set_xlabel("Thứ tự run kiểm thử")
+ax.set_ylabel("Accuracy (3 UEs per run)")
+ax.set_xlabel("Test run index")
 ax.set_ylim(-0.05, 1.15)
-ax.set_title("Độ chính xác từng run trên tập test 18 run hoán vị (perm18)")
+ax.set_title("Per-run accuracy on the 18 permuted test runs")
 ax.grid(True, linestyle=':', alpha=0.6)
 ax.legend(loc="lower left")
 fig.tight_layout()
@@ -289,7 +289,7 @@ models_to_run = {
     "SVM (RBF Kernel, C=1.0)": (SVC(kernel="rbf", C=1.0, probability=True, random_state=RANDOM_STATE), True),
     "MLP nho (hidden=64,32)": (MLPClassifier(hidden_layer_sizes=(64, 32), max_iter=300, random_state=RANDOM_STATE), True),
     "Logistic Regression (L2)": (LogisticRegression(max_iter=500, random_state=RANDOM_STATE), True),
-    "Random Forest (150 cay, slice_clf_v1)": (model_v1, False)
+    "Random Forest (150 trees, slice_clf_v1)": (model_v1, False)
 }
 
 ablation_results = []
@@ -324,7 +324,7 @@ def eval_model_on_features(m, scaler, cols, name_desc, category="Baseline"):
 
 # Run 2.1 Baselines
 for m_name, (clf, need_scale) in models_to_run.items():
-    if m_name == "Random Forest (150 cay, slice_clf_v1)":
+    if m_name == "Random Forest (150 trees, slice_clf_v1)":
         scaler = None
         fitted_m = clf
     elif m_name.startswith("Luat"):
@@ -418,12 +418,12 @@ ax.barh(y_pos, df_ablation["Acc Đơn vị"], xerr=y_err, align='center', color=
 ax.set_yticks(y_pos)
 ax.set_yticklabels(df_ablation["Cấu hình"])
 ax.invert_yaxis()
-ax.set_xlabel("Độ chính xác đơn vị (Unit Accuracy, CI 95%)")
+ax.set_xlabel("Unit accuracy (95% CI)")
 ax.set_xlim(0, 1.05)
-ax.axvline(0.8889, color='red', linestyle='--', label="Mô hình chuẩn slice_clf_v1 (88.9%)")
+ax.axvline(0.8889, color='red', linestyle='--', label="slice_clf_v1 (88.9%)")
 ax.grid(True, linestyle=':', alpha=0.6)
-ax.set_title("So sánh Baselines và Ablation Đặc trưng (54 đơn vị perm18)")
-ax.legend(loc="lower left")
+ax.set_title("Baselines and feature ablations (54 test units)")
+from matplotlib.patches import Patch; h,l=ax.get_legend_handles_labels(); ax.legend(h+[Patch(color="#2ca02c",alpha=.8),Patch(color="#1f77b4",alpha=.8)],l+["Baselines","Feature ablations"],loc="upper center",bbox_to_anchor=(0.5,-0.12),ncol=3,frameon=False)
 fig.tight_layout()
 fig.savefig(os.path.join(FIG_DIR, "baseline_ablation.png"), dpi=200)
 plt.close(fig)
@@ -458,14 +458,14 @@ print(df_k.to_string(index=False))
 # Plot Part 3: Accuracy vs k windows
 fig, ax = plt.subplots(figsize=(7, 4.5))
 y_err_k = [df_k["Accuracy"] - df_k["CI_95_Low"], df_k["CI_95_High"] - df_k["Accuracy"]]
-ax.errorbar(df_k["k"], df_k["Accuracy"], yerr=y_err_k, fmt='-o', color='#d62728', ecolor='#ff9896', elinewidth=2, capsize=4, label="Độ chính xác (CI 95%)")
+ax.errorbar(df_k["k"], df_k["Accuracy"], yerr=y_err_k, fmt='-o', color='#d62728', ecolor='#ff9896', elinewidth=2, capsize=4, label="Unit accuracy (95% CI)")
 ax.set_xticks(df_k["k"])
-ax.set_xlabel("Số cửa sổ quan sát (k)")
-ax.set_ylabel("Độ chính xác đơn vị (Unit Accuracy)")
+ax.set_xlabel("Number of observed windows (k)")
+ax.set_ylabel("Unit accuracy")
 ax.set_ylim(0.5, 1.02)
-ax.set_title("Độ chính xác phân loại theo số cửa sổ quan sát k")
+ax.set_title("Classification accuracy vs. number of observed windows k")
 ax.grid(True, linestyle=':', alpha=0.6)
-ax.axhline(0.8889, color='black', linestyle=':', label="Ngưỡng bão hòa k=10 (88.9%)")
+ax.axhline(0.8889, color='black', linestyle=':', label="Accuracy at k = 10 (88.9%)")
 ax.legend(loc="lower right")
 fig.tight_layout()
 fig.savefig(os.path.join(FIG_DIR, "accuracy_vs_windows.png"), dpi=200)

@@ -1,0 +1,9 @@
+1 1 14688 0x3960
+2 2 62984 0xf608
+3 3 46663 0xb647
+4 4 6140 0x17fc
+out_dir=/home/henry/thesis_final_one/results/ra_compare_20261121_234036
+sweep_dir=results/ra_sweep_20261121_224947
+dur=35 cls_dur=4 reps=5
+start=2026-11-21T23:41:27+07:00
+gnb_log=/home/henry/thesis_final_one/run/logs/gnb_20261121_234049.log

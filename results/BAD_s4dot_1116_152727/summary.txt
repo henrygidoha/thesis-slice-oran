@@ -1,0 +1,33 @@
+id   cond  n   loss%  mean  med   p95   p99   ue1   ue2   sum(Mbit/s, s5-30)
+W0   U1     0    -      -      -      -      -      -      -      -  
+R01  U1     0    -      -      -      -      -      -      -      -  
+R02  U2     0    -      -      -      -      -      -      -      -  
+R03  U2     0    -      -      -      -      -      -      -      -  
+R04  U1     0    -      -      -      -      -      -      -      -  
+R05  U1c    0    -      -      -      -      -      -      -      -  
+R06  U1     0    -      -      -      -      -      -      -      -  
+R07  U2     0    -      -      -      -      -      -      -      -  
+R08  U2     0    -      -      -      -      -      -      -      -  
+R09  U2     0    -      -      -      -      -      -      -      -  
+R10  U1c    0    -      -      -      -      -      -      -      -  
+R11  U2     0    -      -      -      -      -      -      -      -  
+R12  U1     0    -      -      -      -      -      -      -      -  
+R13  U2     0    -      -      -      -      -      -      -      -  
+R14  U2     0    -      -      -      -      -      -      -      -  
+R15  U1     0    -      -      -      -      -      -      -      -  
+R16  U1     0    -      -      -      -      -      -      -      -  
+R17  U1     0    -      -      -      -      -      -      -      -  
+R18  U1c    0    -      -      -      -      -      -      -      -  
+R19  U1     0    -      -      -      -      -      -      -      -  
+R20  U1c    0    -      -      -      -      -      -      -      -  
+R21  U1c    0    -      -      -      -      -      -      -      -  
+R22  U1c    0    -      -      -      -      -      -      -      -  
+R23  U1c    0    -      -      -      -      -      -      -      -  
+R24  U1c    0    -      -      -      -      -      -      -      -  
+
+PRB/s cua slice 1 trong cua so on dinh (t0+5..t0+33 s), moi dong log = 1 s:
+id   cond  median     max   >30000  n
+
+Theo dieu kien (bo W0), don vi = 1 luot:
+
+Mann-Whitney (hai phia, tren gia tri moi luot):

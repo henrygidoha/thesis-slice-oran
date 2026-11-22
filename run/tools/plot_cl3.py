@@ -13,18 +13,18 @@ def series(f):
     return v
 runs=[d for d in sorted(glob.glob(R+"/cl3_*")) if os.path.exists(d+"/D_t1.txt")]
 print("so run co du lieu:",len(runs))
-ph={"A":"Baseline","B":"Cap 15%, chua ASSOC","D":"Phan loai + ASSOC + cap 15%"}
+ph={"A":"No cap","B":"Cap, registered slice","D":"Cap, predicted class"}
 data={(p,n):[series(f"{d}/{p}_t{n}.txt") for d in runs] for p in ph for n in (1,2,3)}
 plt.figure(figsize=(7,4))
 for p,lab in ph.items():
     L=min(len(x) for x in data[(p,1)]); M=np.array([x[:L] for x in data[(p,1)]])
     plt.plot(range(1,L+1),M.mean(0),marker="o",label=lab); plt.fill_between(range(1,L+1),M.mean(0)-M.std(0),M.mean(0)+M.std(0),alpha=.15)
-plt.xlabel("Thoi gian (s)"); plt.ylabel("Thong luong DL UE1 - eMBB (Mbps)"); plt.legend(); plt.grid(alpha=.3); plt.tight_layout(); plt.savefig(O+"/cl3_ue1_thoigian.png",dpi=150)
+plt.xlabel("Time (s)"); plt.ylabel("UE1 DL throughput (Mbit/s)"); plt.legend(); plt.grid(alpha=.3); plt.tight_layout(); plt.savefig(O+"/cl3_ue1_thoigian.png",dpi=150)
 plt.figure(figsize=(7,4)); w=.25
 for k,(p,lab) in enumerate(ph.items()):
     mu=[np.mean([np.mean(x) for x in data[(p,n)]]) for n in (1,2,3)]; sd=[np.std([np.mean(x) for x in data[(p,n)]]) for n in (1,2,3)]
     plt.bar(np.arange(3)+k*w,mu,w,yerr=sd,capsize=3,label=lab)
-plt.xticks(np.arange(3)+w,["UE1 (tai eMBB)","UE2 (tai URLLC)","UE3 (tai mMTC)"]); plt.yscale("log"); plt.ylabel("Thong luong TB (Mbps, log)")
+plt.xticks(np.arange(3)+w,["UE1 (eMBB load)","UE2 (URLLC load)","UE3 (mMTC load)"]); plt.yscale("log"); plt.ylabel("Mean throughput (Mbit/s, log scale)")
 plt.legend(fontsize=8); plt.grid(alpha=.3,axis="y"); plt.tight_layout(); plt.savefig(O+"/cl3_ue_cot.png",dpi=150)
 for n in (1,2,3): print(f"UE{n}:",{p:round(np.mean([np.mean(x) for x in data[(p,n)]]),3) for p in ph})
 print("da luu:",O)

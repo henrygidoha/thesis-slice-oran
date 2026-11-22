@@ -1,0 +1,61 @@
+=== v3_train_runs ===
+batch bo qua: [('batch_20261118_080546', 'khong co dong OK'), ('batch_20261118_080718', 'smoke(9000)'), ('batch_20261118_082654', 'khong co dong OK')]
+old: 30 run, seed 500-529, dung so True
+new: 24 run, seed 4000-4023, dung 4000-4023 moi seed 1 lan: True, co 9000: False, trung: []
+seed cam (5000-5023/9000) trong train: KHONG
+seed	source	batch	file_dung	run_dir
+500	old_v2	batch_20261029_223406	dataset_v2.csv	/home/henry/thesis_final_one/run/data/runs/20261029_223523_multi3ue
+501	old_v2	batch_20261029_223406	dataset_v2.csv	/home/henry/thesis_final_one/run/data/runs/20261029_223804_multi3ue
+502	old_v2	batch_20261029_223406	dataset_v2.csv	/home/henry/thesis_final_one/run/data/runs/20261029_224044_multi3ue
+503	old_v2	batch_20261029_223406	dataset_v2.csv	/home/henry/thesis_final_one/run/data/runs/20261029_224324_multi3ue
+504	old_v2	batch_20261029_223406	dataset_v2.csv	/home/henry/thesis_final_one/run/data/runs/20261029_224604_multi3ue
+505	old_v2	batch_20261029_223406	dataset_v2.csv	/home/henry/thesis_final_one/run/data/runs/20261029_224845_multi3ue
+506	old_v2	batch_20261029_223406	dataset_v2.csv	/home/henry/thesis_final_one/run/data/runs/20261029_225124_multi3ue
+507	old_v2	batch_20261029_223406	dataset_v2.csv	/home/henry/thesis_final_one/run/data/runs/20261029_225405_multi3ue
+508	old_v2	batch_20261029_223406	dataset_v2.csv	/home/henry/thesis_final_one/run/data/runs/20261029_225646_multi3ue
+509	old_v2	batch_20261029_223406	dataset_v2.csv	/home/henry/thesis_final_one/run/data/runs/20261029_225926_multi3ue
+510	old_v2	batch_20261029_223406	dataset_v2.csv	/home/henry/thesis_final_one/run/data/runs/20261029_230206_multi3ue
+511	old_v2	batch_20261029_223406	dataset_v2.csv	/home/henry/thesis_final_one/run/data/runs/20261029_230446_multi3ue
+512	old_v2	batch_20261029_223406	dataset_v2.csv	/home/henry/thesis_final_one/run/data/runs/20261029_230727_multi3ue
+513	old_v2	batch_20261029_223406	dataset_v2.csv	/home/henry/thesis_final_one/run/data/runs/20261029_231007_multi3ue
+514	old_v2	batch_20261029_223406	dataset_v2.csv	/home/henry/thesis_final_one/run/data/runs/20261029_231245_multi3ue
+515	old_v2	batch_20261029_223406	dataset_v2.csv	/home/henry/thesis_final_one/run/data/runs/20261029_231528_multi3ue
+516	old_v2	batch_20261029_223406	dataset_v2.csv	/home/henry/thesis_final_one/run/data/runs/20261029_231808_multi3ue
+517	old_v2	batch_20261029_223406	dataset_v2.csv	/home/henry/thesis_final_one/run/data/runs/20261029_232048_multi3ue
+518	old_v2	batch_20261029_223406	dataset_v2.csv	/home/henry/thesis_final_one/run/data/runs/20261029_232330_multi3ue
+519	old_v2	batch_20261029_223406	dataset_v2.csv	/home/henry/thesis_final_one/run/data/runs/20261029_232609_multi3ue
+520	old_v2	batch_20261029_223406	dataset_v2.csv	/home/henry/thesis_final_one/run/data/runs/20261029_232849_multi3ue
+521	old_v2	batch_20261029_223406	dataset_v2.csv	/home/henry/thesis_final_one/run/data/runs/20261029_233129_multi3ue
+522	old_v2	batch_20261029_223406	dataset_v2.csv	/home/henry/thesis_final_one/run/data/runs/20261029_233409_multi3ue
+523	old_v2	batch_20261029_223406	dataset_v2.csv	/home/henry/thesis_final_one/run/data/runs/20261029_233650_multi3ue
+524	old_v2	batch_20261029_223406	dataset_v2.csv	/home/henry/thesis_final_one/run/data/runs/20261029_233930_multi3ue
+525	old_v2	batch_20261029_223406	dataset_v2.csv	/home/henry/thesis_final_one/run/data/runs/20261029_234210_multi3ue
+526	old_v2	batch_20261029_223406	dataset_v2.csv	/home/henry/thesis_final_one/run/data/runs/20261029_234451_multi3ue
+527	old_v2	batch_20261029_223406	dataset_v2.csv	/home/henry/thesis_final_one/run/data/runs/20261029_234731_multi3ue
+528	old_v2	batch_20261029_223406	dataset_v2.csv	/home/henry/thesis_final_one/run/data/runs/20261029_235011_multi3ue
+529	old_v2	batch_20261029_223406	dataset_v2.csv	/home/henry/thesis_final_one/run/data/runs/20261029_235252_multi3ue
+4000	new_v3	batch_20261118_081754	dataset.csv	/home/henry/thesis_final_one/run/data/runs/20261118_081935_multi3ue
+4001	new_v3	batch_20261118_081754	dataset.csv	/home/henry/thesis_final_one/run/data/runs/20261118_082245_multi3ue
+4002	new_v3	batch_20261118_082718	dataset.csv	/home/henry/thesis_final_one/run/data/runs/20261118_082906_multi3ue
+4003	new_v3	batch_20261118_082718	dataset.csv	/home/henry/thesis_final_one/run/data/runs/20261118_083216_multi3ue
+4004	new_v3	batch_20261118_082718	dataset.csv	/home/henry/thesis_final_one/run/data/runs/20261118_083526_multi3ue
+4005	new_v3	batch_20261118_082718	dataset.csv	/home/henry/thesis_final_one/run/data/runs/20261118_083837_multi3ue
+4006	new_v3	batch_20261118_082718	dataset.csv	/home/henry/thesis_final_one/run/data/runs/20261118_084147_multi3ue
+4007	new_v3	batch_20261118_082718	dataset.csv	/home/henry/thesis_final_one/run/data/runs/20261118_084457_multi3ue
+4008	new_v3	batch_20261118_082718	dataset.csv	/home/henry/thesis_final_one/run/data/runs/20261118_084808_multi3ue
+4009	new_v3	batch_20261118_082718	dataset.csv	/home/henry/thesis_final_one/run/data/runs/20261118_085118_multi3ue
+4010	new_v3	batch_20261118_082718	dataset.csv	/home/henry/thesis_final_one/run/data/runs/20261118_085428_multi3ue
+4011	new_v3	batch_20261118_082718	dataset.csv	/home/henry/thesis_final_one/run/data/runs/20261118_085739_multi3ue
+4012	new_v3	batch_20261118_082718	dataset.csv	/home/henry/thesis_final_one/run/data/runs/20261118_090049_multi3ue
+4013	new_v3	batch_20261118_082718	dataset.csv	/home/henry/thesis_final_one/run/data/runs/20261118_090359_multi3ue
+4014	new_v3	batch_20261118_082718	dataset.csv	/home/henry/thesis_final_one/run/data/runs/20261118_090710_multi3ue
+4015	new_v3	batch_20261118_082718	dataset.csv	/home/henry/thesis_final_one/run/data/runs/20261118_091020_multi3ue
+4016	new_v3	batch_20261118_082718	dataset.csv	/home/henry/thesis_final_one/run/data/runs/20261118_091329_multi3ue
+4017	new_v3	batch_20261118_082718	dataset.csv	/home/henry/thesis_final_one/run/data/runs/20261118_091641_multi3ue
+4018	new_v3	batch_20261118_082718	dataset.csv	/home/henry/thesis_final_one/run/data/runs/20261118_092001_multi3ue
+4019	new_v3	batch_20261118_082718	dataset.csv	/home/henry/thesis_final_one/run/data/runs/20261118_092331_multi3ue
+4020	new_v3	batch_20261118_082718	dataset.csv	/home/henry/thesis_final_one/run/data/runs/20261118_092641_multi3ue
+4021	new_v3	batch_20261118_082718	dataset.csv	/home/henry/thesis_final_one/run/data/runs/20261118_092952_multi3ue
+4022	new_v3	batch_20261118_082718	dataset.csv	/home/henry/thesis_final_one/run/data/runs/20261118_093302_multi3ue
+4023	new_v3	batch_20261118_082718	dataset.csv	/home/henry/thesis_final_one/run/data/runs/20261118_093611_multi3ue
+sha256(danh sach run_dir, moi dong 1 run_dir, theo thu tu tren) = f58ec70383a6fde03385a51223c8fdae621d3445778378a16a2eacc5cccf7e99

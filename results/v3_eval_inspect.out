@@ -1,0 +1,26 @@
+=== v3_eval_inspect (2026-11-18) ===
+1. XAC DINH TAP DU LIEU VA MOC SO LIEU:
+   - 48/54 (88.89%): La ket qua tren tap test OFFLINE 18 run hoan vi batch_20261031_135310 (seed 800-817).
+     Bang chung: results/classify_db_perm18.out, results/model_card.txt, docs/CODEBASE_GUIDE.md, docs/STATE_LOG.md:140.
+     Sai 6 don vi: ('20261031_141359', 1, that=2, doan=1), ('20261031_142020', 3, that=2, doan=3),
+                   ('20261031_142952', 2, that=3, doan=2), ('20261031_143612', 1, that=2, doan=1),
+                   ('20261031_144543', 1, that=1, doan=2), ('20261031_144854', 2, that=3, doan=2).
+   - 49/54 (90.74%): La ket qua tren tap ONLINE v2 18 run batch_20261110_140447 (seed 1000-1017).
+     Bang chung: docs/online_v2_eval.out, results/online_v2_eval.out, docs/STATE_LOG.md:189, docs/E_online_confirm.txt.
+     Sai 5 don vi: ('20261110_140942', 1, that=3, doan=2), ('20261110_141252', 3, that=3, doan=2),
+                   ('20261110_143504', 2, that=3, doan=2), ('20261110_143815', 2, that=1, doan=2),
+                   ('20261110_145406', 1, that=1, doan=2).
+   *(Ghi chu: Prompt nguoi dung ghi "49/54 (v1, 18 run batch_20261031_135310) va 48/54 (offline)"; thuc te batch_20261031_135310 chinh la tap offline 48/54, con 49/54 la batch_20261110_140447).*
+
+2. BO LOC DONG VA QUY TAC DON VI KHI DANH GIA:
+   - Bo loc dong: label_agree != False (voi cac run OK, False=0 nen giu 100% dong).
+   - Cong thong luong: kbps = (dl_bytes_per_s.fillna(0) + ul_bytes_per_s.fillna(0)) * 8 / 1e3 > 5.0.
+   - Bo phieu don vi (theo classify_db.py):
+     + Moi cu_ue_id: loc kbps > 5.0, sap xep theo window_start_utc tang dan.
+     + Neu n < 3 cua so: du doan = "chua_du" (tinh la SAI).
+     + Neu n >= 3: lay toi da 10 cua so dau (head(10)), mode() da so; hoa phieu lay nhan so nho nhat (mode().iloc[0]).
+     + Mau so = 3 x so run.
+   - Da kiem chung: Ap dung ham danh gia truc tiep tren dataset.csv khop 100% tung don vi du doan cua classify_db.py:
+     + batch_20261031_135310: 48/54 (khop dung 6 don vi sai).
+     + batch_20261110_140447: 49/54 (khop dung 5 don vi sai).
+   - Ket luan: Bo loc danh gia va quy tac don vi HOAN TOAN KHOP voi PREREG_v3.md muc 4-5.

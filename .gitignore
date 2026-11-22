@@ -1,7 +1,7 @@
 # hai repo clone: da luu thanh patches/
 /openairinterface5g/
 /flexric/
-# log, du lieu tho, ban sao
+# log, du lieu tho, ban sao, file tam
 log.txt
 **/log.txt
 *.log
@@ -9,17 +9,26 @@ log.txt
 run/logs/
 run/core_logs_*/
 run/data/runs/
+run/data/runs_bad/
 run/data/batch_*/
 results/*runs*/
 results/sandbox/
+results.bak_*/
 *.db
 *.db-wal
 *.db-shm
 *.bak*
+!results/eval_v3_frozen_d271d4ba.py.bak
+!archive/*.bak*
+*.swp
+*.swo
+*~
 core.[0-9]*
 __pycache__/
 *.pyc
 .venv/
+upload_for_review/
+upload_for_review.tar.gz
 # tai lieu tham khao (ban quyen)
 Scientific based/
 .vscode/

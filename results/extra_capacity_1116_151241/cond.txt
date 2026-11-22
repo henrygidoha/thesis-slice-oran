@@ -1,0 +1,7 @@
+mode=capacity reps=4
+start=2026-11-16T15:12:48+07:00
+governor=performance chrome=22
+ue_namespaces=ue10 (id: 19) ue9 (id: 18) ue8 (id: 17) ue7 (id: 16) ue5 (id: 15) ue4 (id: 14) ue6 (id: 12) ue3 (id: 13) ue2 (id: 11) ue1 (id: 10) 
+thu tu: W0(U1,bo) U2,U1c,U1c,U2,U2,U1,U2,U1,U1c,U1,U1,U1c
+end=2026-11-16T15:26:06+07:00 governor_end=performance chrome_end=21
+gnb_log=/home/henry/thesis_final_one/run/logs/gnb_20261116_150945.log

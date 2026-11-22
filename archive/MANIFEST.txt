@@ -1,0 +1,56 @@
+# ARCHIVE MANIFEST (in-repo archive/) — Created 2026-11-22
+# Format: original_path | archived_path | size_bytes | label | reason | results_pointing_to_it
+------------------------------------------------------------------------------------------------------------------------
+run/tools/build_dataset.py.bak | archive/build_dataset.py.bak | 29604 | DEAD | Ban sao luu cu cua build_dataset.py | none
+run/tools/build_dataset.py.step17 | archive/build_dataset.py.step17 | 13714 | DEAD | Ban nhap buoc 17 (1 UE, duong dan manifest cu) | none
+run/tools/build_dataset.py.step18 | archive/build_dataset.py.step18 | 25372 | DEAD | Ban nhap buoc 18 (chua co b_* burstiness) | run/data/dataset_v0.csv
+run/tools/build_dataset.py.step20 | archive/build_dataset.py.step20 | 30268 | DEAD | Ban sao truoc khi chot build_dataset.py | none
+run/tools/capture_multi.sh.bak | archive/capture_multi.sh.bak | 4403 | DEAD | Ban sao luu cu cua capture_multi.sh | none
+run/tools/closed_loop_3ue.sh.bak | archive/closed_loop_3ue.sh.bak | 2617 | DEAD | Ban sao luu cu cua closed_loop_3ue.sh | none
+run/tools/closed_loop_3ue.sh.bak2 | archive/closed_loop_3ue.sh.bak2 | 2866 | DEAD | Ban sao luu thu 2 cua closed_loop_3ue.sh | none
+run/tools/perm_specs.py.bak | archive/perm_specs.py.bak | 259 | DEAD | Ban sao luu cu cua perm_specs.py | none
+run/tools/plot_cl3.py.bak | archive/plot_cl3.py.bak | 2015 | DEAD | Trung SHA256 100% voi plot_cl3.py (b5cdb54c605c) | none
+run/tools/plot_cl3b.py.bak | archive/plot_cl3b.py.bak | 2543 | DEAD | Trung SHA256 100% voi plot_cl3b.py (056bfe5fe178) | none
+run/tools/restart_core.sh.bak | archive/restart_core.sh.bak | 560 | DEAD | Ban sao luu cu cua restart_core.sh | none
+run/tools/run_batch.sh.bak2 | archive/run_batch.sh.bak2 | 3228 | DEAD | Ban sao luu cu cua run_batch.sh | none
+run/tools/run_batch.sh.bak3 | archive/run_batch.sh.bak3 | 3228 | DEAD | Trung SHA256 100% voi run_batch.sh.bak2 (6c58e84cbd07) | none
+run/tools/run_extra.sh.old | archive/run_extra.sh.old | 3167 | DEAD | Trung SHA256 100% voi run_extra.sh (f747557616ef) | none
+run/tools/summarize_extra.py.old | archive/summarize_extra.py.old | 4036 | DEAD | Ban cu cua summarize_extra.py | none
+run/tools/start_ue_ns.sh.bak3 | archive/start_ue_ns.sh.bak3 | 987 | DEAD | Ban cu truoc khi sua 10.$((200+N)).1.100 | none
+run/tools/window_sweep.py.v1 | archive/window_sweep.py.v1 | 6930 | DEAD | Ban nhap v1 cua window_sweep.py | none
+run/tools/window_sweep.py.v2 | archive/window_sweep.py.v2 | 6949 | DEAD | Ban nhap v2 cua window_sweep.py | none
+run/tools/run_s4_complete.sh | archive/run_s4_complete.sh | 2411 | BROKEN | Cut dong 76 (unexpected EOF) + dinh token LaTeX \vert{}; da thay boi run_extra.sh s4 | results/s4_v2_032543/
+run/tools/run_batch_B.sh | archive/run_batch_B.sh | 3293 | LEGACY | Da thay boi run_batch_v3.sh | none
+run/tools/capture.sh | archive/capture.sh | 2616 | DEAD | Script 1-UE buoc 18, da thay boi capture_multi.sh | none
+run/tools/replay_gate.py | archive/replay_gate.py | 1844 | LEGACY | Kiem tra cong 5 kbps (da tich hop vao classify_db.py va eval_v3.py) | results/replay_gate.out
+run/tools/replay_k.py | archive/replay_k.py | 1633 | LEGACY | Quet so cua so k=1..10 (da tich hop vao run_offline_analysis.py) | results/replay_k.out
+run/tools/replay_nomani.py | archive/replay_nomani.py | 2623 | LEGACY | Kiem tra manifest gia buoc A1 (da tich hop vao classify_db.py) | results/replay_nomani_all.out
+run/tools/replay_cut.py | archive/replay_cut.py | 4488 | LEGACY | Kiem tra cat cut look-ahead buoc A2 | results/replay_cut_all.out
+run/tools/don_vi_sai.py | archive/don_vi_sai.py | 1473 | LEGACY | Phan tich 6 don vi sai cua v1 tren perm18 | results/don_vi_sai.out, results/don_vi_sai.csv
+run/tools/bad_vs_train.py | archive/bad_vs_train.py | 2133 | LEGACY | So sanh 6 don vi sai voi tap train hard30 | results/bad_vs_train.out
+run/tools/train_coverage.py | archive/train_coverage.py | 1609 | LEGACY | Kiem tra do phu vung train v1 | results/train_coverage.out
+run/tools/tie_count.py | archive/tie_count.py | 1224 | LEGACY | Kiem tra luat pha hoa mode(head(10)) | results/tie_count_offline.txt, results/tie_count_online.txt
+run/tools/train_eval.py | archive/train_eval.py | 3175 | LEGACY | Danh gia nhap buoc 19, da thay boi final_eval.py va eval_v3.py | none
+run/tools/train_eval2.py | archive/train_eval2.py | 3549 | LEGACY | Danh gia nhap buoc 20, da thay boi final_eval.py va eval_v3.py | none
+run/tools/perm_eval.py | archive/perm_eval.py | 3802 | DEAD | Ban nhap truoc final_eval.py, khong co ket qua tro toi | none
+run/tools/diag.py | archive/diag.py | 2128 | DEAD | Script chan doan GroupKFold nhanh, khong ai goi | none
+run/tools/live_probe.py | archive/live_probe.py | 1722 | LEGACY | Do do tre ghi SQLite buoc A3a | results/live_probe_active.out, results/live_probe.csv
+run/tools/live_once.py | archive/live_once.py | 4657 | LEGACY | Smoke test suy luan 1 lan buoc A3b-1, da thay boi classify_db.py | results/live_once_135457.out
+run/tools/live_loop.py | archive/live_loop.py | 6033 | LEGACY | Vong lap suy luan ngoai xApp buoc A3b-2 | results/live_loop.out, results/live_loop.csv
+run/tools/py_probe.py | archive/py_probe.py | 2599 | LEGACY | Thu nghiem SWIG Python xApp SDK buoc P5-P6 | results/py_probe3.out, results/py_parallel_960.out
+run/tools/py_vs_c_dataset.py | archive/py_vs_c_dataset.py | 2369 | LEGACY | So khop DB Python xApp vs C xApp buoc P6c | results/py_vs_c_dataset.out
+run/tools/live_py_loop.py | archive/live_py_loop.py | 12884 | LEGACY | Vong lap doc DB Python xApp buoc L1 | results/live_py_961.out, results/live_py_964.out, results/live_py_966.out
+run/tools/analysis/analyze_online_v2.py | archive/analyze_online_v2.py | 8468 | DEAD | Doc batch_*_online_v2 da bi doi sang runs_bad/; thay boi eval_online_v2.py | none
+run/tools/analysis/capture_multi_v2.sh | archive/capture_multi_v2.sh | 5480 | DEAD | Chi duoc goi boi run_batch_online_v2.sh (batch loi) | run/data/runs_bad/batch_20261109_224346_online_v2
+run/tools/analysis/run_batch_online_v2.sh | archive/run_batch_online_v2.sh | 9658 | BROKEN | Chua mat khau sudo plain-text (da xoa trong ban archive) + batch seed 900..917 loi | run/data/runs_bad/batch_20261109_224346_online_v2
+run/tools/cl10.sh | archive/cl10.sh | 4374 | LEGACY | Closed-loop 6/10 UE thu tu co dinh, da thay boi cl10_perm.sh | results/cl10_n6_*.out, results/cl10_n10_*.out
+run/tools/cl10_live.sh | archive/cl10_live.sh | 4497 | LEGACY | Thu nghiem Grafana live 2 xApp bi xung dot, thay boi cl10_live2.sh | results/cl10_live_n3_20261106_1300.out
+run/tools/cl10_live2.sh | archive/cl10_live2.sh | 5102 | LEGACY | Demo Grafana live 1 xApp | results/cl10_runs/131639, results/cl10_runs/134227
+run/tools/cl3x_live.sh | archive/cl3x_live.sh | 5096 | LEGACY | Demo Grafana live 3 UE | results/cl3x_live_20261111_1344.out
+run/tools/cl3x_live_no_kill.sh | archive/cl3x_live_no_kill.sh | 5098 | DEAD | Bien the cl3x_live.sh bo pkill chrome, khong co ket qua tro toi | none
+run/tools/closed_loop_cap.sh | archive/closed_loop_cap.sh | 586 | LEGACY | Buoc thu cap 1 UE thu cong dau tien | STATE_LOG.md:148
+run/tools/closed_loop_auto.sh | archive/closed_loop_auto.sh | 1639 | LEGACY | Closed-loop 1 UE chua co ASSOC, da thay boi closed_loop_3ue.sh | results/closedloop_auto_*.out
+run/tools/closed_loop_assoc.sh | archive/closed_loop_assoc.sh | 2345 | LEGACY | Closed-loop 1 UE co ASSOC, da thay boi closed_loop_3ue.sh | results/closedloop_assoc_*.out
+run/tools/ue_scale_test.sh | archive/ue_scale_test.sh | 1695 | LEGACY | Kiem tra tai nguyen RAM/CPU 6-10 UE | results/ue_scale_6.out, results/ue_scale_10.out
+run/tools/fig_s4_rtt.py | archive/fig_s4_rtt.py | 871 | LEGACY | Ve RTT S4 dot dau, da thay boi fig513_v3.py | results/s4_002157/
+run/tools/plot_overlap.py | archive/plot_overlap.py | 1526 | LEGACY | Ve bieu do overlap phu thuoc /tmp/cls_gmrp.db | none
