@@ -241,3 +241,4 @@ syntax OK
 2026-11-27: Design/Results chuong cuoi: chi v1; cl10 nocap 35/50 (URLLC 0/15, 5 UE bi chuyen khoi SST2); fixed-cell 59/72; throughput eMBB 15.3->8.9 Mbit/s (chua tim nguyen nhan); commit OAI/FlexRIC truoc khi ghi hash; ket qua check_thesis.sh trong check_thesis.out
 2026-11-27: duyet chuong Design/Results (ban Claude khac): con 4 loi (0.66us co nguon c_rf_equiv.txt khong xoa; Discussion cau 1; P(mMTC) dl; caption huong). Kiem tab:cl10 theo cac file cl10_n10_nocap_s*.
 2026-11-28: GB train xong (results/train_gb.out, hash o results/gb_hashes.out); chay eval_gb_offline.py (results/eval_gb_offline.out). Chon GB dua tren CV train + chi phi suy luan; moi so GB tren test la post hoc
+2026-11-28: QUYET DINH: giu Random Forest (slice_clf_v1) lam mo hinh luan van; GB chi la thu nghiem post hoc (results/train_gb.out, eval_gb_offline.out: 50/54, McNemar p=0.625). Dong 'Chon GB' ngay 2026-11-28 khong con hieu luc. Ban luu RF: commit cc03e8f, tag rf_final_20261128
