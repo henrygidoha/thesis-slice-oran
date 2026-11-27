@@ -1,0 +1,34 @@
+CV 81/90  RF n=150 depth=None leaf=1 mf=sqrt
+CV 84/90  RF n=150 depth=None leaf=1 mf=0.5
+CV 81/90  RF n=150 depth=None leaf=3 mf=sqrt
+CV 83/90  RF n=150 depth=None leaf=3 mf=0.5
+CV 81/90  RF n=150 depth=10 leaf=1 mf=sqrt
+CV 84/90  RF n=150 depth=10 leaf=1 mf=0.5
+CV 81/90  RF n=150 depth=10 leaf=3 mf=sqrt
+CV 83/90  RF n=150 depth=10 leaf=3 mf=0.5
+CV 81/90  RF n=300 depth=None leaf=1 mf=sqrt
+CV 84/90  RF n=300 depth=None leaf=1 mf=0.5
+CV 81/90  RF n=300 depth=None leaf=3 mf=sqrt
+CV 83/90  RF n=300 depth=None leaf=3 mf=0.5
+CV 81/90  RF n=300 depth=10 leaf=1 mf=sqrt
+CV 84/90  RF n=300 depth=10 leaf=1 mf=0.5
+CV 81/90  RF n=300 depth=10 leaf=3 mf=sqrt
+CV 83/90  RF n=300 depth=10 leaf=3 mf=0.5
+CV 83/90  ExtraTrees n=300 leaf=1 mf=sqrt
+CV 84/90  ExtraTrees n=300 leaf=1 mf=0.5
+CV 81/90  ExtraTrees n=300 leaf=3 mf=sqrt
+CV 84/90  ExtraTrees n=300 leaf=3 mf=0.5
+CV 83/90  XGB depth=3 lr=0.05 n=200
+CV 83/90  XGB depth=3 lr=0.1 n=200
+CV 82/90  XGB depth=6 lr=0.05 n=200
+CV 82/90  XGB depth=6 lr=0.1 n=200
+CV 83/90  LGBM leaves=15 lr=0.05 n=200
+CV 82/90  LGBM leaves=15 lr=0.1 n=200
+CV 83/90  LGBM leaves=31 lr=0.05 n=200
+CV 82/90  LGBM leaves=31 lr=0.1 n=200
+
+SELECTED (grouped CV, 30 train runs only): RF n=150 depth=None leaf=1 mf=0.5 84/90
+spread CV: min 81 max 84 RF v1 config: 81
+sha256 9167a2800d1bcce77135414e1291867a41d07884fe716d13b09d7b511ab72d9b
+selected perm18: 47/54 CP[75.1,94.6] runBoot[79.6,94.4]
+selected new18: 49/54 CP[79.7,96.9] runBoot[83.3,96.3]

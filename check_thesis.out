@@ -1,0 +1,306 @@
+##### 1. LaTeX: placeholders, forbidden words, undefined references
+EXPECT: no HASH_ left; 'cap' only in the Results sentences about the 15% series;
+        'frozen'/'v2' only inside \includegraphics file names; no sec:v3, sec:validation
+./ch_design.tex:21:% CHECK (check_thesis.sh, section 7): the SQL file shows subscribers 1--6 only; confirm where UEs 7--10 get their SST.
+./ch_design.tex:51:% HASH_OAI and HASH_FLEXRIC must be replaced by the hashes of the commits made with check_thesis.sh (section 3).
+./ch_design.tex:66:% CHECK (check_thesis.sh, section 3): the 2048 -> 32768 change is not in the committed history; confirm it in src/xApp/db/sqlite3/sqlite3_wrapper.c.
+./ch_design.tex:126:% CHECK: open fig_data_split.pdf; it must not show a second model or supplementary runs.
+./ch_results.tex:63:% CHECK (check_thesis.sh, section 8): the fixed-cell batch may have recorded its conditions in batch_conditions.tsv; if so, add it to this paragraph.
+./ch_results.tex:66:% CHECK (check_thesis.sh, section 4): confirm from the failed .out files that all five were infrastructure failures (UE not attached, failed precondition, sudo timeout).
+./ch_results.tex:108:% CHECK (check_thesis.sh, section 6): confirm that the configured ranges and medians were computed over the 48 runs.
+./ch_results.tex:345:% CHECK (check_thesis.sh, section 5): recompute medians and 95th percentiles from results/D_timing/D_stages.csv.
+./ch_results.tex:354:% CHECK (check_thesis.sh, section 6): confirm the 3/3 classification in results/closedloop_3ue_20261125_18*_r?.out.
+./ch_design.tex:39:OAI 5G Core \cite{oai5gc} & AMF, SMF, UPF, NRF, UDM, UDR, AUSF (Docker) & v2.2.1\\
+./ch_design.tex:126:% CHECK: open fig_data_split.pdf; it must not show a second model or supplementary runs.
+./ch_results.tex:273:\includegraphics[width=0.8\linewidth]{figures/en/feature_importance_frozen.pdf}
+./ch_results.tex:474:  \item \emph{Development data.} The offline test set was used to diagnose errors and to draw the window-length curves, and the 18 new runs were reused for the window-length scoring. The host state was recorded only for the ten-UE runs, and the cap-free ten-UE series repeats the seeds of a registration made for a capped series.
+-- after compiling: grep -iE 'undefined|multiply defined' main.log
+
+##### 2. Abstract / Introduction / Conclusion still citing old facts
+EXPECT: nothing about cap, v2, frozen, 59 -> 65, or 'no resource limit' claims
+
+##### 3. Git: patches must be committed before the table cites them
+-- OAI (staged but uncommitted at the last check)
+M  openair2/E2AP/RAN_FUNCTION/CUSTOMIZED/ran_func_slice.c
+M  openair2/LAYER2/NR_MAC_gNB/gNB_scheduler_dlsch_default_policies.c
+A  openair2/LAYER2/NR_MAC_gNB/nr_slice_prb_ctrl.h
+?? log.txt
+ .../E2AP/RAN_FUNCTION/CUSTOMIZED/ran_func_slice.c  | 30 ++++++--
+ .../gNB_scheduler_dlsch_default_policies.c         | 44 ++++++++++++
+ openair2/LAYER2/NR_MAC_gNB/nr_slice_prb_ctrl.h     | 82 ++++++++++++++++++++++
+ 3 files changed, 152 insertions(+), 4 deletions(-)
+-- FlexRIC (xapp_slice_cap.c was untracked; 3 files modified)
+ M examples/xApp/c/monitor/xapp_gmrp_rate.c
+ M examples/xApp/c/slice/CMakeLists.txt
+ M src/xApp/db/sqlite3/sqlite3_wrapper.c
+?? examples/xApp/c/slice/xapp_slice_cap.c
+?? examples/xApp/c/slice/xapp_slice_cap.c.bak
+?? src/xApp/db/sqlite3/sqlite3_wrapper.c.bak10ue
+-- is the 2048 -> 32768 buffer change real?
+9:-  char buffer[2048] = {0};
+10:+  char buffer[32768] = {0};
+14:-    pos += to_sql_string_mac_ue(id, &ind_msg_mac->ue_stats[i], ind_msg_mac->tstamp, buffer + pos, 2048 - pos);
+15:+    pos += to_sql_string_mac_ue(id, &ind_msg_mac->ue_stats[i], ind_msg_mac->tstamp, buffer + pos, 32768 - pos);
+23:-  char buffer[2048] = {0};
+24:+  char buffer[32768] = {0};
+28:-    pos += to_sql_string_rlc_rb(id, &ind_msg_rlc->rb[i], ind_msg_rlc->tstamp, buffer + pos, 2048 - pos);
+29:+    pos += to_sql_string_rlc_rb(id, &ind_msg_rlc->rb[i], ind_msg_rlc->tstamp, buffer + pos, 32768 - pos);
+37:-  char buffer[2048] = {0};
+38:+  char buffer[32768] = {0};
+42:-    pos += to_sql_string_pdcp_rb(id, &ind_msg_pdcp->rb[i], ind_msg_pdcp->tstamp, buffer + pos, 2048 - pos);
+43:+    pos += to_sql_string_pdcp_rb(id, &ind_msg_pdcp->rb[i], ind_msg_pdcp->tstamp, buffer + pos, 32768 - pos);
+51:-      pos += to_sql_string_ue_slice_rb(id, ue_slice_conf, u, tstamp, buffer + pos, 2048 - pos);
+52:+      pos += to_sql_string_ue_slice_rb(id, ue_slice_conf, u, tstamp, buffer + pos, 32768 - pos);
+55:-    pos += to_sql_string_ue_slice_rb(id, ue_slice_conf, NULL, tstamp, buffer + pos, 2048 - pos);
+56:+    pos += to_sql_string_ue_slice_rb(id, ue_slice_conf, NULL, tstamp, buffer + pos, 32768 - pos);
+64:-  char buffer[2048] = {0};
+65:+  char buffer[32768] = {0};
+68:-    pos += to_sql_string_gtp_NGUT(id, &ind_msg_gtp->ngut[i], ind_msg_gtp->tstamp, buffer + pos, 2048 - pos);
+69:+    pos += to_sql_string_gtp_NGUT(id, &ind_msg_gtp->ngut[i], ind_msg_gtp->tstamp, buffer + pos, 32768 - pos);
+-- to commit (run by hand, then put the printed hashes into HASH_OAI / HASH_FLEXRIC):
+   git -C openairinterface5g commit -m 'closedloop-slice-v1: slice association and per-slice PRB budget' && git -C openairinterface5g log -1 --format=%h
+   git -C flexric add examples/xApp/c/slice/xapp_slice_cap.c examples/xApp/c/slice/CMakeLists.txt examples/xApp/c/monitor/xapp_gmrp_rate.c src/xApp/db/sqlite3/sqlite3_wrapper.c
+   git -C flexric commit -m 'thesis-xapp: slice control xApp, rate monitor, SQL buffer' && git -C flexric log -1 --format=%h
+
+##### 4. Ten-UE series (tab:cl10 and exclusions)
+EXPECT per file: embb 4/4 urllc 0/3 mmtc 3/3
+results/cl10_n10_nocap_s2000_20261125_2016.out embb 4/4 urllc 0/3 mmtc 3/3
+results/cl10_n10_nocap_s2003_20261125_1833.out embb 4/4 urllc 0/3 mmtc 3/3
+results/cl10_n10_nocap_s2004_20261125_2040.out embb 4/4 urllc 0/3 mmtc 3/3
+results/cl10_n10_nocap_s2005_20261125_2048.out embb 4/4 urllc 0/3 mmtc 3/3
+results/cl10_n10_nocap_s2006_20261125_2032.out embb 4/4 urllc 0/3 mmtc 3/3
+EXPECT: 'before' column 2,4,4,6,5 (total 21) - recomputed from the seed shuffle:
+2000 2
+2003 4
+2004 4
+2005 6
+2006 5
+EXPECT: 10 received association messages per run (dirs 201617 183334 204055 204855 203212 = seeds 2000 2003 2004 2005 2006)
+201617 10
+183334 10
+204055 10
+204855 10
+203212 10
+-- time of each association message (seed 2000) to get the real gap between messages
+20:19:47
+20:19:57
+20:20:06
+20:20:15
+20:20:24
+20:20:31
+20:20:40
+20:20:49
+20:20:58
+20:21:07
+-- reasons of the 5 failed attempts (must all be infrastructure failures)
+== results/cl10_n10_nocap_s2003_20261125_1824.out
+DIEU KIEN KHONG DAT
+...
+DIEU KIEN KHONG DAT
+== results/cl10_n10_nocap_s2003_20261125_1826.out
+DIEU KIEN KHONG DAT
+...
+DIEU KIEN KHONG DAT
+== results/cl10_n10_nocap_s2003_20261125_1828.out
+seed=2003 cls=mmtc urllc urllc embb mmtc urllc embb embb mmtc embb
+governor=performance chrome=0
+UE5 khong len, dung
+...
+seed=2003 cls=mmtc urllc urllc embb mmtc urllc embb embb mmtc embb
+governor=performance chrome=0
+UE5 khong len, dung
+== results/cl10_n10_nocap_s2004_20261125_2022.out
+sudo: timed out reading password
+sudo: a password is required
+...
+sudo: timed out reading password
+sudo: a password is required
+== results/cl10_n10_nocap_s2005_20261125_2027.out
+sudo: timed out reading password
+sudo: a password is required
+...
+sudo: timed out reading password
+sudo: a password is required
+-- the one abort (seed 2000): which step
+20:run/tools/cl10_perm.sh: line 23: 1828948 Aborted                    (core dumped) env "$@" ./xapp_slice_cap > /dev/null 2>&1
+-- per-seed summed eMBB throughput A (before) and D (after), Mbit/s
+cl10_n10_nocap_s2000_20261125_2016.out eMBB A=16.2 D=12.2
+cl10_n10_nocap_s2003_20261125_1833.out eMBB A=14.5 D=8.2
+cl10_n10_nocap_s2004_20261125_2040.out eMBB A=15.4 D=6.0
+cl10_n10_nocap_s2005_20261125_2048.out eMBB A=14.0 D=10.2
+cl10_n10_nocap_s2006_20261125_2032.out eMBB A=16.4 D=7.8
+-- mean per class (EXPECT embb 3.825/2.215, urllc 0.299/0.298, mmtc 0.030/0.030)
+embb n=20 A=3.825 D=2.215
+mmtc n=15 A=0.030 D=0.030
+urllc n=15 A=0.299 D=0.298
+-- seeds 2001/2002 in the cap-free series (EXPECT empty) and in the old series
+191:- 2026-11-10: cl10_perm hop le seed 2000,2003,2004,2005: 28/40 (eMBB 14/14, mMTC 14/14, URLLC 0/12, deu doan mMTC; tham so 300K/100B co dinh); 2001,2002,2006 loai (su
+192:- 2026-11-10: HIEU DINH cl10_perm: 5 lan hop le (2000,2003,2004,2005,2006): 7,7,7,7,9 /10 = 37/50; eMBB+mMTC 35/35, URLLC 2/15 (seed 2006 dung 2/3, nen URLLC khong sa
+215:2026-11-25: XAC NHAN run hong do sudo timeout (khong chay): cl10_n6_rep2_20261103_1721, cl10_perm_2001, cl10_perm_2002 (62 byte, noi dung 'sudo: timed out reading pas
+216:2026-11-25: XAC NHAN cl10_n10_rep1_20261103_1750 = 10/10 (hop le); nhan eMBB=1,URLLC=2,mMTC=3; perm_2000,2003-2006 co noi dung (chua doc); perm_2001/2002 loi sudo.
+
+##### 5. Timing table and loop time
+EXPECT medians 0.010 / 0.637 / 0.011 / 0.005 / 0.028 / total 0.697; p95 0.011 / 0.718 / 0.018 / 0.007 / 0.045 / 0.779
+parse_gnb_log,build_dataset,nap_mo_hinh,du_doan,sao_chep_db_khac,tong,seed,rep
+0.011279330006800592,0.6010350009892136,0.016742218984290957,0.010073293000459671,0.044935451936908066,0.6840652949176729,1000,0
+0.009384325006976724,0.625781342969276,0.01211158896330744,0.005998661043122411,0.04119745595380664,0.6944733739364892,1001,0
+54 rows
+                       50%       95%
+parse_gnb_log        0.010     0.011
+build_dataset        0.637     0.718
+nap_mo_hinh          0.011     0.018
+du_doan              0.005     0.007
+sao_chep_db_khac     0.028     0.045
+tong                 0.697     0.779
+seed              1008.500  1016.350
+rep                  1.000     2.000
+EXPECT label file written 9-19 s after traffic end (collect_end -> classify) and ~100 s to the end of the D measurement
+201617 labels_after=9s to_D_end=100s
+183334 labels_after=9s to_D_end=101s
+204055 labels_after=19s to_D_end=103s
+204855 labels_after=16s to_D_end=103s
+203212 labels_after=12s to_D_end=103s
+
+##### 6. Three-UE runs, tab:medians, direction figure
+EXPECT 3/3 classification in each repetition
+results/closedloop_3ue_20261125_1846_r1.out:--- C. thu DB (20 s) + phan loai 3 UE
+results/closedloop_3ue_20261125_1850_r2.out:--- C. thu DB (20 s) + phan loai 3 UE
+results/closedloop_3ue_20261125_1853_r3.out:--- C. thu DB (20 s) + phan loai 3 UE
+-- tab:medians: which runs does the script cover? (EXPECT 48 = 30 training + 18 offline test)
+# ------------------------------------------------------------------------------
+print("\n--- Part 2: Baselines & Ablation Studies ---")
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.svm import SVC
+from sklearn.neural_network import MLPClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier
+
+# Prepare train and test data for model fitting
+train_clean = train_raw[(train_raw.phase == "traffic") & (train_raw.label_agree.astype(str) != "False") & (train_raw.b_dt_ok.astype(str) == "True")].copy()
+y_train = train_clean["label_manifest"].astype(int)
+
+# 2.1 a) Rule-based classifier derived from train set only
+# Analyze training distributions of dl_bytes_per_s, ul_bytes_per_s, dl_mean_pkt_size, ul_mean_pkt_size
+train_clean["tot_bps"] = (train_clean["dl_bytes_per_s"].fillna(0) + train_clean["ul_bytes_per_s"].fillna(0))
+train_clean["tot_pkts"] = (train_clean["dl_pkt_per_s"].fillna(0) + train_clean["ul_pkt_per_s"].fillna(0))
+train_clean["mean_pkt"] = np.where(train_clean["tot_pkts"] > 0, train_clean["tot_bps"] / train_clean["tot_pkts"], 0.0)
+
+print("Training profile distributions for rule deduction:")
+for sst in [1, 2, 3]:
+    sub = train_clean[train_clean["label_manifest"] == sst]
+    print(f"SST {sst}: tot_kbps median={sub['tot_bps'].median()*8/1e3:.1f}, mean_pkt median={sub['mean_pkt'].median():.1f}")
+
+# Dedicated simple Rule Classifier
+class SimpleRuleClassifier:
+    def __init__(self, embb_kbps=2000.0, urllc_mean_pkt=220.0):
+        self.embb_kbps = embb_kbps
+docs/STATE_LOG.md:84:- 2026-10-31: A1 replay_nomani.py (manifest gia tu plan.tsv + ue_ready.txt): run 135457 khop 162/162, 0 cot lech; dang chay lai 18 run (results/replay_nomani_all.out). Chua lam: A2 cat cut (kiem look-ahead, nhat la t_end cua gnb.log)
+docs/STATE_LOG.md:89:- 2026-10-31: A3b-1 live_once.py: smoke test run 135457: 3/3 dung, du_phong=0, build 0.60s (results/live_once_135457.out). Day la smoke test, KHONG phai danh gia. Tiep: A3b-2 live_loop.py chay that tren run phu seed 951 (khong dua vao train/test)
+docs/window_sweep_run.txt:32:  build w=0.25 20261031_135457_multi3ue ok
+docs/window_sweep_run.txt:80:  build w=0.5 20261031_135457_multi3ue ok
+docs/window_sweep_run.txt:128:  build w=1.0 20261031_135457_multi3ue ok
+-- direction figure data (EXPECT dl 971 0.943, ul 1242 0.957, bidir 700 0.69)
+huong,so_hang,acc_hang
+dl,971,0.943
+ul,1242,0.957
+bidir,700,0.69
+
+##### 7. Subscriber database (Design, Slice Definition)
+EXPECT: UEs 1-10 with SST 1 1 2 2 3 3 1 1 2 3 and 5QI 9 9 7 7 8 8 9 9 7 8 - the last check showed only UEs 1-6
+001010000000001 sst 1 5qi ['9']
+001010000000002 sst 1 5qi ['9']
+001010000000003 sst 2 5qi ['7']
+001010000000004 sst 2 5qi ['7']
+001010000000005 sst 3 5qi ['8']
+001010000000006 sst 3 5qi ['8']
+6
+35:      absoluteFrequencySSB                                          = 621312;
+134:      # dl_UL_TransmissionPeriodicity
+136:      dl_UL_TransmissionPeriodicity                                 = 6;
+137:      nrofDownlinkSlots                                             = 7;
+139:      nrofUplinkSlots                                               = 2;
+
+##### 8. Fixed-cell test (5000-5023) and its host conditions
+EXPECT 72 units, 59 correct; URLLC 100/120 B 0/12, 250/300 B 12/12; one chua_du mMTC unit (seed 5019)
+72 59
+        sum  count
+y_true            
+1        24     24
+2        12     24
+3        23     24
+                   sum  count
+payload direction            
+100     bidir        0      3
+        dl           0      3
+120     bidir        0      3
+        dl           0      3
+250     bidir        3      3
+        dl           3      3
+300     bidir        3      3
+        dl           3      3
+    seed  y_true  pred_v1  n_win_v1  payload direction
+1   5000       2        3        61      100     bidir
+5   5001       2        3        61      100        dl
+14  5004       2        3        60      120     bidir
+16  5005       2        3        61      120        dl
+24  5008       2        3        61      100     bidir
+27  5009       2        3        61      100        dl
+37  5012       2        3        61      120     bidir
+41  5013       2        3        61      120        dl
+50  5016       2        3        61      100     bidir
+52  5017       2        3        60      100        dl
+58  5019       3  chua_du         1       88        ul
+60  5020       2        3        60      120     bidir
+63  5021       2        3        61      120        dl
+batch_conditions.tsv
+cond_10_seed5009.txt
+cond_11_seed5010.txt
+cond_12_seed5011.txt
+cond_13_seed5012.txt
+cond_14_seed5013.txt
+cond_15_seed5014.txt
+cond_16_seed5015.txt
+cond_17_seed5016.txt
+cond_18_seed5017.txt
+cond_19_seed5018.txt
+cond_1_seed5000.txt
+cond_20_seed5019.txt
+cond_21_seed5020.txt
+cond_22_seed5021.txt
+cond_23_seed5022.txt
+cond_24_seed5023.txt
+cond_2_seed5001.txt
+cond_3_seed5002.txt
+cond_4_seed5003.txt
+cond_5_seed5004.txt
+cond_6_seed5005.txt
+cond_7_seed5006.txt
+cond_8_seed5007.txt
+cond_9_seed5008.txt
+seed	thoi_diem	governor	chrome	memavail_kB	loadavg_1_5_15	ket_qua
+5000	2026-11-18T13:59:13+07:00	tat_ca_performance	0	8326188	1.49/1.37/1.20	OK
+5001	2026-11-18T14:02:31+07:00	tat_ca_performance	0	5964048	9.94/4.41/2.34	OK
+5002	2026-11-18T14:05:46+07:00	tat_ca_performance	0	6014516	5.70/4.29/2.63	OK
+5003	2026-11-18T14:09:04+07:00	tat_ca_performance	0	5946420	5.68/4.14/2.81	OK
+
+##### 9. Figures that may still carry old labels (v2, frozen, cap)
+== figures/en/fig_data_split.pdf
+strings: 'figures/en/fig_data_split.pdf': No such file
+== figures/en/confusion_matrix_online_v2.pdf
+== figures/en/feature_importance_frozen.pdf
+14:Impurity-based feature importance (frozen slice_clf_v1)
+== figures/en/fig_arch.pdf
+strings: 'figures/en/fig_arch.pdf': No such file
+== figures/en/fig_loop.pdf
+strings: 'figures/en/fig_loop.pdf': No such file
+== figures/en/fig_pipeline.pdf
+strings: 'figures/en/fig_pipeline.pdf': No such file
+(if pdftotext is missing, open the figures by eye)
+
+##### 10. Host memory (free -h showed 6.6 GiB swap in use at one moment)
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi        11Gi       840Mi       2.8Gi       6.6Gi       4.3Gi
+Swap:          8.0Gi       6.6Gi       1.4Gi
+
+##### log

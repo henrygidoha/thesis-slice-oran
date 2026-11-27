@@ -1,0 +1,14 @@
+cua so: 4749 (ky vong 4749)
+cot goi/s: ['d_txsdu_pkts', 'd_rxsdu_pkts', 'd_txpdu_retx_pkts', 'd_txpdu_pkts_pdcp', 'd_rxpdu_pkts_pdcp', 'dl_pkt_per_s', 'ul_pkt_per_s', 'dl_mean_pkt_size', 'ul_mean_pkt_size', 'meta_pkt_len']
+label_manifest
+1    13263.4
+2      763.2
+3      157.7
+Name: rate_kbps, dtype: float64
+cua so: 4749 (ky vong 4749)
+trung vi pkt_B theo cua so (ky vong 981/257/151):
+label_manifest
+1    981.0
+2    257.0
+3    151.0
+Name: pkt_B, dtype: float64

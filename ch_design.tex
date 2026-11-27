@@ -1,0 +1,181 @@
+\chapter{System Design and Implementation}
+\label{ch:design}\label{ch:impl}
+
+%==================================================================================================
+\section{Design Overview}
+The core assigns each UE to a slice at registration. The gNB exposes per-UE statistics through its E2 agent. A telemetry xApp stores them, a classifier derives the service class of each UE, and a control xApp associates the UE with the slice of its predicted class. The association is sent to the gNB through a thesis-specific slice service model. Figure~\ref{fig:arch} shows the architecture.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/en/fig_arch.pdf}
+\caption{Architecture of the system.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Registered Slice and Classifier Input}
+The near-RT RIC can obtain the S-NSSAI configured for a UE because, in the gNB build used here, E2SM-KPM style~4 reports can be filtered by S-NSSAI. A separate xApp records this registered slice for configuration checks. The registered slice does not describe how the UE behaves on the radio interface, so it is never an input of the classifier, which infers the scripted service class from radio telemetry alone. The closed-loop experiments deliberately emulate a mismatch by registering UEs in slices that do not correspond to their traffic (Section~\ref{sec:association}).
+
+%==================================================================================================
+\section{Slice Definition and Ground Truth}
+Three slices are configured in the subscriber database of the OAI core, with SST~1, 2 and 3 (SD \texttt{FFFFFF}) for eMBB, URLLC and mMTC, and default QoS flows with 5QI~9, 7 and 8. These are choices of the testbed and are not claimed to be the standardized values of the service classes. Each UE is subscribed to one slice. A UE is identified by an IMSI made of the prefix \texttt{00101} and a ten-digit index. In the ten-UE script the UEs with index 1 to 10 are registered with SST 1, 1, 2, 2, 3, 3, 1, 1, 2 and 3, and the traffic classes are assigned to the UEs independently of this table.
+% CHECK (check_thesis.sh, section 7): the SQL file shows subscribers 1--6 only; confirm where UEs 7--10 get their SST.
+
+The ground-truth class of a UE is the class of the traffic generated for it. In the data-collection runs the registered slice coincides with it, and the class was recorded from three sources: the experiment plan, the S-NSSAI reported through E2SM-KPM, and the 5QI of the PDU session in the SMF log. A run is accepted only if all UEs attach, the traffic ran, and the three sources agree for every UE. A run that fails for an infrastructure reason is kept in the batch log and repeated; the registration of each batch states whether the same seed is repeated or the next unused seed is taken. In the closed-loop experiments the registered slice and the traffic class are decoupled on purpose. Because the traffic is generated per class, the class is tied to the generator, a limitation discussed in Chapter~\ref{ch:results}.
+
+%==================================================================================================
+\section{Testbed and Software Environment}
+All experiments ran on one workstation (Intel Core i7-1260P with 12 cores and 16 threads, 15~GB of memory and 8~GB of swap) under Fedora~43. The 5G core runs in Docker containers. The gNB, the RIC, the xApps and the UEs run as host processes, and each UE runs in its own network namespace (\texttt{ue1} to \texttt{ue10}). A UE process needs about 330~MB. The toolchain is GCC 15.3, CMake 3.31, Python 3.14 and scikit-learn 1.9.0 (Table~\ref{tab:software}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Software components of the testbed.}
+\label{tab:software}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.2cm}|L|L|}
+\hline
+\textbf{Component} & \textbf{Role} & \textbf{Version or branch}\\
+\hline
+OAI 5G Core \cite{oai5gc} & AMF, SMF, UPF, NRF, UDM, UDR, AUSF (Docker) & v2.2.1\\
+\hline
+OAI gNB and UE \cite{oairan} & NR RAN with RF simulator and E2 agent & Branch \texttt{closedloop-slice-v1}, base commit \texttt{cfee4c20b4} (tag 2026.w43) and local commit \texttt{HASH\_OAI}\\
+\hline
+FlexRIC \cite{mosaic5gflexric} & Near-RT RIC, E2 agent library, xApp SDK & Branch \texttt{thesis-xapp}, base v3.0.0 (\texttt{18c3325}) and local commits \texttt{5c3aa732} and \texttt{HASH\_FLEXRIC}\\
+\hline
+Traffic generator \cite{iperf3} & Per-UE traffic & iperf 3.19.1\\
+\hline
+ML libraries \cite{pedregosa2011sklearn} & Training and evaluation & scikit-learn 1.9.0\\
+\hline
+\end{tabularx}
+\end{table}
+% HASH_OAI and HASH_FLEXRIC must be replaced by the hashes of the commits made with check_thesis.sh (section 3).
+
+\subsection{5G Core}
+The OAI core runs from a Docker Compose file, and its subscriber database is rebuilt from one SQL file, so every change is recorded there. The OAI core in this work does not deploy an NSSF, so the Allowed NSSAI follows from the AMF configuration and the subscription.
+
+\subsection{gNB, UEs and E2 Agent}
+The gNB runs in RF-simulator mode in band n78 with 30~kHz subcarrier spacing, 106 PRBs and the SSB at 3319.68~MHz. The radio link is emulated by the OAI RF simulator, which exchanges baseband samples through software sockets. The TDD pattern has a period of 5~ms with 7 downlink and 2 uplink slots. The UEs are instances of \texttt{nr-uesoftmodem}. The E2 agent uses E2AP version~2 and E2SM-KPM version~2.03 \cite{orane2smkpm}.
+
+Patches to the gNB implement the control path (Section~\ref{sec:association}). The handler of the slice service model accepts messages that add slices and associate a UE with a slice, and a new header holds the association table in a lock-free double buffer. The control path is a thesis-specific handler extension, not an implementation of standardized E2SM-RC \cite{orane2smrc}. The reporting function of the slice service model returns test data generated by FlexRIC and is not used. A scheduler extension tracks the PRBs used by each slice and can enforce a PRB budget per slice; in all closed-loop runs reported here the budget of every slice was the full 106 PRBs, so no resource limit applied.
+
+%==================================================================================================
+\section{Telemetry Acquisition}
+The telemetry xApp subscribes to the MAC, RLC, PDCP and GTP service models with a reporting period of 10~ms and writes each indication into SQLite, one table per service model. MAC and RLC records carry the C-RNTI of the UE, PDCP and GTP records carry its CU identifier. The two are matched through the gNB log, which records the creation of each UE context. A second xApp subscribes to E2SM-KPM style~4 once per SST (given by an environment variable, period 1~s) and records the registered slice.
+
+Only one xApp subscribes to the MAC, RLC and PDCP models at a time: two xApps that subscribed to the same models aborted in the FlexRIC library, and the cause was not established. The buffer that builds the SQL statements was enlarged from 2048 to 32768 bytes because the original size caused an assertion failure with more UEs.
+% CHECK (check_thesis.sh, section 3): the 2048 -> 32768 change is not in the committed history; confirm it in src/xApp/db/sqlite3/sqlite3_wrapper.c.
+
+%==================================================================================================
+\section{Traffic Scenarios}
+Each data-collection run attaches three UEs, while the closed-loop experiments use three or ten UEs. Constant-bit-rate UDP flows are generated with \texttt{iperf3} \cite{iperf3}. The classes differ in rate, packet size and direction. A batch script restarts the core, starts the RIC and the gNB, attaches the UEs, starts the traffic according to the plan of the seed, stops everything and archives databases and logs, one run takes about three minutes and ten seconds, of which 60~s are traffic. The following plan sets were used.
+\begin{itemize}
+  \item \emph{Early separated profile.} The rate ranges of the classes do not overlap. This set was used only in early exploration.
+  \item \emph{Overlapping profiles (training set).} Thirty runs with a fixed assignment of classes to UEs. Rate, payload and direction (downlink, uplink or bidirectional) are drawn from the seed. The rate ranges of neighbouring classes overlap, and so do the payloads of URLLC and mMTC (Table~\ref{tab:ranges}).
+  \item \emph{Permuted profiles (test sets).} The assignment of classes to UEs is permuted between runs, so that the position of a UE does not reveal its class. The offline test has 18 runs and the new-run test 18 further runs.
+  \item \emph{Cell design.} The payload experiment (30 runs) fixes the URLLC parameters by design cell instead of drawing them at random. The cell is chosen by the seed.
+  \item \emph{Fixed-cell test.} A further test of 24 runs (seeds 5000--5023, classes permuted) fixes the URLLC payload per cell (100, 120, 250 and 300~B, bidirectional or downlink, 300~kbit/s). The eMBB and mMTC profiles are drawn from the seed (eMBB downlink, mMTC uplink).
+\end{itemize}
+The closed-loop experiments use fixed parameters per class, given in Chapter~\ref{ch:results}.
+
+%==================================================================================================
+\section{Dataset Construction}
+\subsection{Windowing and Cleaning}
+Records are aggregated into windows of one second aligned to whole seconds. Cumulative counters are differenced between windows, and instantaneous values are summarized by mean or maximum. A negative difference, which occurs when a UE re-attaches, is treated as missing, and missing values are set to zero. A window is used for training only if it belongs to the traffic phase, the class of the plan agrees with the S-NSSAI of the KPM subscription, and the timing of the E2 reports was valid (flag \texttt{b\_dt\_ok}). Each sample carries its run, UE and label.
+
+\subsection{Features}
+The classifier uses 33 features per window (Table~\ref{tab:features}). They are computed from the same indications in training and in deployment with the same code. Identifiers and absolute timestamps are excluded because they would let a model recognize a run instead of the behaviour of a UE. Thirteen burstiness features were evaluated in an exploratory analysis and are not used.
+
+\begin{table}[H]
+  \centering
+  \caption{Features of the classifier (33 per window).}
+  \label{tab:features}
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabularx}{\linewidth}{|l|X|r|}
+    \hline
+    \textbf{Group} & \textbf{Features} & \textbf{Count} \\
+    \hline
+    MAC  & Increments of aggregate TBS, SDUs, PRBs and first-round HARQ
+           transmissions (DL and UL); mean PHR; mean and maximum BSR;
+           mean and maximum current DL TBS; mean scheduled DL RBs & 14 \\
+    \hline
+    RLC  & Increments of SDU and PDU bytes and packets, PDU
+           retransmissions; mean and maximum transmit-buffer
+           occupancy & 9 \\
+    \hline
+    PDCP & Increments of transmitted and received PDU bytes and
+           packets & 4 \\
+    \hline
+    Rates & DL and UL bytes per second, packets per second and mean
+            packet size & 6 \\
+    \hline
+    \multicolumn{2}{|l|}{\textbf{Total}} & \textbf{33} \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\subsection{Train and Test Separation}
+Data are split by run, so that all windows of a run belong to one set. The training set has 30 runs (90 units) and the offline test has 18 permuted runs (54 units). No hyperparameter was tuned, and the model file was fixed (its SHA-256 hash recorded) before the new-run test. Figure~\ref{fig:split} shows which data set serves which purpose.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/en/fig_data_split.pdf}
+\caption{Data sets and models.}
+\label{fig:split}
+\end{figure}
+% CHECK: open fig_data_split.pdf; it must not show a second model or supplementary runs.
+The classifier is trained on the 30 original runs only. All other data sets are used for testing or diagnosis.
+
+%==================================================================================================
+\section{Classification Pipeline and Training}
+\label{sec:pipeline}
+The pipeline has three stages (Figure~\ref{fig:pipeline}). First, the 33 features of each window are computed. Second, a window takes part in the decision only if the total rate of the UE exceeds 5~kbit/s, which removes windows without traffic. Third, a Random Forest with 150 trees classifies each retained window into $\mathcal{K}=\{\text{eMBB},\text{URLLC},\text{mMTC}\}$, and the label of the UE is the majority vote over its first ten retained windows, in time order. When three to nine such windows exist, all are used. Ties go to the lowest numeric label (eMBB before URLLC before mMTC). A UE with fewer than three retained windows receives no label and counts as wrong in all evaluations. The vote suppresses isolated window errors at the cost of a delay of several seconds.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/en/fig_pipeline.pdf}
+\caption{Classification pipeline.} \label{fig:pipeline}
+\end{figure}
+Each one-second window passes the 5~kbit/s rate gate, a Random Forest classifies it, and a majority vote over at most ten windows gives the label of the UE.
+
+The training script fits \texttt{RandomForestClassifier(n\_estimators=150, n\_jobs=-1, random\_state=0)} on the 33 features of the 30 training runs, using rows of the traffic phase whose label agrees with the registered slice and whose timing is valid (4749 windows), and saves it with \texttt{joblib}. All other parameters are library defaults, missing values are replaced by 0.0, and the model file lists the 33 feature names in fixed order. No hyperparameter search was run. The Random Forest was fixed before comparing it with a threshold rule on rate and packet size, $k$-nearest neighbours, an RBF support vector machine, a small multilayer perceptron and logistic regression. All were trained on the same data and scored with the same rule (Section~\ref{sec:offline-eval}). A model card records the SHA-256 hash of the model file, the library version, the feature list and the training runs.
+
+%==================================================================================================
+\section{Online Decision Path and Slice Association}
+\label{sec:decision-path}\label{sec:impl-decision-path}
+\subsection{Decision Path}
+The classifier does not run inside the xApp. A companion Python process copies the SQLite database written by the telemetry xApp, reads the gNB log to match the C-RNTI with the CU UE identifier, builds the features with the code of the offline pipeline, loads the trained model, applies the gate and the vote of Section~\ref{sec:pipeline}, and prints one label per UE. A Python xApp built with the FlexRIC SDK was tested but terminated with assertion failures when it shared subscriptions with a second xApp, so it is not part of the evaluated system. The decision uses data recorded over a collection period (20~s in the closed-loop experiments) and is therefore not within the near-RT time scale of 10~ms to 1~s \cite{oranarch}. Its time is measured by stage in Chapter~\ref{ch:results}.
+
+\subsection{Slice Association}
+\label{sec:association}
+After the collection period the companion process labels each UE. A C xApp then sends to the gNB, through the thesis-specific slice service model, one message that associates a UE, identified by its C-RNTI, with the slice of its predicted class (SST~1, 2 or 3 for eMBB, URLLC or mMTC). The gNB keeps the association table in a lock-free snapshot and looks up the association before falling back to the SST of the core. The association is the only action of the control loop. Each message is sent by a new run of the xApp, which reads the slice and the C-RNTI from environment variables, and the script waits 2~s after each message. Figure~\ref{fig:loop} shows one round of the loop.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/en/fig_loop.pdf}
+\caption{One round of the closed loop} \label{fig:loop}
+\end{figure}
+E2 indications are stored in the SQLite database, the classifier labels each UE, and the control xApp sends the slice association through E2 to update the association table in the gNB.
+
+The closed-loop script has three sequential steps: collection of telemetry for 20~s; classification; and association of each UE by predicted class. In the ten-UE script the throughput of each flow is also measured for 8~s before the classification and again after the association (Section~\ref{sec:thr}). In the experiments the UEs are first registered in slices that do not match their traffic (Section~\ref{sec:design-mismatch}), so a correct run ends with every UE associated with the slice of its traffic class.
+
+\subsection{Emulated Mismatch}
+\label{sec:design-mismatch}
+Because the OAI core assigns slices by subscription, the testbed creates a mismatch by registering a UE with an SST that differs from the class of the traffic it later generates. For example, in the three-UE experiment the traffic of eMBB, URLLC and mMTC is carried by UE1, UE2 and UE3, which are registered with SST~3, 1 and 2. The registered slice is then a reference for the check and never a classifier input. In the permuted ten-UE runs some UEs coincidentally start in the slice of their own class; this does not affect the labels, but a UE whose traffic is misclassified can be moved out of its correct slice (Section~\ref{sec:closed-loop}).
+
+%==================================================================================================
+\section{Evaluation Methodology}
+\label{sec:evalmethod}
+The evaluation has five parts.
+\begin{enumerate}
+  \item \textbf{Offline classification.} Accuracy per UE unit, per-class precision, recall and F1, confusion matrices, baselines, feature ablations and accuracy against the number of windows, on the 18 permuted test runs.
+  \item \textbf{New-run classification.} The same metrics on 18 runs collected after model fitting, scored through the decision path of Section~\ref{sec:decision-path} without controlling the network.
+  \item \textbf{Controlled experiments on errors.} A window-length sweep (0.25, 0.5 and 1.0~s), a payload and direction sweep for URLLC (30 runs) and a test of 24 runs with the URLLC payload fixed per cell.
+  \item \textbf{Decision time.} Replay of stored databases, timing each stage of the decision script.
+  \item \textbf{Slice association check.} In closed-loop runs with three and ten UEs, whether each UE is associated with the slice of its predicted class, and whether this equals the slice of its traffic class. The throughput of each flow before and after the association in the ten-UE runs is reported descriptively.
+\end{enumerate}
+Because the three UEs of a run share one cell and one seed, the run is the independent unit. Where a bootstrap over runs is given, it is the primary interval. Exact Clopper--Pearson intervals \cite{clopper1934} and McNemar tests \cite{mcnemar1947} treat units as independent and are shown as approximate. Repeated scenarios are reported individually and not pooled. The new-run test and the fixed-cell test were registered before they were run, with the model and code identified by SHA-256 hashes, the seeds, the decision rule and the exclusion rule, which allows excluding a run only for an infrastructure failure. The ten-UE experiment was registered for an earlier series in which the slices were limited to 15\% of the PRBs; the reported series repeats the valid seeds of that series without the limit. Analyses made after errors were seen are labelled post hoc.
+
+% %==================================================================================================
+% \section{Code and Data Availability}
+% The scripts of the experiments, the feature code, the models, the registrations and the output files cited in Chapter~\ref{ch:results} are available from the author on request. The patches to the OAI gNB and to FlexRIC are in the branches \texttt{closedloop-slice-v1} and \texttt{thesis-xapp}. The SHA-256 hashes of the model file and evaluation scripts are listed in Appendix~\ref{app:hashes}. Raw runs cannot be redistributed in full.

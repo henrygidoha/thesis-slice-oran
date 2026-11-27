@@ -1,0 +1,30 @@
+SST 3: tot_kbps median=157.7, mean_pkt median=151.0
+repeat 1/5 done
+repeat 2/5 done
+repeat 3/5 done
+repeat 4/5 done
+repeat 5/5 done
+
+PART A  unit accuracy over 5 repeated CV (90 units each)
+model                  mean     sd       mean diff to RF (sd)
+k-NN (k=5)             0.904    0.010    +0.011 (0.025)
+SVM (RBF)              0.916    0.022    +0.022 (0.018)
+MLP (64, 32)           0.896    0.036    +0.002 (0.032)
+Logistic regression    0.858    0.014    -0.036 (0.009)
+Random Forest (150)    0.893    0.020    +0.000 (0.000)
+Gradient Boosting      0.924    0.005    +0.031 (0.021)
+HistGradientBoosting   0.900    0.018    +0.007 (0.030)
+XGBoost                0.909    0.012    +0.016 (0.030)
+
+PART B  inference cost per window and saved model size (trained on all 30 runs)
+model                  us/window      size (MB) 
+k-NN (k=5)             6.9            1.29      
+SVM (RBF)              36.0           0.34      
+MLP (64, 32)           0.6            0.15      
+Logistic regression    0.2            0.00      
+Random Forest (150)    31.3           0.59      
+Gradient Boosting      1.4            0.38      
+HistGradientBoosting   4.0            0.65      
+XGBoost                1.5            0.27      
+
+Python/scikit-learn timings; only the ordering is meaningful. Not the C export (0.66 us).

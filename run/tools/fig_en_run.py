@@ -15,7 +15,7 @@ RAW={"Luật ngưỡng":"Threshold rule","MLP nhỏ":"Small MLP (64, 32 units)",
  "Chỉ đặc trưng kích thước gói":"Packet size only (2 features)","Chỉ kích thước gói":"Packet size only (2 features)",
  "Chỉ đặc trưng tốc độ":"Rate only (4 features)","Chỉ tốc độ":"Rate only (4 features)",
  "Bỏ nhóm HARQ":"Without HARQ group","Bỏ nhóm PRB":"Without PRB/TBS group","Bỏ nhóm BSR":"Without BSR/PHR group",
- "Bỏ nhóm RLC":"Without RLC group","Bỏ nhóm PDCP":"Without PDCP group","Cơ sở":"Baseline (no cap)"}
+ "Bỏ nhóm RLC":"Without RLC group","Bỏ nhóm PDCP":"Without PDCP group","Cơ sở":"Baseline"}
 P=sorted(((norm(k),v) for k,v in RAW.items()),key=lambda kv:-len(kv[0]))
 LEFT=set(); VN=re.compile("[À-ÖØ-öø-ỹ]")
 def tr(s):

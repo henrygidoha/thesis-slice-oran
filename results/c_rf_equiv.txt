@@ -16,3 +16,4 @@ File: run/tools/export_rf_c.py, run/tools/test_equiv.py,
       run/tools/rf_c/{rf_model.h,rf_predict.h,rf_predict.c,test_equiv.c,feat.bin,py_label.bin,py_prob.bin,rows_meta.csv,test_equiv}
 Tai lap: cd run/tools && python3 export_rf_c.py && python3 test_equiv.py &&
          gcc -O2 -o rf_c/test_equiv rf_c/rf_predict.c rf_c/test_equiv.c && ./rf_c/test_equiv rf_c
+Model name:                              12th Gen Intel(R) Core(TM) i7-1260P

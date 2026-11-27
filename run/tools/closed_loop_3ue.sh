@@ -17,8 +17,6 @@ show(){ for n in 1 2 3; do echo -n "  ue$n: "; grep receiver $D/t$n.txt | cut -c
 for n in 1 2 3; do sudo ip netns exec ue$n ping -c 2 -W 2 -I oaitun_ue1 $EXT >/dev/null 2>&1 || { echo "ue$n khong ping duoc, dung"; exit 1; }; done
 send CAP1=100 CAP2=100 CAP3=100
 PH=A; echo "--- A. baseline (khong cap)"; meas 8; show
-PH=B; echo "--- B. doi chung: cap slice1=$FLOOR% CHUA ASSOC"; send CAP1=$FLOOR CAP2=100 CAP3=100; meas 8; show
-send CAP1=100 CAP2=100 CAP3=100
 echo "--- C. thu DB ($DUR s) + phan loai 3 UE"
 ( cd $MON && timeout -s INT $((DUR+12)) ./xapp_gmrp_rate -d "$D/" -n gmrp.db > $D/gmrp.txt 2>&1 ) & XP=$!
 sleep 6; PH=C; meas $DUR; pkill -INT -f "[x]app_gmrp_rate"; wait $XP 2>/dev/null
@@ -29,10 +27,10 @@ import pandas as pd
 d=pd.read_csv("/tmp/cls_gmrp.db/dataset_cls.csv")
 for c,g in d.groupby("cu_ue_id"): print(int(c), int(g.rnti_dec.dropna().mode().iloc[0]))
 PY
-echo "--- D. ASSOC theo nhan + cap slice1=$FLOOR%"
+echo "--- D. ASSOC theo nhan (khong cap)"
 echo "$OUT" | awk '$1 ~ /^[0-9]+$/ && $3 ~ /^[123]$/ {print $1, $3}' | while read cu lab; do
   r=$(awk -v c=$cu '$1==c{print $2}' $D/rnti.txt); [ -n "$r" ] || continue
-  echo "  cu_ue_id=$cu nhan=$lab rnti=$r"; send CAP1=$FLOOR CAP2=100 CAP3=100 ASSOC_RNTI=$r ASSOC_SLICE=$lab
+  echo "  cu_ue_id=$cu nhan=$lab rnti=$r"; send CAP1=100 CAP2=100 CAP3=100 ASSOC_RNTI=$r ASSOC_SLICE=$lab
 done
 grep CLOSEDLOOP-SLICE $GNB | grep ASSOC | tail -3 | cut -c1-140
 PH=D; meas 8; show

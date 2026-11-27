@@ -1,0 +1,16 @@
+pack keys of v1: ['model', 'cols', 'fill', 'train', 'sklearn'] | n cols: 33
+runs 30 | training windows 4749 (EXPECT 30 runs, 4749 windows)
+saved /home/henry/thesis_final_one/models/slice_clf_gb.joblib
+sha256 ba9c1772a940759395e1018b4b06fa6e52b163cdfd0231114e210de50d420b95
+
+ten largest importances:
+0.666 dl_mean_pkt_size
+0.1 phr_mean
+0.052 ul_mean_pkt_size
+0.033 d_rxpdu_bytes_rlc
+0.031 d_rxpdu_bytes_pdcp
+0.027 d_ul_aggr_tbs
+0.017 d_ul_aggr_sdus
+0.013 d_ul_aggr_prb
+0.008 d_dl_harq_round0
+0.007 d_txpdu_bytes_pdcp

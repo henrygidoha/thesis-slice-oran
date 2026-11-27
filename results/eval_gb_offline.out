@@ -1,0 +1,11 @@
+run: 18 don vi: 54 cua so: 2913 (ky vong 18 / 54 / 2913)
+RF: 48/54
+GB: 50/54
+McNemar b(RF dung,GB sai)= 1 c= 3 p= 0.625
+GB confusion (hang=that, cot=doan; 0=khong nhan):
+col_0            1   2   3
+label_manifest            
+1               17   1   0
+2                0  17   1
+3                0   2  16
+GB sai: [('20261031_141710_multi3ue_1', 2, 3), ('20261031_142952_multi3ue_2', 3, 2), ('20261031_144543_multi3ue_1', 1, 2), ('20261031_144854_multi3ue_2', 3, 2)]

@@ -1,0 +1,477 @@
+\chapter{Experimental Results and Discussion}
+\label{ch:results}
+%==================================================================================================
+\section{Experimental Setup}
+\label{sec:setup}
+\subsection{Experiments and Tools}
+Table~\ref{tab:setup} lists the experiments and Table~\ref{tab:tools} the tools that produced the reported numbers.
+
+{\footnotesize\setstretch{1.0}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{3cm}|L|c|L|}
+\caption{Experiments.}\label{tab:setup}\\
+\hline
+\textbf{Experiment} & \textbf{Runs} & \textbf{UEs} & \textbf{Purpose}\\
+\hline
+\endfirsthead
+\caption[]{Experiments (continued).}\\
+\hline
+\textbf{Experiment} & \textbf{Runs} & \textbf{UEs} & \textbf{Purpose}\\
+\hline
+\endhead
+Training set & 30 runs, fixed assignment of classes to UEs, overlapping profiles & 3 & fit the classifier\\
+\hline
+Offline test & 18 runs, classes permuted over the UEs & 3 & held-out accuracy\\
+\hline
+New-run test (pre-registered) & 18 new permuted runs (seeds 1000--1017), replayed through the decision path & 3 & accuracy on new data\\
+\hline
+Window-length sweep & data sets rebuilt with 0.25, 0.5 and 1.0~s windows (30 training and 18 permuted runs); two pre-specified configurations scored on the 18 new runs & 3 & observation time needed for a decision\\
+\hline
+URLLC payload and direction & 30 new runs (seeds 3000--3029): payload 100, 200, 300~B $\times$ bidirectional, downlink, 5 runs per cell & 3 & dependence of the URLLC decision on payload and direction\\
+\hline
+Fixed-cell test (pre-registered) & 24 new permuted runs (seeds 5000--5023), URLLC payload 100, 120, 250 and 300~B $\times$ bidirectional, downlink, 3 runs per cell & 3 & URLLC payload range covered by the training set\\
+\hline
+Closed loop, three UEs & 3 repetitions & 3 & association by predicted class\\
+\hline
+Closed loop, ten UEs permuted & 5 runs (seeds 2000, 2003--2006) without slice limit & 10 & association at larger scale, independent of UE position\\
+\hline
+Decision-path timing & 18 stored databases, replayed 3 times & -- & where the decision time is spent\\
+\hline
+\end{xltabular}}
+
+\begin{table}[!htbp]
+\centering
+\caption{Tools and measurement intervals.}
+\label{tab:tools}
+\small
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{3.8cm}|L|}
+\hline
+\textbf{Quantity} & \textbf{Tool} & \textbf{Interval}\\
+\hline
+Radio telemetry & FlexRIC xApp over E2 (MAC, RLC, PDCP, GTP) & reports every 10~ms, windows of 1~s\\
+\hline
+Classification & Random Forest, scikit-learn \cite{pedregosa2011sklearn} & per UE, from the windows of the run\\
+\hline
+Slice association & C control xApp and gNB association table & one message per UE after the collection period\\
+\hline
+Throughput & \texttt{iperf3} receiver reports & 8~s before and after the association (ten-UE runs)\\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Host Conditions}
+All experiments ran on one workstation (Intel Core i7-1260P, 12 cores, 16 threads, 15~GB of memory) under Fedora~43. A UE process needs about 330~MB. Host load affects the regularity of E2 reports: in one preliminary run with the \texttt{powersave} governor, in which a browser was suspected to be open, only 108 of 165 one-second windows had regularly spaced reports; after switching to the \texttt{performance} governor and closing the browser, three runs gave 162 of 162, 162 of 165 and 153 of 162. The evaluations were therefore prepared with the \texttt{performance} governor. For the five ten-UE runs the script stops unless the governor is \texttt{performance} and no browser is running, and it recorded the available memory after the ten UEs had attached: 2.2--2.7~GB. These conditions were not recorded for the 18 new runs and the payload experiment.
+% CHECK (check_thesis.sh, section 8): the fixed-cell batch may have recorded its conditions in batch_conditions.tsv; if so, add it to this paragraph.
+
+Invocations that produced no result table were excluded under the pre-registered exclusion rule, which allows excluding a run only for an infrastructure failure, and were repeated with the same seed: in the ten-UE series seed 2003 three times and seeds 2004 and 2005 once each.
+% CHECK (check_thesis.sh, section 4): confirm from the failed .out files that all five were infrastructure failures (UE not attached, failed precondition, sudo timeout).
+Seeds 2001 and 2002 are absent from the ten-UE series: in an earlier series of the same experiment both failed at the start with a timeout of the \texttt{sudo} authentication, before any UE was started, and they were not repeated. The hash of the model file was checked after the runs and was unchanged.
+
+%==================================================================================================
+\section{Dataset Characteristics}
+\label{sec:dataset}
+The training set contains 4749 one-second traffic windows from 30 runs (90 UE units), 1583 per class. The offline test set contains 2913 windows (971 per class) from 54 units. Table~\ref{tab:direction} gives the units by flow direction and Table~\ref{tab:medians} the generator ranges and measured medians. Over the 48 runs of the training and offline test sets, configured rates range from 457 to 19\,964~kbit/s for eMBB, 50 to 1433~kbit/s for URLLC and 2 to 294~kbit/s for mMTC, with payloads of 500--1400, 68--395 and 21--200 bytes. The ranges of URLLC and mMTC overlap in rate and packet size, whereas eMBB is separated (Figure~\ref{fig:scatter}).
+
+\begin{table}[!htbpt]
+\centering
+\caption{Number of UE units by direction of the flow.}
+\label{tab:direction}
+\small
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{4}{c}{Training (30 runs)} & \multicolumn{4}{c}{Test (18 runs)}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Direction & eMBB & URLLC & mMTC & Total & eMBB & URLLC & mMTC & Total\\
+\midrule
+Bidirectional & 6 & 11 & 6 & 23 & 2 & 8 & 3 & 13\\
+Downlink & 20 & 11 & 6 & 37 & 10 & 7 & 1 & 18\\
+Uplink & 4 & 8 & 18 & 30 & 6 & 3 & 14 & 23\\
+Total & 30 & 30 & 30 & 90 & 18 & 18 & 18 & 54\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbpt]
+\centering
+\caption{Configured generator ranges (min--max and median) over the 48 runs of the training and offline test sets, and measured medians over the training windows (total rate is downlink plus uplink; packet size is total bytes per total packets).}
+\label{tab:medians}\label{tab:ranges}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Class & Configured rate (kbit/s) & Configured payload (B) & Measured rate (kbit/s) & Measured pkt size (B)\\
+\midrule
+eMBB & 457--19\,964 (10\,104) & 500--1400 (1033) & 13\,263 & 981\\
+URLLC & 50--1433 (609) & 68--395 (217) & 763 & 257\\
+mMTC & 2--294 (77.5) & 21--200 (91.5) & 158 & 151\\
+\bottomrule
+\end{tabular}
+\end{table}
+% CHECK (check_thesis.sh, section 6): confirm that the configured ranges and medians were computed over the 48 runs.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/en/hinh_4_1_phan_bo_traffic.pdf}
+\caption{Mean packet size and total rate of the one-second windows of the training and test runs (one point per window).}
+\label{fig:scatter}
+\end{figure}
+
+An earlier data set with separated rate ranges showed the effect of the overlap: a classifier using only the total rate reached 97.8\% per-window accuracy (five-fold cross-validation by run), with errors between eMBB and URLLC. This figure is not comparable to the unit accuracies below because the data set, the level of evaluation and the features differ.
+
+%==================================================================================================
+\section{Offline Classification Results}
+\label{sec:offline-eval}
+\subsection{Overall and Per-Class Results}
+The classifier labelled 48 of the 54 units of the 18 permuted test runs correctly (88.9\%, 95\% interval 77.4--95.8\%; macro-F1 0.889). eMBB and mMTC were never confused with each other (Table~\ref{tab:offcm}, Figure~\ref{fig:cmoff}); all six errors involve URLLC.
+
+\begin{table}[!htbpt]
+\centering
+\caption{Offline test, 18 permuted runs: confusion matrix (rows true, columns predicted) and scores.}
+\label{tab:offcm}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+ & eMBB & URLLC & mMTC & Precision & Recall (95\% CI) & F1\\
+\midrule
+eMBB  & 17 & 1  & 0  & 0.895 & 0.944 (0.727--0.999) & 0.919\\
+URLLC & 2  & 15 & 1  & 0.833 & 0.833 (0.586--0.964) & 0.833\\
+mMTC  & 0  & 2  & 16 & 0.941 & 0.889 (0.653--0.986) & 0.914\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/en/confusion_matrix_perm18.pdf}
+\caption{Confusion matrix of the classifier on the 18 permuted test runs (54 units).}
+\label{fig:cmoff}
+\end{figure}
+
+\subsection{Errors Persist Within a Unit}
+Table~\ref{tab:errors} lists the six misclassified units, one in each of six runs. At the level of windows (Figure~\ref{fig:cmwin}), a misclassified unit is misclassified in nearly all of its windows, so the errors belong to the UE and not to individual windows. Accordingly, accuracy does not change when more windows are used (Section~\ref{sec:windows}). The two URLLC units labelled eMBB have a high rate (about 1.4~Mbit/s) and the smallest payloads of the test set (68 and 74~B), below the smallest URLLC payload of the training set (75~B). The two mMTC units labelled URLLC have rates of 162 and 166~kbit/s, above the typical mMTC rate of the training data.
+
+\begin{table}[!htbpt]
+\centering
+\caption{The six misclassified units of the offline test (configured parameters of the flow).}
+\label{tab:errors}
+\small
+\begin{tabular}{llllrr}
+\toprule
+Run & True & Predicted & Direction & Rate (kbit/s) & Payload (B)\\
+\midrule
+R7  & URLLC & eMBB  & bidirectional & 1389 & 68\\
+R9  & URLLC & mMTC  & bidirectional & 274  & 106\\
+R12 & mMTC  & URLLC & bidirectional & 166  & 153\\
+R14 & URLLC & eMBB  & bidirectional & 1347 & 74\\
+R17 & eMBB  & URLLC & uplink        & 3455 & 609\\
+R18 & mMTC  & URLLC & downlink      & 162  & 178\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/en/hinh_4_4_nham_lan.pdf}
+\caption{Confusion matrices at the level of windows on the 18 permuted test runs (2913 windows): all windows (left) and windows of units with an uplink flow (right).}
+\label{fig:cmwin}
+\end{figure}
+
+\subsection{Errors by Direction (Exploratory)}
+At the level of units, 17 of 18 units with a downlink flow, 22 of 23 with an uplink flow and 9 of 13 with a bidirectional flow were labelled correctly. Figure~\ref{fig:direction} gives the same breakdown at the level of windows (971, 1242 and 700 windows, accuracy 0.943, 0.957 and 0.690). Bidirectional units are mostly URLLC (8 of 13), so direction and class are confounded and the pattern is described without a causal claim.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\linewidth]{figures/en/hinh_4_5_theo_huong.pdf}
+\caption{Window-level accuracy by direction of the flow on the 18 permuted test runs (exploratory).}
+\label{fig:direction}
+\end{figure}
+
+\subsection{Baselines and Feature Ablations}
+Table~\ref{tab:baselines} compares the Random Forest with a threshold rule, four other classifiers and nine feature ablations, all trained on the same 30 runs and scored with the same decision rule. Apart from the threshold rule, every configuration is within two units of the Random Forest, and every exact McNemar test gives $p\ge 0.146$ \cite{mcnemar1947}. With 54 units the tests have low power, so the results indicate that the choice of classifier and feature group is not critical on this data set, without establishing that the models are equivalent.
+
+\begin{table}[!htbpt]
+\centering
+\caption{Unit accuracy on the 54 permuted test units (95\% Clopper--Pearson interval; exact McNemar $p$-value against the Random Forest).}
+\label{tab:baselines}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Configuration & Features & Correct & 95\% CI (\%) & $p$\\
+\midrule
+Random Forest                        & 33 & 48/54 & 77.4--95.8 & --\\
+Threshold rule                       &  4 & 42/54 & 64.4--88.0 & 0.146\\
+$k$-NN ($k=5$)                       & 33 & 47/54 & 75.1--94.6 & 1.000\\
+SVM (RBF kernel)                     & 33 & 48/54 & 77.4--95.8 & 1.000\\
+MLP (64, 32 units)                   & 33 & 47/54 & 75.1--94.6 & 1.000\\
+Logistic regression (L2)             & 33 & 47/54 & 75.1--94.6 & 1.000\\
+Direction-specific features removed  &  5 & 48/54 & 77.4--95.8 & 1.000\\
+Direction-agnostic aggregates only   &  8 & 47/54 & 75.1--94.6 & 1.000\\
+Packet size only                     &  2 & 46/54 & 72.9--93.4 & 0.727\\
+Rate only                            &  4 & 46/54 & 72.9--93.4 & 0.625\\
+Without HARQ group                   & 31 & 48/54 & 77.4--95.8 & 1.000\\
+Without PRB/TBS group                & 26 & 48/54 & 77.4--95.8 & 1.000\\
+Without BSR/PHR group                & 30 & 47/54 & 75.1--94.6 & 1.000\\
+Without RLC group                    & 24 & 47/54 & 75.1--94.6 & 1.000\\
+Without PDCP and rate features       & 23 & 46/54 & 72.9--93.4 & 0.500\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/en/baseline_ablation.pdf}
+\caption{Unit accuracy of the baselines and feature ablations with 95\% intervals; the dashed line is the accuracy of the Random Forest.}
+\label{fig:baselines}
+\end{figure}
+
+\subsection{Number of Windows}
+\label{sec:windows}
+Using the first $k$ windows of each unit, accuracy was 45/54 for $k=1$, 50/54 for $k=2$ and 48/54 for every $k$ from 3 to 10 (Figure~\ref{fig:windows}). The decision path requires at least three windows, and the closed-loop experiments collect 20~s of traffic.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/en/accuracy_vs_windows.pdf}
+\caption{Unit accuracy as a function of the number $k$ of observed windows (95\% intervals).}
+\label{fig:windows}
+\end{figure}
+
+\subsubsection*{Shorter windows}
+\label{sec:windows-sweep}
+To test whether a shorter observation time suffices, the data sets were rebuilt with windows of 0.25 and 0.5~s and a Random Forest with the same settings was retrained for each window length. With 1.0~s windows this procedure reproduces the classifier (45, 48 and 48 of 54 units for $k=1$, 3 and 10). Table~\ref{tab:sweep} and Figure~\ref{fig:sweep} give the accuracy as a function of the observation time $T=k\,w$.
+
+\begin{table}[!htbpt]
+\centering
+\caption{Correct units out of 54 on the 18 permuted runs by observation time $T=k\,w$ (-- : not a multiple of the window).}
+\label{tab:sweep}
+\small
+\begin{tabular}{lccc}
+\toprule
+$T$ (s) & $w=0.25$~s & $w=0.5$~s & $w=1.0$~s\\
+\midrule
+0.25 & 38 & -- & --\\
+0.5  & 44 & 41 & --\\
+0.75 & 47 & -- & --\\
+1.0  & 47 & 48 & 45\\
+2.0  & 47 & 47 & 50\\
+3.0  & 48 & 47 & 48\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/en/window_sweep.pdf}
+\caption{Unit accuracy on the 18 permuted runs as a function of the observation time for three window lengths. The dotted line marks the upper bound of the near-RT time scale.}
+\label{fig:sweep}
+\end{figure}
+
+With short windows, accuracy reaches 47 or 48 of 54 at $T=0.75$ to $1.0$~s, within one unit of the result with three 1-s windows. Two configurations fixed in advance ($w=0.25$~s, $k=3$ and $w=0.5$~s, $k=2$) were then scored once on the 18 new runs and each labelled 50 of 54 units correctly (92.6\%, interval 82.1--97.9\%), against 49 of 54 for the standard configuration (1-s windows, up to ten windows). This indicates that an observation time below 1~s is compatible with the accuracy of the 3-s decision, as a descriptive result.
+
+\subsection{Feature Importance}
+Figure~\ref{fig:importance} shows the ten largest impurity-based importances. The mean downlink packet size (0.170) and the maximum transmit-buffer occupancy (0.113) are the largest, followed by the uplink packet size (0.051), several RLC and PDCP byte counters, the maximum downlink transport block size and the byte rates (0.032--0.050). The byte counters of the RLC and PDCP layers and the byte rates measure the same quantity and share their importance, so the importance is best read by group: packet size, transmitted volume and queue occupancy.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/en/feature_importance_frozen.pdf}
+\caption{Ten largest impurity-based feature importances of the Random Forest.}
+\label{fig:importance}
+\end{figure}
+
+%==================================================================================================
+\section{New-Run Decision-Path Evaluation}
+\label{sec:online-eval}
+To test the classifier on data used neither for training nor for debugging, 18 new runs (seeds 1000--1017, 60~s each, three UEs) were collected after the model was fixed. The classes followed one of the six permutations (seed modulo 6), each in three runs, and rates, payloads and directions were drawn from the seed. The protocol was registered before the runs. The recorded databases were replayed through the out-of-process decision path of Section~\ref{sec:decision-path}.
+
+The classifier labelled 49 of 54 units correctly (90.7\%, interval 79.7--96.9\%; macro-F1 0.909; run bootstrap 83.3--96.3\%). All errors were units labelled URLLC (two eMBB and three mMTC units), and URLLC was recalled in 18 of 18 cases (Table~\ref{tab:oncm}, Figure~\ref{fig:cmon}). The errors fell in five different runs, and each of the six permutations had 7 to 9 correct units out of 9. The result is within one unit of the offline test (Table~\ref{tab:offon}).
+
+\begin{table}[!htbpt]
+\centering
+\caption{New-run evaluation, 18 runs: confusion matrix (rows true, columns predicted) and scores.}
+\label{tab:oncm}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+ & eMBB & URLLC & mMTC & Precision & Recall (95\% CI) & F1\\
+\midrule
+eMBB  & 16 & 2  & 0  & 1.000 & 0.889 (0.653--0.986) & 0.941\\
+URLLC & 0  & 18 & 0  & 0.783 & 1.000 (0.815--1.000) & 0.878\\
+mMTC  & 0  & 3  & 15 & 1.000 & 0.833 (0.586--0.964) & 0.909\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/en/confusion_matrix_online_v2.pdf}
+\caption{Confusion matrix of the classifier in the new-run test (54 units).}
+\label{fig:cmon}
+\end{figure}
+
+\begin{table}[!htbpt]
+\centering
+\caption{Offline and new-run evaluation (exact Clopper--Pearson intervals, units treated as independent).}
+\label{tab:offon}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Evaluation & Correct units & Accuracy & 95\% CI & Macro-F1\\
+\midrule
+Offline test (18 permuted runs)     & 48/54 & 0.889 & 0.774--0.958 & 0.889\\
+New-run test (18 new runs)          & 49/54 & 0.907 & 0.797--0.969 & 0.909\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Decision time.}
+The 18 stored databases were replayed three times (54 replays) through the decision script, and its stages were timed (Table~\ref{tab:timing}). Feature construction accounts for 91\% of the total and the forest prediction for less than 1\%. Starting the Python process and importing its libraries adds about 0.84~s per call, so one call takes about 1.5~s. In the five ten-UE runs the file with the labels was written 9 to 19~s after the end of the 20-s traffic, that is 29 to 39~s after the traffic started; this includes stopping the telemetry xApp and running the decision script, whose live part (xApp shutdown, database copy) was not instrumented.
+
+\begin{table}[!htbpt]
+\centering
+\caption{Stages of the decision script on 54 replays, in seconds.}
+\label{tab:timing}
+\small
+\begin{tabular}{lcc}
+\toprule
+Stage & Median & 95th percentile\\
+\midrule
+Parsing of the gNB log & 0.010 & 0.011\\
+Feature construction (child process) & 0.637 & 0.718\\
+Loading of the model & 0.011 & 0.018\\
+Prediction & 0.005 & 0.007\\
+Copy of the database and remainder & 0.028 & 0.045\\
+\midrule
+Total & 0.697 & 0.779\\
+\bottomrule
+\end{tabular}
+\end{table}
+% CHECK (check_thesis.sh, section 5): recompute medians and 95th percentiles from results/D_timing/D_stages.csv.
+
+%==================================================================================================
+\section{Closed-Loop Slice Association}
+\label{sec:closed-loop}
+In the closed-loop experiments the UEs are registered in slices that do not match their traffic. The classifier labels each UE after 20~s of telemetry, and the control xApp associates the UE with the slice of its predicted class (Section~\ref{sec:association}). The association is correct if the predicted class equals the traffic class. Slice enforcement in the gNB was enabled with every slice allowed all 106 PRBs, so no resource limit applied.
+
+\subsection{Three UEs}
+The traffic of eMBB, URLLC and mMTC was carried by UE1, UE2 and UE3, registered with SST~3, 1 and 2, so no UE carried the traffic of its registered slice. The loads were 50~Mbit/s downlink with 1200-byte payloads (eMBB), 700~kbit/s bidirectional with 150-byte payloads (URLLC) and 60~kbit/s uplink with 100-byte payloads (mMTC). In three repetitions the classifier labelled all nine units correctly, so every UE was associated with the slice of its traffic class.
+% CHECK (check_thesis.sh, section 6): confirm the 3/3 classification in results/closedloop_3ue_20261125_18*_r?.out.
+
+\subsection{Ten UEs with Permuted Classes}
+Ten UEs were registered with SST 1, 1, 2, 2, 3, 3, 1, 1, 2, 3, and four eMBB, three URLLC and three mMTC flows were permuted over the UEs by the seed (five runs, seeds 2000 and 2003--2006). The eMBB flows were downlink at 8~Mbit/s with 1200-byte payloads, the URLLC flows bidirectional at 300~kbit/s with 100-byte payloads and the mMTC flows uplink at 30~kbit/s with 80-byte payloads. The registration of this experiment (seeds, permutation rule, exclusion rule) was made for an earlier series in which the slices were limited to 15\% of the PRBs; the series reported here repeats the five valid seeds of that series with every slice allowed all 106 PRBs. Table~\ref{tab:cl10} gives the result.
+
+\begin{table}[!htbpt]
+\centering
+\caption{Ten-UE permuted experiment: UEs in the slice of their traffic class before the loop (registered slice) and labelled correctly per run.}
+\label{tab:cl10}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Seed & Before (of 10) & eMBB (of 4) & URLLC (of 3) & mMTC (of 3) & After (of 10)\\
+\midrule
+2000 & 2 & 4 & 0 & 3 & 7\\
+2003 & 4 & 4 & 0 & 3 & 7\\
+2004 & 4 & 4 & 0 & 3 & 7\\
+2005 & 6 & 4 & 0 & 3 & 7\\
+2006 & 5 & 4 & 0 & 3 & 7\\
+\midrule
+Total & 21/50 & 20/20 & 0/15 & 15/15 & 35/50\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All 20 eMBB and all 15 mMTC UEs ended in the slice of their class; before the loop, 16 of these 35 were there because their registered slice happened to match. All 15 URLLC UEs were labelled mMTC and associated with the mMTC slice, including five that were registered in the URLLC slice (SST~2; one in each of the runs of seeds 2000, 2003 and 2005 and two in seed 2006). For these five UEs the loop made the placement worse than the registration. Each run lists ten association commands, one per UE, and the gNB log shows ten received association messages in each of the five runs; in the run of seed 2000 the control xApp terminated abnormally once during the sequence, and the ten messages were nevertheless received. The 100-byte payloads agree with the payload experiment below and are discussed in Section~\ref{sec:limits}.
+% Kept on purpose: an earlier series with the same seeds is in docs/STATE_LOG.md and should not contradict the thesis.
+In the earlier series with the 15\% limit, 13 of the 15 URLLC UEs were labelled mMTC, and in the run of seed 2006 two of the three URLLC UEs were labelled URLLC. This is consistent with the mean mMTC probabilities of 0.63 to 0.78 at 100~B in the payload experiment, which place this payload near the decision boundary.
+
+\subsection{Throughput Before and After the Association (Descriptive)}
+\label{sec:thr}
+In each ten-UE run the throughput of every flow was measured for 8~s after the slices were configured and before the classification, and again for 8~s after the association, in this fixed order (Table~\ref{tab:thr}). The four eMBB flows, each offered 8~Mbit/s, shared the cell; their mean throughput per flow fell from 3.83 to 2.22~Mbit/s, that is from 15.3 to 8.9~Mbit/s summed over the four flows (mean of five runs). Even before the association the summed eMBB throughput was below the offered 32~Mbit/s. The URLLC and mMTC flows kept their offered rates. In the run of seed 2000, for example, UE3, UE5 and UE6 (eMBB) fell from 4.12, 4.00 and 4.07 to 3.08, 2.94 and 2.90~Mbit/s. The order of the two measurements was not randomized and the cause of the decrease was not investigated, so the difference is reported as an observation and is not attributed to the association.
+
+\begin{table}[!htbpt]
+\centering
+\caption{Mean throughput per flow before and after the association, five ten-UE runs (Mbit/s).}
+\label{tab:thr}
+\small
+\begin{tabular}{lccc}
+\toprule
+Class & Flows & Before & After\\
+\midrule
+eMBB  & 20 & 3.825 & 2.215\\
+URLLC & 15 & 0.299 & 0.298\\
+mMTC  & 15 & 0.030 & 0.030\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{URLLC Payload and Direction}
+\label{sec:payload}
+To examine how the URLLC decision depends on payload and direction, 30 new three-UE runs were collected (seeds 3000--3029). The URLLC UE sent 300~kbit/s per direction with a payload of 100, 200 or 300~B, bidirectional or downlink only; the cell was chosen by the seed, giving five runs per cell. The label of a unit is the majority over all its windows above the 5~kbit/s gate (about 61 per unit), and the mean classifier probability of mMTC is reported as a continuous measure. All 60 eMBB and mMTC units were labelled correctly.
+
+\begin{table}[!htbpt]
+\centering
+\caption{URLLC UE in 30 runs of the payload experiment: units labelled correctly, mean probability of mMTC and mean measured total rate per cell of five runs.}
+\label{tab:payload}
+\small
+\begin{tabular}{llccc}
+\toprule
+Payload (B) & Direction & Correct units & Mean $P(\text{mMTC})$ & Measured rate (kbit/s)\\
+\midrule
+100 & bidirectional & 0/5 & 0.775 & 779\\
+100 & downlink      & 0/5 & 0.627 & 390\\
+200 & bidirectional & 5/5 & 0.163 & 682\\
+200 & downlink      & 5/5 & 0.288 & 344\\
+300 & bidirectional & 5/5 & 0.109 & 651\\
+300 & downlink      & 5/5 & 0.299 & 327\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With payloads of 200 and 300~B the URLLC UE was labelled correctly in all 20 runs, in both directions, and with 100~B it was labelled mMTC in all 10 runs (Table~\ref{tab:payload}). The mean probability of mMTC is lower at 200 and 300~B (0.109--0.299) than at 100~B (0.627--0.775); in the downlink cells it does not decrease between 200 and 300~B (0.288 and 0.299). Halving the rate in the downlink-only cells did not change the outcome, so the rate summed over both directions does not explain the result. The decision therefore depends mainly on packet-size-related telemetry under these scripted conditions. This sweep alone does not locate the threshold between 100 and 200~B; the fixed-cell test below narrows it.
+
+\subsection{Test with URLLC Payloads Fixed per Cell}
+\label{sec:fixedcell}
+A further set of 24 runs (seeds 5000--5023, classes permuted, 72 units) fixed the URLLC payload per cell: 100, 120, 250 and 300~B, each bidirectional or downlink at 300~kbit/s, three runs per cell. The protocol was registered before the runs. The classifier labelled 59 of 72 units correctly (81.9\%). eMBB was recalled in 24 of 24 cases, mMTC in 23 of 24 and URLLC in 12 of 24 (Table~\ref{tab:fixedcell}). All twelve URLLC errors are units with payloads of 100 or 120~B, all labelled mMTC, whereas all twelve URLLC units with 250 or 300~B were recognized. The mMTC error is a unit with only one window above the 5~kbit/s gate (seed 5019, uplink, 88~B), which receives no label and counts as wrong. Together with the payload experiment (correct at 200 and 300~B, wrong at 100~B) the results place the transition for these scripted flows between 120 and 200~B.
+
+\begin{table}[!htbpt]
+\centering
+\caption{Fixed-cell test: URLLC units labelled correctly per cell (three runs per cell).}
+\label{tab:fixedcell}
+\small
+\begin{tabular}{lcc}
+\toprule
+Payload (B) & Bidirectional & Downlink\\
+\midrule
+100 & 0/3 & 0/3\\
+120 & 0/3 & 0/3\\
+250 & 3/3 & 3/3\\
+300 & 3/3 & 3/3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%==================================================================================================
+\section{Discussion}
+\label{sec:discussion}
+\subsection{Answers to the Research Questions}
+\emph{Can the traffic class of a UE be identified from E2 telemetry?} Yes, for the scripted profiles of this testbed and within the payload range covered by the training set. The classifier labelled 48 of 54 units on the permuted offline test and 49 of 54 units on 18 new runs, and all errors involve URLLC, as the true or the predicted class: in the offline test URLLC units were labelled eMBB or mMTC and eMBB and mMTC units were labelled URLLC, whereas all five errors of the new-run test are eMBB or mMTC units labelled URLLC. The rate and packet size of URLLC lie between those of the other classes. With payloads of 200~B and above the URLLC UE was recognized in all 20 runs of the payload experiment and, at 250 and 300~B, in all 12 URLLC units of the fixed-cell test, whereas with 100 and 120~B it was not (0 of 12 in the fixed-cell test). The fixed-cell test gave 59 of 72 units. These are unit-level figures with approximate uncertainty because the UEs of a run are not independent.
+
+\emph{Do the features matter?} The classifiers and feature sets, apart from the threshold rule, differ by at most two units on the test set, and the rate alone gives 46 of 54. On this data set the result therefore does not depend on a particular classifier or feature group, and the contribution of the added features is not separable.
+
+\emph{Is the classification fast enough for the near-RT loop?} The classifier runs outside the xApp, and the decision uses 20~s of telemetry, so the present system operates on a slower time scale than the near-RT loop. Replaying the script takes about 1.5~s per call, dominated by feature construction (about 0.64~s) and process start-up. An observation time of 0.75~s ($w=0.25$~s, $k=3$) reached 50 of 54 units on the 18 new runs in a descriptive scoring, and a preliminary C export of the forest took about 0.66~$\mu$s per call (repeated call, warm cache), which excludes feature construction.
+
+\emph{Can the classification be used to associate UEs with slices?} A thesis-specific FlexRIC slice-service-model handler and a gNB extension update the UE-to-slice association; this is not an implementation of standardized E2SM-RC procedures. With three UEs, all nine units of three repetitions were labelled correctly and associated with the slice of their traffic class. With ten UEs and permuted classes, every eMBB and mMTC UE (35 of 35) was associated with the correct slice in five runs, whereas none of the 15 URLLC UEs was, because all were labelled mMTC. The association follows the classifier output for every UE, which demonstrates the complete loop from E2 telemetry to the slice table of the gNB. The throughput of the eMBB flows was lower after the association (Section~\ref{sec:thr}).
+
+\subsection{Practical Value}
+The platform links the slice configured in the core to the RAN telemetry and demonstrates, with open-source components, E2-based telemetry collection, per-UE classification and a control path that changes the slice association in the gNB. The same pipeline can compare the behaviour of a UE with its registered slice, which is a first step toward detecting a UE that uses a slice for traffic that does not belong to it.
+
+\subsection{Comparison with the Literature}
+Studies that classify slices from public tabular data sets report accuracies of 98.7 to 100\% \cite{ahmadinejad,malkoc,mohammedali,yunusa25}. Their inputs are attributes of a service request, such as the device category, the QCI, the packet delay budget and the packet loss rate, and the records are split at random. When Ahmadinejad \emph{et al.} removed latency and reliability from the inputs, the accuracy of their models fell to as little as 51.5\% \cite{ahmadinejad}, which shows that these fields largely define the label. Our inputs are radio-interface measurements, the label is the service class of the generated traffic, and the test units come from runs unseen by the model, so the figures are not comparable. On O-RAN telemetry, TRACTOR+ \cite{groen2025tractorplus} uses observation windows of up to 16~s, comparable to our 20-s collection window, and Obiuwevwi \emph{et al.} \cite{obiuwevwi2026} report accuracies of 0.88--0.90 and 1--25~$\mu$s inference for supervised models compiled into a C xApp on OAI and FlexRIC. TC-RAN \cite{irazabal2024tcran} measures a median latency of about 71~$\mu$s for E2 control messages between a FlexRIC xApp and the OAI gNB on one host, which suggests that the multi-second reaction time of our system stems from the observation window, the out-of-process execution and the repeated start of the control xApp rather than from the E2 interface. For resource control, ORANSlice enforces slice-level resource policies \cite{cheng2024oranslice}, and Sever \emph{et al.} train a DQN that adjusts the resource share of a low-latency slice on OAI and FlexRIC \cite{sever2025drl}.
+
+\subsection{Limitations and Future Work}
+\label{sec:limits}
+\begin{itemize}
+  \item \emph{Coverage of small URLLC payloads.} The classifier was trained on random profiles whose URLLC and mMTC payloads overlap, and the training set contains only one URLLC unit with a payload of 100~B or less (75~B). URLLC flows with 100-byte payloads were labelled mMTC in the payload experiment and in all ten-UE runs (0 of 15), and those with 100 and 120~B in the fixed-cell test (0 of 12), so the end-to-end association of such UEs is incorrect; five UEs that were registered correctly were moved away from the URLLC slice. Training data that cover the payload range of URLLC more densely, together with evaluation on payloads absent from the training set, is the most direct way to address this.
+  \item \emph{Synthetic traffic.} Traffic is generated per class with \texttt{iperf3} over UDP, so the model may recognize the generator rather than the service. Future work should use real applications and TCP-based flows.
+  \item \emph{Emulated radio and scale.} The radio is emulated, with one cell and at most ten UEs, the largest number tested on this host. Experiments with real radio hardware and more UEs are needed.
+  \item \emph{Dependence between units.} The UEs of a run share a cell and a seed, so unit-level intervals are approximate and repeated closed-loop runs are not independent. Run-level resampling is the primary uncertainty analysis.
+  \item \emph{Development data.} The offline test set was used to diagnose errors and to draw the window-length curves, and the 18 new runs were reused for the window-length scoring. The host state was recorded only for the ten-UE runs, and the cap-free ten-UE series repeats the seeds of a registration made for a capped series.
+  \item \emph{Latency of the loop.} The labels are available 29 to 39~s after the traffic starts, and the script needed about 100~s from the labels to the end of the second throughput measurement, which includes ten association messages, each started as a new xApp process, and the 8-s measurement. An in-process classifier with sub-second windows and a persistent control xApp would bring the loop closer to the near-RT scale.
+  \item \emph{Effect on traffic.} The loop changes only the slice association. Throughput was recorded descriptively in the ten-UE runs, where the eMBB flows showed lower throughput after the association for a cause that was not investigated; delay was not measured. Coupling the association with slice-level resource allocation, possibly learned, is the natural next step.
+\end{itemize}

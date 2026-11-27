@@ -28,7 +28,6 @@ meas(){ docker exec oai-ext-dn pkill iperf3 2>/dev/null
     sudo ip netns exec ue$n iperf3 -c $EXT -p $((5200+n)) --bind-dev oaitun_ue1 -u -t $2 --connect-timeout 5000 $o > $D/${1}_t$n.txt 2>&1 & P+=($!)
   done; wait "${P[@]}"; }
 send CAP1=100 CAP2=100 CAP3=100; echo "--- A baseline"; meas A 8
-echo "--- B cap slice1=$FLOOR% chua ASSOC"; send CAP1=$FLOOR CAP2=100 CAP3=100; meas B 8; send CAP1=100 CAP2=100 CAP3=100
 echo "--- C thu DB $DUR s + phan loai"
 ( cd $MON && timeout -s INT $((DUR+12)) ./xapp_gmrp_rate -d "$D/" -n gmrp.db > $D/gmrp.txt 2>&1 ) & XP=$!
 sleep 6; meas C $DUR; pkill -INT -f "[x]app_gmrp_rate"; wait $XP 2>/dev/null
@@ -38,9 +37,9 @@ import pandas as pd
 d=pd.read_csv("/tmp/cls_gmrp.db/dataset_cls.csv")
 for c,g in d.groupby("cu_ue_id"): print(int(c), int(g.rnti_dec.dropna().mode().iloc[0]))
 PY
-echo "--- D ASSOC theo nhan + cap slice1=$FLOOR%"
+echo "--- D ASSOC theo nhan (khong cap)"
 awk '$1 ~ /^[0-9]+$/ && $3 ~ /^[123]$/ {print $1, $3}' $D/classify.txt | while read cu lab; do
-  r=$(awk -v c=$cu '$1==c{print $2}' $D/rnti.txt); [ -n "$r" ] && send CAP1=$FLOOR CAP2=100 CAP3=100 ASSOC_RNTI=$r ASSOC_SLICE=$lab
+  r=$(awk -v c=$cu '$1==c{print $2}' $D/rnti.txt); [ -n "$r" ] && send CAP1=100 CAP2=100 CAP3=100 ASSOC_RNTI=$r ASSOC_SLICE=$lab
 done
 meas D 8; send CAP1=100 CAP2=100 CAP3=100
 for n in $(seq 1 $N); do sudo ip netns exec ue$n ping -c 2 -W 2 -I oaitun_ue1 $EXT >/dev/null 2>&1 && echo -n "ue$n:song " || echo -n "ue$n:CHET "; done; echo
