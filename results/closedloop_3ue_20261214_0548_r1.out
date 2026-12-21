@@ -1,0 +1,31 @@
+--- A. baseline (khong cap)
+  ue1: [  5]   0.00-8.00   sec  48.8 MBytes  51.1 Mbits/sec  0.350 ms  477/43086 (1.1%)  receiver 
+  ue2: [  5][TX-C]   0.00-8.04   sec   683 KBytes   697 Kbits/sec  3.570 ms  0/4666 (0%)  receiver [  7][RX-C]   0.00-8.04   sec   684 KBytes   697 Kbits/sec  1.090 ms  0/4668 (0%)  receiver 
+  ue3: [  5]   0.00-8.05   sec  58.7 KBytes  59.7 Kbits/sec  12.946 ms  0/601 (0%)  receiver 
+2026-12-14 05:49:02 [0m[NR_MAC] [SLICE_ENFORCE] frame=600 used=[2899,170,162671] cap=[106,106,106] enabled=1
+2026-12-14 05:49:04 [0m[NR_MAC] [SLICE_ENFORCE] frame=800 used=[5963,325,214560] cap=[106,106,106] enabled=1
+2026-12-14 05:49:05 [0m[NR_MAC] [SLICE_ENFORCE] frame=900 used=[3129,165,86182] cap=[106,106,106] enabled=1
+--- C. thu DB (20 s) + phan loai 3 UE
+cu_ue_id    n  du_doan
+       1    7        1
+       2    7        2
+       3    7        3
+MAC_UE mapping: khop_RNTI 8826 du_phong_thoi_gian 0 du_phong_cuoi 0
+--- D. ASSOC theo nhan (khong cap)
+  cu_ue_id=1 nhan=1 rnti=61782
+  cu_ue_id=2 nhan=2 rnti=28134
+  cu_ue_id=3 nhan=3 rnti=13162
+2026-12-14 05:51:21 [NR_MAC] [CLOSEDLOOP-SLICE] SLICE_CTRL_SM_V0_UE_SLICE_ASSOC rx: rnti=0xf156 -> slice=1
+2026-12-14 05:51:31 [0m[NR_MAC] [CLOSEDLOOP-SLICE] SLICE_CTRL_SM_V0_UE_SLICE_ASSOC rx: rnti=0x6de6 -> slice=2
+2026-12-14 05:51:40 [0m[NR_MAC] [CLOSEDLOOP-SLICE] SLICE_CTRL_SM_V0_UE_SLICE_ASSOC rx: rnti=0x336a -> slice=3
+  ue1: [  5]   0.00-8.00   sec  49.1 MBytes  51.5 Mbits/sec  0.250 ms  90/42969 (0.21%)  receiver 
+  ue2: [  5][TX-C]   0.00-8.02   sec   684 KBytes   698 Kbits/sec  3.076 ms  0/4667 (0%)  receiver [  7][RX-C]   0.00-8.02   sec   684 KBytes   698 Kbits/sec  0.372 ms  0/4669 (0%)  receiver 
+  ue3: [  5]   0.00-8.04   sec  58.7 KBytes  59.8 Kbits/sec  12.406 ms  0/601 (0%)  receiver 
+2026-12-14 05:51:51 [0m[NR_MAC] [SLICE_ENFORCE] frame=600 used=[66538,2832,210] cap=[106,106,106] enabled=1
+2026-12-14 05:51:52 [0m[NR_MAC] [SLICE_ENFORCE] frame=700 used=[75772,3083,205] cap=[106,106,106] enabled=1
+2026-12-14 05:51:53 [0m[NR_MAC] [SLICE_ENFORCE] frame=800 used=[68721,2935,215] cap=[106,106,106] enabled=1
+--- E. khoi phuc
+ue1 song
+ue2 song
+ue3 song
+du lieu: /tmp/cl3_054832

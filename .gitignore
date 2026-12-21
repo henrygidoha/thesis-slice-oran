@@ -31,5 +31,6 @@ upload_for_review/
 upload_for_review.tar.gz
 # tai lieu tham khao (ban quyen)
 Scientific based/
+*.pptx
 .vscode/
 .ipynb_checkpoints/

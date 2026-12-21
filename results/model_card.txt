@@ -5,4 +5,11 @@ n_features=33
 train=30 run hard (batch_20261029_223406)
 test=18 run perm (batch_20261031_135310)
 acc_don_vi=0.8889
-features=['d_dl_aggr_tbs', 'd_ul_aggr_tbs', 'd_dl_aggr_sdus', 'd_ul_aggr_sdus', 'd_dl_aggr_prb', 'd_ul_aggr_prb', 'd_dl_harq_round0', 'd_ul_harq_round0', 'phr_mean', 'bsr_mean', 'bsr_max', 'dl_curr_tbs_mean', 'dl_curr_tbs_max', 'dl_sched_rb_mean', 'd_txsdu_bytes', 'd_rxsdu_bytes', 'd_txsdu_pkts', 'd_rxsdu_pkts', 'd_txpdu_bytes_rlc', 'd_rxpdu_bytes_rlc', 'd_txpdu_retx_pkts', 'txbuf_occ_bytes_mean', 'txbuf_occ_bytes_max', 'd_txpdu_bytes_pdcp', 'd_rxpdu_bytes_pdcp', 'd_txpdu_pkts_pdcp', 'd_rxpdu_pkts_pdcp', 'dl_bytes_per_s', 'ul_bytes_per_s', 'dl_pkt_per_s', 'ul_pkt_per_s', 'dl_mean_pkt_size', 'ul_mean_pkt_size']
+features=['d_dl_aggr_tbs', 'd_ul_aggr_tbs', 'd_dl_aggr_sdus', 
+'d_ul_aggr_sdus', 'd_dl_aggr_prb', 'd_ul_aggr_prb', 'd_dl_harq_round0', 
+'d_ul_harq_round0', 'phr_mean', 'bsr_mean', 'bsr_max', 'dl_curr_tbs_mean', 
+'dl_curr_tbs_max', 'dl_sched_rb_mean', 'd_txsdu_bytes', 'd_rxsdu_bytes', 
+'d_txsdu_pkts', 'd_rxsdu_pkts', 'd_txpdu_bytes_rlc', 'd_rxpdu_bytes_rlc', 
+'d_txpdu_retx_pkts', 'txbuf_occ_bytes_mean', 'txbuf_occ_bytes_max', 'd_txpdu_bytes_pdcp', 
+'d_rxpdu_bytes_pdcp', 'd_txpdu_pkts_pdcp', 'd_rxpdu_pkts_pdcp', 'dl_bytes_per_s', 
+'ul_bytes_per_s', 'dl_pkt_per_s', 'ul_pkt_per_s', 'dl_mean_pkt_size', 'ul_mean_pkt_size']

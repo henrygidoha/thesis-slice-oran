@@ -1,0 +1,7 @@
+unit,profile,y,pred,acc,dir,rate,pkt,n
+20261031_144543_multi3ue_1,embb,1,2,0.0,ul,3455,609,54
+20261031_141359_multi3ue_1,urllc,2,1,0.0,bidir,1389,68,54
+20261031_142020_multi3ue_3,urllc,2,3,0.0,bidir,274,106,54
+20261031_143612_multi3ue_1,urllc,2,1,0.0,bidir,1347,74,54
+20261031_142952_multi3ue_2,mmtc,3,2,0.0,bidir,166,153,55
+20261031_144854_multi3ue_2,mmtc,3,2,0.0,dl,162,178,55

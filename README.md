@@ -4,6 +4,57 @@ Kho mã nguồn thực nghiệm khóa luận tốt nghiệp trên nền tảng *
 
 ---
 
+## 0. Cài đặt OAI, FlexRIC & Môi trường (dành cho người clone repo)
+
+> Mã nguồn gốc của `openairinterface5g/` và `flexric/` không đẩy trực tiếp lên GitHub (do dung lượng lớn và là 2 repo Git riêng). Toàn bộ phần mã C tự phát triển của khóa luận được lưu gọn dưới dạng bản vá trong thư mục `patches/` (xem `patches/BASE.txt`).
+
+### Yêu cầu hệ thống
+- Linux (x86_64), khuyến nghị $\ge$ 16 GB RAM, CPU governor `performance` (nếu chạy đa UE).
+- Công cụ: `git`, `cmake`, `ninja`, `gcc`/`g++`, `docker` + `docker compose`, `sqlite3`, `iperf3`, `iproute2`.
+- Python 3: `pandas`, `numpy`, `scikit-learn`, `scipy`, `joblib`, `matplotlib`.
+
+### Bước 1: Clone & áp bản vá cho FlexRIC (`E2AP_V2` / `KPM_V2_03`)
+```bash
+git clone https://github.com/duranta-project/flexric.git
+cd flexric && git checkout 18c33250
+git am ../patches/flexric_commits.patch
+git apply ../patches/flexric_worktree.patch
+cp -r ../patches/flexric_new_files/* .
+
+mkdir -p build && cd build
+cmake -DE2AP_VERSION=E2AP_V2 -DKPM_VERSION=KPM_V2_03 ..
+make -j$(nproc)
+sudo make install   # cài Service Models vào /usr/local/lib/flexric/
+cd ../..
+```
+
+### Bước 2: Clone & áp bản vá cho OpenAirInterface 5G (gNB + nrUE + E2 Agent)
+```bash
+git clone https://github.com/duranta-project/openairinterface5g.git
+cd openairinterface5g && git checkout cfee4c20b4
+git apply ../patches/oai_worktree.patch
+
+cd cmake_targets
+./build_oai --gNB --nrUE --build-e2 -w SIMU --ninja \
+  --cmake-opt -DE2AP_VERSION=E2AP_V2 \
+  --cmake-opt -DKPM_VERSION=KPM_V2_03
+cd ../..
+# Tạo symlink build nếu các script run/ trỏ vào openairinterface5g/build:
+ln -sfn cmake_targets/ran_build/build openairinterface5g/build
+```
+*(Lưu ý bắt buộc: OAI và FlexRIC phải build cùng `E2AP_VERSION=E2AP_V2` và `KPM_VERSION=KPM_V2_03`.)*
+
+### Bước 3: Dựng mạng lõi 5G Core (Docker) & tạo UE namespaces
+```bash
+cd cn5g && docker compose up -d && cd ..
+# Tạo các Linux network namespace ue1..ue3 (hoặc tới ue10 cho thí nghiệm 10 UE):
+cd openairinterface5g
+for n in 1 2 3; do sudo ./tools/scripts/multi-ue.sh -c$n; done
+cd ..
+```
+
+---
+
 ## 1. Sơ đồ Kiến trúc & Luồng Dữ liệu
 
 ```mermaid

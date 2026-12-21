@@ -1,0 +1,84 @@
+================================================================================
+EVALUATION REPORT: TEST_5000_5023
+================================================================================
+Script sha256 : 531fd93a0236bb1b3daf9817ddfb271333ba851f1fc4ab3c65a5f3ac57911c6f
+Model v1 sha  : 890cfc54f0be35b002173e0acedde509b2744becae0b8e4e4ef7a179f8a250f0
+Model v2 sha  : 4d25b7521cd2719f0cd3ff511741e469e22bce4805a160ce4b01268c147ffb45
+So run danh gia: 24 | So don vi (3 x run): 72
+Danh sach seed : [np.int64(5000), np.int64(5001), np.int64(5002), np.int64(5003), np.int64(5004), np.int64(5005), np.int64(5006), np.int64(5007), np.int64(5008), np.int64(5009), np.int64(5010), np.int64(5011), np.int64(5012), np.int64(5013), np.int64(5014), np.int64(5015), np.int64(5016), np.int64(5017), np.int64(5018), np.int64(5019), np.int64(5020), np.int64(5021), np.int64(5022), np.int64(5023)]
+--------------------------------------------------------------------------------
+1. KET QUA TONG THE (Accuracy don vi & Bootstrap theo run 2000 lan, RS(0)):
+   Model v1: 59/72 = 81.94% | 95% CI: [75.00%, 88.89%]
+   Model v2: 65/72 = 90.28% | 95% CI: [83.33%, 95.83%]
+   Chenh lech (v2 - v1): +6 don vi (+8.33% )
+   95% CI chenh lech ghep cap: [+2.78%, +13.89%]
+--------------------------------------------------------------------------------
+2. BANG PHAN BO DUNG THEO RUN (so run dat x/3 don vi dung):
+   Dung/run | v1 (so run) | v2 (so run)
+      3/3   |     11      |     17
+      2/3   |     13      |      7
+      1/3   |      0      |      0
+      0/3   |      0      |      0
+--------------------------------------------------------------------------------
+3. RECALL THEO LOP:
+   Lop          | Mau |  v1 Dung  (Recall) |  v2 Dung  (Recall)
+   eMBB (1)     |  24 |   24/24  (100.0%) |   24/24  (100.0%)
+   URLLC (2)    |  24 |   12/24  ( 50.0%) |   18/24  ( 75.0%)
+   mMTC (3)     |  24 |   23/24  ( 95.8%) |   23/24  ( 95.8%)
+--------------------------------------------------------------------------------
+4. RECALL THEO BIN PAYLOAD (Small<=150, Medium 151-350, Large>350):
+   Bin payload   | Mau |  v1 Dung  (Recall) |  v2 Dung  (Recall)
+   Small<=150    |  36 |   23/36  ( 63.9%) |   29/36  ( 80.6%)
+   Medium151-350 |  12 |   12/12  (100.0%) |   12/12  (100.0%)
+   Large>350     |  24 |   24/24  (100.0%) |   24/24  (100.0%)
+--------------------------------------------------------------------------------
+5. RECALL URLLC (Lop 2) THEO CELL (Payload x Huong):
+   Payload | Huong | Mau | v1 Dung (Recall) | v2 Dung (Recall)
+      100B | bidir |   3 |    0/ 3 (  0.0%) |    3/ 3 (100.0%)
+      100B | dl    |   3 |    0/ 3 (  0.0%) |    3/ 3 (100.0%)
+      120B | bidir |   3 |    0/ 3 (  0.0%) |    0/ 3 (  0.0%)
+      120B | dl    |   3 |    0/ 3 (  0.0%) |    0/ 3 (  0.0%)
+      250B | bidir |   3 |    3/ 3 (100.0%) |    3/ 3 (100.0%)
+      250B | dl    |   3 |    3/ 3 (100.0%) |    3/ 3 (100.0%)
+      300B | bidir |   3 |    3/ 3 (100.0%) |    3/ 3 (100.0%)
+      300B | dl    |   3 |    3/ 3 (100.0%) |    3/ 3 (100.0%)
+--------------------------------------------------------------------------------
+6. BANG 2x2 SO SANH GHEP CAP (v1 vs v2):
+                | v2 Dung | v2 Sai | Tong
+      v1 Dung   |    59   |     0  |   59
+      v1 Sai    |     6   |     7  |   13
+      Tong      |    65   |     7  |   72
+--------------------------------------------------------------------------------
+7. MA TRAN NHAM LAN:
+   Model v1 (Hang = That, Cot = Doan):
+Pred   1   2   3  chua_du
+True                     
+1     24   0   0        0
+2      0  12  12        0
+3      0   0  23        1
+
+   Model v2 (Hang = That, Cot = Doan):
+Pred   1   2   3  chua_du
+True                     
+1     24   0   0        0
+2      0  18   6        0
+3      0   0  23        1
+--------------------------------------------------------------------------------
+8. CHI TIET DON VI CO LOI (it nhat 1 model sai):
+ seed                 run_base  cu_ue_id  y_true pred_v1  ok_v1 pred_v2  ok_v2  payload direction
+ 5000 20261118_140052_multi3ue         2       2       3  False       2   True      100     bidir
+ 5001 20261118_140413_multi3ue         3       2       3  False       2   True      100        dl
+ 5004 20261118_141354_multi3ue         3       2       3  False       3  False      120     bidir
+ 5005 20261118_141704_multi3ue         2       2       3  False       3  False      120        dl
+ 5008 20261118_142635_multi3ue         1       2       3  False       2   True      100     bidir
+ 5009 20261118_142945_multi3ue         1       2       3  False       2   True      100        dl
+ 5012 20261118_143926_multi3ue         2       2       3  False       3  False      120     bidir
+ 5013 20261118_144237_multi3ue         3       2       3  False       3  False      120        dl
+ 5016 20261118_145208_multi3ue         3       2       3  False       2   True      100     bidir
+ 5017 20261118_145528_multi3ue         2       2       3  False       2   True      100        dl
+ 5019 20261118_150147_multi3ue         2       3 chua_du  False chua_du  False       88        ul
+ 5020 20261118_150459_multi3ue         1       2       3  False       3  False      120     bidir
+ 5021 20261118_150809_multi3ue         1       2       3  False       3  False      120        dl
+================================================================================
+
+Da ghi ket qua chi tiet ra: ../results/v3_eval_test_detail.csv

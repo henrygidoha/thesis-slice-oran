@@ -1,0 +1,19 @@
+C_RF_EQUIV — 2026-11-18 07:45 +07
+model: models/slice_clf_v1.joblib  sha256=890cfc54f0be35b002173e0acedde509b2744becae0b8e4e4ef7a179f8a250f0
+sklearn 1.9.0 | RandomForestClassifier 150 cay, 6014 nut, 33 dac trung, lop [1,2,3]
+Du lieu: 18 run OK trong run/data/batch_20261031_135310/batch_log.tsv, bo loc = tie_count.py
+  (label_agree != False, fillna(0.0), ep float32). LUU Y: KHONG run nao co dataset_v2.csv ->
+  ca 18 run dung dataset.csv (fallback giong het tie_count.py).
+Quy tac C: (double)x[f] <= thr (double); prob la = value chuan hoa theo hang (float); soft voting
+  cong don double / 150; argmax, hoa -> chi so nho truoc.
+so_hang            = 3939   (nhan Py: 1=1145, 2=1101, 3=1693)
+so_hang_khac_nhan  = 0
+max|prob_C-prob_Py| = 2.940e-08 (hang 714)
+ns/lan (median 5x1e6, hang 0, gcc 15.3.1 -O2) = 661.2  [655.6 657.9 661.2 670.6 698.4]
+CONG: PASS (0 hang lech VA max|dprob| < 1e-5)
+So lan sua: 1 (loi bien dich hang float "0f" do dinh dang %g trong export; khong phai lech nhan).
+File: run/tools/export_rf_c.py, run/tools/test_equiv.py,
+      run/tools/rf_c/{rf_model.h,rf_predict.h,rf_predict.c,test_equiv.c,feat.bin,py_label.bin,py_prob.bin,rows_meta.csv,test_equiv}
+Tai lap: cd run/tools && python3 export_rf_c.py && python3 test_equiv.py &&
+         gcc -O2 -o rf_c/test_equiv rf_c/rf_predict.c rf_c/test_equiv.c && ./rf_c/test_equiv rf_c
+Model name:                              12th Gen Intel(R) Core(TM) i7-1260P

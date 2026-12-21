@@ -1,0 +1,30 @@
+Connecting to host 192.168.70.135, port 5201
+Reverse mode, remote host 192.168.70.135 is sending
+[  5] local 10.0.0.2 port 46403 connected to 192.168.70.135 port 5201
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-1.00   sec  4.92 MBytes  41.3 Mbits/sec  0.265 ms  84/4384 (1.9%)  
+[  5]   1.00-2.00   sec  7.28 MBytes  61.0 Mbits/sec  0.185 ms  0/6357 (0%)  
+[  5]   2.00-3.00   sec  5.97 MBytes  50.0 Mbits/sec  0.082 ms  0/5213 (0%)  
+[  5]   3.00-4.00   sec  5.96 MBytes  50.0 Mbits/sec  0.162 ms  0/5208 (0%)  
+[  5]   4.00-5.00   sec  5.95 MBytes  49.9 Mbits/sec  0.106 ms  0/5201 (0%)  
+[  5]   5.00-6.00   sec  5.96 MBytes  50.0 Mbits/sec  0.152 ms  0/5211 (0%)  
+[  5]   6.00-7.00   sec  5.97 MBytes  50.1 Mbits/sec  0.097 ms  0/5214 (0%)  
+[  5]   7.00-8.00   sec  5.95 MBytes  49.9 Mbits/sec  0.174 ms  0/5198 (0%)  
+[  5]   8.00-9.00   sec  5.96 MBytes  50.0 Mbits/sec  0.087 ms  0/5209 (0%)  
+[  5]   9.00-10.00  sec  5.96 MBytes  50.0 Mbits/sec  0.082 ms  0/5212 (0%)  
+[  5]  10.00-11.00  sec  5.97 MBytes  50.1 Mbits/sec  0.083 ms  0/5214 (0%)  
+[  5]  11.00-12.00  sec  5.95 MBytes  49.9 Mbits/sec  0.106 ms  0/5203 (0%)  
+[  5]  12.00-13.00  sec  5.96 MBytes  50.0 Mbits/sec  0.117 ms  0/5209 (0%)  
+[  5]  13.00-14.00  sec  5.97 MBytes  50.1 Mbits/sec  0.184 ms  0/5213 (0%)  
+[  5]  14.00-15.00  sec  5.96 MBytes  50.0 Mbits/sec  0.145 ms  0/5209 (0%)  
+[  5]  15.00-16.00  sec  5.96 MBytes  50.0 Mbits/sec  0.133 ms  0/5207 (0%)  
+[  5]  16.00-17.00  sec  5.96 MBytes  50.0 Mbits/sec  0.081 ms  0/5204 (0%)  
+[  5]  17.00-18.00  sec  5.96 MBytes  50.0 Mbits/sec  0.129 ms  0/5208 (0%)  
+[  5]  18.00-19.00  sec  5.97 MBytes  50.1 Mbits/sec  0.097 ms  0/5214 (0%)  
+[  5]  19.00-20.00  sec  5.96 MBytes  50.0 Mbits/sec  0.109 ms  0/5206 (0%)  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-20.08  sec   120 MBytes  50.0 Mbits/sec  0.000 ms  0/0 (0%)  sender
+[  5]   0.00-20.00  sec   119 MBytes  50.1 Mbits/sec  0.109 ms  84/104494 (0.08%)  receiver
+
+iperf Done.

@@ -1,0 +1,139 @@
+================================================================================
+A1. DANH SACH DAC TRUNG BO NHOM HUONG VA TONG HOP KHONG PHAN HUONG
+================================================================================
+1. Cac dac trung nguyen ban bo nhom huong (tong = 5):
+   1. phr_mean
+   2. bsr_mean
+   3. bsr_max
+   4. txbuf_occ_bytes_mean
+   5. txbuf_occ_bytes_max
+
+2. Cac dac trung tong hop khong phan huong (tong = 8):
+   1. tot_bytes_per_s
+   2. tot_pkt_per_s
+   3. tot_mean_pkt_size
+   4. phr_mean
+   5. bsr_mean
+   6. bsr_max
+   7. txbuf_occ_bytes_mean
+   8. txbuf_occ_bytes_max
+
+================================================================================
+A2. BANG CHEO HUONG TRUYEN (meta_direction) x LOP (TRAIN 30 RUN vs TEST 18 RUN)
+================================================================================
+--- TRAIN BATCH 223406 (30 run hard) (tong don vi = 90) ---
+profile    embb  mmtc  urllc  All
+direction                        
+bidir         6     6     11   23
+dl           20     6     11   37
+ul            4    18      8   30
+All          30    30     30   90
+--- TEST BATCH 135310 (18 run perm) (tong don vi = 54) ---
+profile    embb  mmtc  urllc  All
+direction                        
+bidir         2     3      8   13
+dl           10     1      7   18
+ul            6    14      3   23
+All          18    18     18   54
+
+================================================================================
+A4. KIEM DINH MCNEMAR CHINH XAC & BANG 6 DON VI RF SAI
+================================================================================
+             Mô hình  Đúng  Sai  b (RF đúng, M sai)  c (RF sai, M đúng)  Cặp bất đồng (b+c)  p-value McNemar
+Luat nguong don gian    42   12                   9                   3                  12         0.145996
+           kNN (k=5)    47    7                   2                   1                   3         1.000000
+           SVM (RBF)    48    6                   1                   1                   2         1.000000
+         MLP (64,32)    47    7                   2                   1                   3         1.000000
+ Logistic Regression    47    7                   4                   3                   7         1.000000
+       Bo nhom huong    48    6                   4                   4                   8         1.000000
+Tong hop khong huong    47    7                   5                   4                   9         1.000000
+  Chi kich thuoc goi    46    8                   5                   3                   8         0.726562
+          Chi toc do    46    8                   3                   1                   4         0.625000
+             Bo HARQ    48    6                   0                   0                   0         1.000000
+          Bo PRB/TBS    48    6                   0                   0                   0         1.000000
+          Bo BSR/PHR    47    7                   1                   0                   1         1.000000
+              Bo RLC    47    7                   1                   0                   1         1.000000
+             Bo PDCP    46    8                   2                   0                   2         0.500000
+
+--- BANG DU DOAN TAI 6 DON VI RF SAI (tong = 6) ---
+                      Unit  True RF (slice_clf_v1) Luat nguong don gian kNN (k=5) SVM (RBF) MLP (64,32) Logistic Regression Bo nhom huong Tong hop khong huong Chi kich thuoc goi Chi toc do Bo HARQ Bo PRB/TBS Bo BSR/PHR Bo RLC Bo PDCP
+20261031_141359_multi3ue_1     2             1 (x)                1 (x)     1 (x)     1 (x)       3 (x)               2 (v)         2 (v)                2 (v)              3 (x)      1 (x)   1 (x)      1 (x)      1 (x)  1 (x)   1 (x)
+20261031_142020_multi3ue_3     2             3 (x)                3 (x)     3 (x)     3 (x)       3 (x)               3 (x)         2 (v)                3 (x)              2 (v)      3 (x)   3 (x)      3 (x)      3 (x)  3 (x)   3 (x)
+20261031_142952_multi3ue_2     3             2 (x)                3 (v)     2 (x)     2 (x)       2 (x)               2 (x)         3 (v)                3 (v)              3 (v)      3 (v)   2 (x)      2 (x)      2 (x)  2 (x)   2 (x)
+20261031_143612_multi3ue_1     2             1 (x)                1 (x)     1 (x)     1 (x)       1 (x)               2 (v)         2 (v)                2 (v)              3 (x)      1 (x)   1 (x)      1 (x)      1 (x)  1 (x)   1 (x)
+20261031_144543_multi3ue_1     1             2 (x)                1 (v)     2 (x)     2 (x)       2 (x)               2 (x)         2 (x)                1 (v)              1 (v)      2 (x)   2 (x)      2 (x)      2 (x)  2 (x)   2 (x)
+20261031_144854_multi3ue_2     3             2 (x)                3 (v)     3 (v)     3 (v)       3 (v)               3 (v)         2 (x)                2 (x)              2 (x)      2 (x)   2 (x)      2 (x)      2 (x)  2 (x)   2 (x)
+
+================================================================================
+A5. CHI TIET TUNG UE TRONG 3 FILE CL10 N=10 VA 4 FILE CL10 N=6
+================================================================================
+
+--- cl10_N10_154744 (10 UEs) ---
+  UE 1 ( embb, that=1): phieu [1:10, 2: 0, 3: 0] -> doan=1 (DUNG) | rate= 8210.0k (pct_u:100.0%, pct_m:100.0%) | pkt=1232.0B (pct_u:100.0%, pct_m:100.0%)
+  UE 2 (urllc, that=2): phieu [1: 0, 2: 2, 3: 8] -> doan=3 (SAI) | rate=  789.9k (pct_u:52.9%, pct_m:100.0%) | pkt=132.0B (pct_u: 3.2%, pct_m:49.9%)
+  UE 3 ( mmtc, that=3): phieu [1: 0, 2: 0, 3:10] -> doan=3 (DUNG) | rate=   42.1k (pct_u: 0.0%, pct_m: 3.4%) | pkt=112.0B (pct_u: 3.2%, pct_m:38.9%)
+  UE 4 ( embb, that=1): phieu [1:10, 2: 0, 3: 0] -> doan=1 (DUNG) | rate= 8210.0k (pct_u:100.0%, pct_m:100.0%) | pkt=1232.0B (pct_u:100.0%, pct_m:100.0%)
+  UE 5 (urllc, that=2): phieu [1: 0, 2: 3, 3: 7] -> doan=3 (SAI) | rate=  790.9k (pct_u:52.9%, pct_m:100.0%) | pkt=132.0B (pct_u: 3.2%, pct_m:49.9%)
+  UE 6 ( mmtc, that=3): phieu [1: 0, 2: 0, 3:10] -> doan=3 (DUNG) | rate=   42.1k (pct_u: 0.0%, pct_m: 3.4%) | pkt=112.0B (pct_u: 3.2%, pct_m:38.9%)
+  UE 7 ( embb, that=1): phieu [1:10, 2: 0, 3: 0] -> doan=1 (DUNG) | rate= 8210.0k (pct_u:100.0%, pct_m:100.0%) | pkt=1232.0B (pct_u:100.0%, pct_m:100.0%)
+  UE 8 (urllc, that=2): phieu [1: 0, 2: 3, 3: 7] -> doan=3 (SAI) | rate=  793.1k (pct_u:52.9%, pct_m:100.0%) | pkt=132.0B (pct_u: 3.2%, pct_m:49.9%)
+  UE 9 ( mmtc, that=3): phieu [1: 0, 2: 0, 3:10] -> doan=3 (DUNG) | rate=   42.1k (pct_u: 0.0%, pct_m: 3.4%) | pkt=112.0B (pct_u: 3.2%, pct_m:38.9%)
+  UE10 ( embb, that=1): phieu [1:10, 2: 0, 3: 0] -> doan=1 (DUNG) | rate= 8210.0k (pct_u:100.0%, pct_m:100.0%) | pkt=1232.0B (pct_u:100.0%, pct_m:100.0%)
+
+--- cl10_N10_175038 (10 UEs) ---
+  UE 1 ( embb, that=1): phieu [1:10, 2: 0, 3: 0] -> doan=1 (DUNG) | rate= 8210.0k (pct_u:100.0%, pct_m:100.0%) | pkt=1232.0B (pct_u:100.0%, pct_m:100.0%)
+  UE 2 (urllc, that=2): phieu [1: 0, 2: 8, 3: 2] -> doan=2 (DUNG) | rate=  780.4k (pct_u:52.9%, pct_m:99.7%) | pkt=132.0B (pct_u: 3.2%, pct_m:49.9%)
+  UE 3 ( mmtc, that=3): phieu [1: 0, 2: 1, 3: 9] -> doan=3 (DUNG) | rate=   41.2k (pct_u: 0.0%, pct_m: 3.4%) | pkt=112.0B (pct_u: 3.2%, pct_m:38.9%)
+  UE 4 ( embb, that=1): phieu [1:10, 2: 0, 3: 0] -> doan=1 (DUNG) | rate= 8210.0k (pct_u:100.0%, pct_m:100.0%) | pkt=1232.0B (pct_u:100.0%, pct_m:100.0%)
+  UE 5 (urllc, that=2): phieu [1: 0, 2: 7, 3: 3] -> doan=2 (DUNG) | rate=  788.8k (pct_u:52.9%, pct_m:100.0%) | pkt=132.0B (pct_u: 3.2%, pct_m:49.9%)
+  UE 6 ( mmtc, that=3): phieu [1: 0, 2: 0, 3:10] -> doan=3 (DUNG) | rate=   42.1k (pct_u: 0.0%, pct_m: 3.4%) | pkt=112.0B (pct_u: 3.2%, pct_m:38.9%)
+  UE 7 ( embb, that=1): phieu [1:10, 2: 0, 3: 0] -> doan=1 (DUNG) | rate= 8210.0k (pct_u:100.0%, pct_m:100.0%) | pkt=1232.0B (pct_u:100.0%, pct_m:100.0%)
+  UE 8 (urllc, that=2): phieu [1: 0, 2: 8, 3: 2] -> doan=2 (DUNG) | rate=  788.8k (pct_u:52.9%, pct_m:100.0%) | pkt=132.0B (pct_u: 3.2%, pct_m:49.9%)
+  UE 9 ( mmtc, that=3): phieu [1: 0, 2: 1, 3: 9] -> doan=3 (DUNG) | rate=   41.2k (pct_u: 0.0%, pct_m: 3.4%) | pkt=112.0B (pct_u: 3.2%, pct_m:38.9%)
+  UE10 ( embb, that=1): phieu [1:10, 2: 0, 3: 0] -> doan=1 (DUNG) | rate= 8210.0k (pct_u:100.0%, pct_m:100.0%) | pkt=1232.0B (pct_u:100.0%, pct_m:100.0%)
+
+--- cl10_N10_175903 (10 UEs) ---
+  UE 1 ( embb, that=1): phieu [1:10, 2: 0, 3: 0] -> doan=1 (DUNG) | rate= 8210.0k (pct_u:100.0%, pct_m:100.0%) | pkt=1232.0B (pct_u:100.0%, pct_m:100.0%)
+  UE 2 (urllc, that=2): phieu [1: 0, 2: 4, 3: 6] -> doan=3 (SAI) | rate=  791.5k (pct_u:52.9%, pct_m:100.0%) | pkt=132.0B (pct_u: 3.2%, pct_m:49.9%)
+  UE 3 ( mmtc, that=3): phieu [1: 0, 2: 0, 3:10] -> doan=3 (DUNG) | rate=   42.1k (pct_u: 0.0%, pct_m: 3.4%) | pkt=112.0B (pct_u: 3.2%, pct_m:38.9%)
+  UE 4 ( embb, that=1): phieu [1:10, 2: 0, 3: 0] -> doan=1 (DUNG) | rate= 8210.0k (pct_u:100.0%, pct_m:100.0%) | pkt=1232.0B (pct_u:100.0%, pct_m:100.0%)
+  UE 5 (urllc, that=2): phieu [1: 0, 2: 6, 3: 4] -> doan=2 (DUNG) | rate=  793.1k (pct_u:52.9%, pct_m:100.0%) | pkt=132.0B (pct_u: 3.2%, pct_m:49.9%)
+  UE 6 ( mmtc, that=3): phieu [1: 0, 2: 0, 3:10] -> doan=3 (DUNG) | rate=   42.1k (pct_u: 0.0%, pct_m: 3.4%) | pkt=112.0B (pct_u: 3.2%, pct_m:38.9%)
+  UE 7 ( embb, that=1): phieu [1:10, 2: 0, 3: 0] -> doan=1 (DUNG) | rate= 8210.0k (pct_u:100.0%, pct_m:100.0%) | pkt=1232.0B (pct_u:100.0%, pct_m:100.0%)
+  UE 8 (urllc, that=2): phieu [1: 0, 2: 4, 3: 6] -> doan=3 (SAI) | rate=  787.2k (pct_u:52.9%, pct_m:100.0%) | pkt=132.0B (pct_u: 3.2%, pct_m:49.9%)
+  UE 9 ( mmtc, that=3): phieu [1: 0, 2: 0, 3:10] -> doan=3 (DUNG) | rate=   42.6k (pct_u: 0.0%, pct_m: 3.4%) | pkt=112.0B (pct_u: 3.2%, pct_m:38.9%)
+  UE10 ( embb, that=1): phieu [1:10, 2: 0, 3: 0] -> doan=1 (DUNG) | rate= 8210.0k (pct_u:100.0%, pct_m:100.0%) | pkt=1232.0B (pct_u:100.0%, pct_m:100.0%)
+
+--- cl10_N6_151446 (6 UEs) ---
+  UE 1 ( embb, that=1): phieu [1:10, 2: 0, 3: 0] -> doan=1 (DUNG) | rate= 8210.0k (pct_u:100.0%, pct_m:100.0%) | pkt=1232.0B (pct_u:100.0%, pct_m:100.0%)
+  UE 2 (urllc, that=2): phieu [1: 0, 2: 0, 3:10] -> doan=3 (SAI) | rate=  792.0k (pct_u:52.9%, pct_m:100.0%) | pkt=132.0B (pct_u: 3.2%, pct_m:49.9%)
+  UE 3 ( mmtc, that=3): phieu [1: 0, 2: 0, 3:10] -> doan=3 (DUNG) | rate=   42.1k (pct_u: 0.0%, pct_m: 3.4%) | pkt=112.0B (pct_u: 3.2%, pct_m:38.9%)
+  UE 4 ( embb, that=1): phieu [1:10, 2: 0, 3: 0] -> doan=1 (DUNG) | rate= 8210.0k (pct_u:100.0%, pct_m:100.0%) | pkt=1232.0B (pct_u:100.0%, pct_m:100.0%)
+  UE 5 (urllc, that=2): phieu [1: 0, 2: 0, 3:10] -> doan=3 (SAI) | rate=  789.9k (pct_u:52.9%, pct_m:100.0%) | pkt=132.0B (pct_u: 3.2%, pct_m:49.9%)
+  UE 6 ( mmtc, that=3): phieu [1: 0, 2: 0, 3:10] -> doan=3 (DUNG) | rate=   42.1k (pct_u: 0.0%, pct_m: 3.4%) | pkt=112.0B (pct_u: 3.2%, pct_m:38.9%)
+
+--- cl10_N6_171514 (6 UEs) ---
+  UE 1 ( embb, that=1): phieu [1:10, 2: 0, 3: 0] -> doan=1 (DUNG) | rate= 8210.0k (pct_u:100.0%, pct_m:100.0%) | pkt=1232.0B (pct_u:100.0%, pct_m:100.0%)
+  UE 2 (urllc, that=2): phieu [1: 0, 2: 0, 3:10] -> doan=3 (SAI) | rate=  792.0k (pct_u:52.9%, pct_m:100.0%) | pkt=132.0B (pct_u: 3.2%, pct_m:49.9%)
+  UE 3 ( mmtc, that=3): phieu [1: 0, 2: 0, 3:10] -> doan=3 (DUNG) | rate=   42.1k (pct_u: 0.0%, pct_m: 3.4%) | pkt=112.0B (pct_u: 3.2%, pct_m:38.9%)
+  UE 4 ( embb, that=1): phieu [1:10, 2: 0, 3: 0] -> doan=1 (DUNG) | rate= 8210.0k (pct_u:100.0%, pct_m:100.0%) | pkt=1232.0B (pct_u:100.0%, pct_m:100.0%)
+  UE 5 (urllc, that=2): phieu [1: 0, 2: 0, 3:10] -> doan=3 (SAI) | rate=  793.1k (pct_u:52.9%, pct_m:100.0%) | pkt=132.0B (pct_u: 3.2%, pct_m:49.9%)
+  UE 6 ( mmtc, that=3): phieu [1: 0, 2: 0, 3:10] -> doan=3 (DUNG) | rate=   42.1k (pct_u: 0.0%, pct_m: 3.4%) | pkt=112.0B (pct_u: 3.2%, pct_m:38.9%)
+
+--- cl10_N6_173520 (6 UEs) ---
+  UE 1 ( embb, that=1): phieu [1:10, 2: 0, 3: 0] -> doan=1 (DUNG) | rate= 8210.0k (pct_u:100.0%, pct_m:100.0%) | pkt=1232.0B (pct_u:100.0%, pct_m:100.0%)
+  UE 2 (urllc, that=2): phieu [1: 0, 2: 0, 3:10] -> doan=3 (SAI) | rate=  791.5k (pct_u:52.9%, pct_m:100.0%) | pkt=132.0B (pct_u: 3.2%, pct_m:49.9%)
+  UE 3 ( mmtc, that=3): phieu [1: 0, 2: 0, 3:10] -> doan=3 (DUNG) | rate=   42.1k (pct_u: 0.0%, pct_m: 3.4%) | pkt=112.0B (pct_u: 3.2%, pct_m:38.9%)
+  UE 4 ( embb, that=1): phieu [1:10, 2: 0, 3: 0] -> doan=1 (DUNG) | rate= 8210.0k (pct_u:100.0%, pct_m:100.0%) | pkt=1232.0B (pct_u:100.0%, pct_m:100.0%)
+  UE 5 (urllc, that=2): phieu [1: 0, 2: 0, 3:10] -> doan=3 (SAI) | rate=  790.9k (pct_u:52.9%, pct_m:100.0%) | pkt=132.0B (pct_u: 3.2%, pct_m:49.9%)
+  UE 6 ( mmtc, that=3): phieu [1: 0, 2: 0, 3:10] -> doan=3 (DUNG) | rate=   42.1k (pct_u: 0.0%, pct_m: 3.4%) | pkt=112.0B (pct_u: 3.2%, pct_m:38.9%)
+
+--- cl10_N6_174113 (6 UEs) ---
+  UE 1 ( embb, that=1): phieu [1: 9, 2: 0, 3: 1] -> doan=1 (DUNG) | rate= 8210.0k (pct_u:100.0%, pct_m:100.0%) | pkt=1232.0B (pct_u:100.0%, pct_m:100.0%)
+  UE 2 (urllc, that=2): phieu [1: 0, 2: 0, 3:10] -> doan=3 (SAI) | rate=  793.1k (pct_u:52.9%, pct_m:100.0%) | pkt=132.0B (pct_u: 3.2%, pct_m:49.9%)
+  UE 3 ( mmtc, that=3): phieu [1: 0, 2: 0, 3:10] -> doan=3 (DUNG) | rate=   42.1k (pct_u: 0.0%, pct_m: 3.4%) | pkt=112.0B (pct_u: 3.2%, pct_m:38.9%)
+  UE 4 ( embb, that=1): phieu [1:10, 2: 0, 3: 0] -> doan=1 (DUNG) | rate= 8210.0k (pct_u:100.0%, pct_m:100.0%) | pkt=1232.0B (pct_u:100.0%, pct_m:100.0%)
+  UE 5 (urllc, that=2): phieu [1: 0, 2: 0, 3:10] -> doan=3 (SAI) | rate=  790.9k (pct_u:52.9%, pct_m:100.0%) | pkt=132.0B (pct_u: 3.2%, pct_m:49.9%)
+  UE 6 ( mmtc, that=3): phieu [1: 0, 2: 0, 3:10] -> doan=3 (DUNG) | rate=   42.1k (pct_u: 0.0%, pct_m: 3.4%) | pkt=112.0B (pct_u: 3.2%, pct_m:38.9%)
+
+Done analysis scripts!

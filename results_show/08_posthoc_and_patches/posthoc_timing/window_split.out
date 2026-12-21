@@ -1,0 +1,19 @@
+n_features=33 | H: 30 runs, 4749 windows, 90 units | P: 18 runs, 2913 windows, 54 units
+
+=== HARD (30 runs) ===
+  Run-level GroupKFold(5)      : win_acc=0.9029 | unit_mean=0.9037 | unit_vote=82/90 (0.9111)
+  Random-window StratifiedKF(5): win_acc=1.0000 | unit_mean=1.0000 | unit_vote=90/90 (1.0000)
+  Delta (window - run)         : win_acc=+0.0971 | unit_mean=+0.0963 | unit_vote=+8 units
+
+=== PERM (18 runs) ===
+  Run-level GroupKFold(5)      : win_acc=0.8651 | unit_mean=0.8649 | unit_vote=47/54 (0.8704)
+  Random-window StratifiedKF(5): win_acc=1.0000 | unit_mean=1.0000 | unit_vote=54/54 (1.0000)
+  Delta (window - run)         : win_acc=+0.1349 | unit_mean=+0.1351 | unit_vote=+7 units
+
+=== HARD+PERM (48 runs) ===
+  Run-level GroupKFold(5)      : win_acc=0.9244 | unit_mean=0.9247 | unit_vote=134/144 (0.9306)
+  Random-window StratifiedKF(5): win_acc=1.0000 | unit_mean=1.0000 | unit_vote=144/144 (1.0000)
+  Delta (window - run)         : win_acc=+0.0756 | unit_mean=+0.0753 | unit_vote=+10 units
+
+=== Reference: Train HARD (30) -> Test PERM (18) ===
+  win_acc=0.8881 | unit_mean=0.8889 | unit_vote=48/54 (0.8889)

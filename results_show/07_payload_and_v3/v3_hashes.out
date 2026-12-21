@@ -1,0 +1,18 @@
+=== v3_hashes (2026-11-18T08:03:26+07:00) ===
+890cfc54f0be35b002173e0acedde509b2744becae0b8e4e4ef7a179f8a250f0  models/slice_clf_v1.joblib
+c9360e8a2936417073a9829211b97d445372d03cb57058089ea6f06356717314  run/tools/run_batch.sh
+e9d0dfe18975f305882665517d6bf9e9f8c6ead380bb0376085d7b1ae6ec880b  run/tools/run_batch_v3.sh
+b2633895c8f980b63ebef6765e7c8f25457f409c09d102e2161e71be06630614  run/tools/perm_specs_B.py
+46a63b6afd0e024572c20011efa86c9470dbb5760cf54debf788c16d29adfd41  run/tools/perm_specs_v3.py
+4b4f9d79e069112f81c010bf113f2a208e7c2819be0c1971775085fd692490d0  run/tools/capture_multi_B.sh
+2a392583e7c0cb36b7191d6cd53b22f6edc65ee58ad38d2023932b561e02072e  run/tools/capture_multi_v3.sh
+11db43adcbb2a300b8350751822ef4d1b4d351e8a69665ca78d73baed01596e7  run/tools/build_dataset.py
+32ff9330d57fdc7ad6be04f06a52fb805601c424961b14c278dad4a7ac745a74  run/tools/classify_db.py
+KHONG TON TAI  run/tools/train_v2.py (train_v2.py chua viet, hash bo sung truoc khi train)
+=== bo sung train v2 (2026-11-18T13:45:48+07:00) ===
+914346680d5ba4d70cf9c434e4b521a6baece2a43d383c8c925047e9a923049b  run/tools/train_v2.py
+4d25b7521cd2719f0cd3ff511741e469e22bce4805a160ce4b01268c147ffb45  models/slice_clf_v2.joblib
+890cfc54f0be35b002173e0acedde509b2744becae0b8e4e4ef7a179f8a250f0  models/slice_clf_v1.joblib
+d3fb80455da50110a2e805cdf9ce7d85bcde330b9b6a1c297dec7a9d4ff8468d  (pickle model v2, khong gom meta)
+d271d4baf7bc896a61384212ac23cea4504e7231929e3e23adaf080ae39c30f6  run/tools/eval_v3.py
+531fd93a0236bb1b3daf9817ddfb271333ba851f1fc4ab3c65a5f3ac57911c6f  run/tools/eval_v3.py (sau erratum)

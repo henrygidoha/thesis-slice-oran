@@ -1,0 +1,13 @@
+run: 48 don vi: 144 (ky vong 48 / 144)
+prof         embb  mmtc  urllc  All
+split dir                          
+test  bidir     2     3      8   13
+      dl       10     1      7   18
+      ul        6    14      3   23
+train bidir     6     6     11   23
+      dl       20     6     11   37
+      ul        4    18      8   30
+All            48    48     48  144
+embb  n=48 rate=457-19964 (med 11234.5) pay=511-1379 (med 1017.5)
+urllc n=48 rate=50-1389 (med 546.0) pay=68-395 (med 249.5)
+mmtc  n=48 rate=16-287 (med 150.5) pay=21-200 (med 120.0)
